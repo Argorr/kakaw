@@ -1,0 +1,59 @@
+{
+  "settings_groups": {
+    "logo": "Logo",
+    "colors": "Colours"
+  },
+  "names": {
+    "announcement_bar": "Announcement bar",
+    "header": "Header",
+    "footer": "Footer",
+    "hero": "Hero",
+    "featured_collection": "Featured collection",
+    "box_promo": "Build-your-own box",
+    "box_size": "Box size",
+    "story": "Our cacao",
+    "fact": "Key figure",
+    "subscription": "Subscription banner",
+    "main_page": "Page",
+    "main_404": "Page not found"
+  },
+  "labels": {
+    "logo": "Logo image",
+    "logo_width": "Logo width",
+    "favicon": "Favicon",
+    "background": "Background",
+    "soft": "Soft background",
+    "accent": "Accent",
+    "button_color": "Buttons and banners",
+    "deep": "Deep green",
+    "text_color": "Text",
+    "text_soft": "Secondary text",
+    "border": "Borders",
+    "text": "Text",
+    "link": "Link",
+    "menu": "Menu",
+    "eyebrow": "Eyebrow",
+    "heading": "Heading",
+    "image": "Image",
+    "button_label": "Button label",
+    "button_link": "Button link",
+    "button_2_label": "Second button label",
+    "button_2_link": "Second button link",
+    "collection": "Collection",
+    "products_to_show": "Products to show",
+    "link_label": "Link label",
+    "title": "Title",
+    "detail": "Detail",
+    "highlight": "Highlight",
+    "value": "Value",
+    "label": "Label",
+    "small_image_1": "Small image 1",
+    "small_image_2": "Small image 2",
+    "small_image_3": "Small image 3"
+  },
+  "info": {
+    "logo": "Without an image, the shop name is shown in the heading font.",
+    "button_color": "Background of buttons, the announcement bar and the subscription banner. Keep it dark enough for white text.",
+    "heading_em": "Words in italics are shown in deep green."
+  }
+}

@@ -1,0 +1,57 @@
+<section class="subscription-banner">
+  <div class="container subscription-banner__inner">
+    <div>
+      {%- if section.settings.heading != blank -%}
+        <h2>{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p>{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.button_label != blank -%}
+      <a class="btn btn--inverse" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+        {{- section.settings.button_label | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .subscription-banner {
+    background: var(--color-button);
+    color: #fff;
+  }
+
+  .subscription-banner__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 44px;
+  }
+
+  .subscription-banner p {
+    margin-top: 6px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.subscription",
+  "class": "subscription-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:labels.heading", "default": "Une boîte surprise chaque mois" },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "12 bonbons de saison, livrés chez vous. Sans engagement."
+    },
+    { "type": "text", "id": "button_label", "label": "t:labels.button_label", "default": "S'abonner · 24 € / mois" },
+    { "type": "url", "id": "button_link", "label": "t:labels.button_link" }
+  ],
+  "presets": [{ "name": "t:names.subscription" }]
+}
+{% endschema %}

@@ -1,0 +1,26 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "menu": "Menu",
+    "cart": "Basket",
+    "cart_count": {
+      "one": "{{ count }} item in your basket",
+      "other": "{{ count }} items in your basket"
+    }
+  },
+  "products": {
+    "sold_out": "Sold out",
+    "from_price": "From {{ price }}",
+    "placeholder_title": "Product name"
+  },
+  "templates": {
+    "not_found": {
+      "title": "We can't find this page",
+      "text": "It may have been moved or deleted. Our chocolates, however, are still here.",
+      "back": "Browse the shop"
+    }
+  },
+  "footer": {
+    "copyright": "© {{ year }} {{ shop }}"
+  }
+}

@@ -1,0 +1,140 @@
+<section class="box-promo section">
+  <div class="container box-promo__grid">
+    <div class="box-promo__media media">
+      {%- if section.settings.image -%}
+        {{
+          section.settings.image
+          | image_url: width: 1200
+          | image_tag: widths: '500, 800, 1200', sizes: '(min-width: 861px) 50vw, 100vw', loading: 'lazy'
+        }}
+      {%- else -%}
+        {{ 'collection-2' | placeholder_svg_tag: 'placeholder' }}
+      {%- endif -%}
+    </div>
+
+    <div class="box-promo__text">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2>{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="box-promo__sizes" role="list">
+          {%- for block in section.blocks -%}
+            <li class="box-promo__size{% if block.settings.highlight %} box-promo__size--highlight{% endif %}" {{ block.shopify_attributes }}>
+              <span class="box-promo__size-title">{{ block.settings.title | escape }}</span>
+              <span class="box-promo__size-detail">{{ block.settings.detail | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <a class="btn btn--primary" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .box-promo {
+    background: var(--color-soft);
+  }
+
+  .box-promo__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .box-promo__media {
+    aspect-ratio: 1;
+    background: var(--color-bg);
+  }
+
+  .box-promo__sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0 26px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .box-promo__size {
+    display: grid;
+    gap: 2px;
+    min-width: 150px;
+    padding: 14px 18px;
+    border: 1.5px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-bg);
+  }
+
+  .box-promo__size--highlight {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-accent);
+  }
+
+  .box-promo__size-title {
+    font: 400 20px/1.2 var(--font-display);
+  }
+
+  .box-promo__size-detail {
+    font-size: 13px;
+    color: var(--color-text-soft);
+  }
+
+  @media (max-width: 860px) {
+    .box-promo__grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.box_promo",
+  "class": "box-promo-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 4,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:labels.image" },
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow", "default": "Coffret à composer" },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "Choisissez chaque pièce, on s'occupe du ruban."
+    },
+    { "type": "text", "id": "button_label", "label": "t:labels.button_label", "default": "Commencer mon coffret" },
+    { "type": "url", "id": "button_link", "label": "t:labels.button_link" }
+  ],
+  "blocks": [
+    {
+      "type": "size",
+      "name": "t:names.box_size",
+      "settings": [
+        { "type": "text", "id": "title", "label": "t:labels.title", "default": "9 pièces" },
+        { "type": "text", "id": "detail", "label": "t:labels.detail", "default": "19,80 € · −5 % au panier" },
+        { "type": "checkbox", "id": "highlight", "label": "t:labels.highlight", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.box_promo",
+      "blocks": [
+        { "type": "size", "settings": { "title": "9 pièces", "detail": "19,80 € · −5 % au panier" } },
+        { "type": "size", "settings": { "title": "16 pièces", "detail": "35,20 € · −10 % au panier", "highlight": true } }
+      ]
+    }
+  ]
+}
+{% endschema %}

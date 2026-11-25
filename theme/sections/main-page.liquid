@@ -1,0 +1,24 @@
+<section class="main-page section">
+  <div class="container main-page__inner">
+    <h1>{{ page.title | escape }}</h1>
+    <div class="main-page__content rte">{{ page.content }}</div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .main-page__inner {
+    max-width: calc(760px + 2 * var(--gutter));
+  }
+
+  .main-page__content {
+    margin-top: 28px;
+    font-size: 17px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.main_page",
+  "class": "main-page-section"
+}
+{% endschema %}

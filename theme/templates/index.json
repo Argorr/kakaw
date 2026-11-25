@@ -1,0 +1,75 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Chocolatier · Paris",
+        "heading": "Le cacao, de la cabosse <em>à la boîte</em>.",
+        "text": "Truffes, bonbons et tablettes travaillés en petites séries, à partir de fèves dont on connaît la plantation.",
+        "image": "shopify://shop_images/046-deux-truffes-dans-une-petite-boite-unsplash_b90d88fd-a88a-4be5-9026-78e51c0f1161.jpg",
+        "button_label": "Composer mon coffret",
+        "button_link": "shopify://products/coffret-a-composer",
+        "button_2_label": "Voir les bonbons",
+        "button_2_link": "shopify://collections/bonbons"
+      }
+    },
+    "best_sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Nos best-sellers",
+        "collection": "best-sellers",
+        "products_to_show": 4,
+        "link_label": "Toute la boutique"
+      }
+    },
+    "box": {
+      "type": "box-promo",
+      "blocks": {
+        "size_9": {
+          "type": "size",
+          "settings": { "title": "9 pièces", "detail": "19,80 € · −5 % au panier", "highlight": false }
+        },
+        "size_16": {
+          "type": "size",
+          "settings": { "title": "16 pièces", "detail": "35,20 € · −10 % au panier", "highlight": true }
+        }
+      },
+      "block_order": ["size_9", "size_16"],
+      "settings": {
+        "image": "shopify://shop_images/063-pralines-en-boite-et-carte-pexels_8e211ec0-edee-4076-8f4f-0b3ee11cb895.jpg",
+        "eyebrow": "Coffret à composer",
+        "heading": "Choisissez chaque pièce, on s'occupe du ruban.",
+        "button_label": "Commencer mon coffret",
+        "button_link": "shopify://products/coffret-a-composer"
+      }
+    },
+    "story": {
+      "type": "story",
+      "blocks": {
+        "fact_1": { "type": "fact", "settings": { "value": "3", "label": "coopératives partenaires" } },
+        "fact_2": { "type": "fact", "settings": { "value": "72 h", "label": "de conchage" } },
+        "fact_3": { "type": "fact", "settings": { "value": "0", "label": "arôme ajouté" } }
+      },
+      "block_order": ["fact_1", "fact_2", "fact_3"],
+      "settings": {
+        "image": "shopify://shop_images/111-cabosse-jaune-sur-tronc-moussu-unsplash.jpg",
+        "image_1": "shopify://shop_images/109-feves-sechees-dans-la-main-unsplash.jpg",
+        "image_2": "shopify://shop_images/117-fruits-du-cacaoyer-unsplash.jpg",
+        "image_3": "shopify://shop_images/176-chocolat-fondu-qui-coule-d-une-spatule-unsplash.jpg",
+        "eyebrow": "Notre cacao",
+        "heading": "Kakaw, c'est le mot maya pour le cacao.",
+        "text": "<p>Nous achetons nos fèves directement à trois coopératives. Chaque tablette indique la plantation et l'année de récolte.</p>"
+      }
+    },
+    "subscription": {
+      "type": "subscription-banner",
+      "settings": {
+        "heading": "Une boîte surprise chaque mois",
+        "text": "12 bonbons de saison, livrés chez vous. Sans engagement.",
+        "button_label": "S'abonner · 24 € / mois",
+        "button_link": "shopify://products/boite-du-mois"
+      }
+    }
+  },
+  "order": ["hero", "best_sellers", "box", "story", "subscription"]
+}

@@ -1,0 +1,101 @@
+<section class="hero section">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h1>{{ section.settings.heading }}</h1>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="lead">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      <div class="button-row">
+        {%- if section.settings.button_label != blank -%}
+          <a class="btn btn--primary" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.button_2_label != blank -%}
+          <a class="btn btn--ghost" href="{{ section.settings.button_2_link | default: routes.all_products_collection_url }}">
+            {{- section.settings.button_2_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="hero__media media">
+      {%- if section.settings.image -%}
+        {{
+          section.settings.image
+          | image_url: width: 1800
+          | image_tag: widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 861px) 55vw, 100vw', loading: 'eager', fetchpriority: 'high'
+        }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder' }}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero h1 {
+    margin-bottom: 18px;
+  }
+
+  .hero .lead {
+    margin-bottom: 28px;
+  }
+
+  .hero__media {
+    aspect-ratio: 3 / 2;
+  }
+
+  @media (max-width: 860px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .hero__media {
+      order: -1;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.hero",
+  "class": "hero-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow", "default": "Chocolatier · Paris" },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "info": "t:info.heading_em",
+      "default": "Le cacao, de la cabosse <em>à la boîte</em>."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "Truffes, bonbons et tablettes travaillés en petites séries, à partir de fèves dont on connaît la plantation."
+    },
+    { "type": "image_picker", "id": "image", "label": "t:labels.image" },
+    { "type": "text", "id": "button_label", "label": "t:labels.button_label", "default": "Composer mon coffret" },
+    { "type": "url", "id": "button_link", "label": "t:labels.button_link" },
+    { "type": "text", "id": "button_2_label", "label": "t:labels.button_2_label", "default": "Voir les bonbons" },
+    { "type": "url", "id": "button_2_link", "label": "t:labels.button_2_link" }
+  ],
+  "presets": [{ "name": "t:names.hero" }]
+}
+{% endschema %}

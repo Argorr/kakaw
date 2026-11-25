@@ -1,0 +1,31 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Kakaw",
+    "theme_version": "0.1.0",
+    "theme_author": "Youssef",
+    "theme_documentation_url": "https://github.com/Argorr",
+    "theme_support_url": "https://github.com/Argorr"
+  },
+  {
+    "name": "t:settings_groups.logo",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "t:labels.logo", "info": "t:info.logo" },
+      { "type": "range", "id": "logo_width", "label": "t:labels.logo_width", "min": 60, "max": 300, "step": 5, "unit": "px", "default": 120 },
+      { "type": "image_picker", "id": "favicon", "label": "t:labels.favicon" }
+    ]
+  },
+  {
+    "name": "t:settings_groups.colors",
+    "settings": [
+      { "type": "color", "id": "color_background", "label": "t:labels.background", "default": "#f5f6ef" },
+      { "type": "color", "id": "color_soft", "label": "t:labels.soft", "default": "#e2eacb" },
+      { "type": "color", "id": "color_accent", "label": "t:labels.accent", "default": "#5f8a32" },
+      { "type": "color", "id": "color_button", "label": "t:labels.button_color", "info": "t:info.button_color", "default": "#507a29" },
+      { "type": "color", "id": "color_deep", "label": "t:labels.deep", "default": "#3b5a1d" },
+      { "type": "color", "id": "color_text", "label": "t:labels.text_color", "default": "#2b1d16" },
+      { "type": "color", "id": "color_text_soft", "label": "t:labels.text_soft", "default": "#6d5a4f" },
+      { "type": "color", "id": "color_border", "label": "t:labels.border", "default": "#dde2cf" }
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "general": {
+    "skip_to_content": "Aller au contenu",
+    "menu": "Menu",
+    "cart": "Panier",
+    "cart_count": {
+      "one": "{{ count }} article dans le panier",
+      "other": "{{ count }} articles dans le panier"
+    }
+  },
+  "products": {
+    "sold_out": "Épuisé",
+    "from_price": "À partir de {{ price }}",
+    "placeholder_title": "Nom du produit"
+  },
+  "templates": {
+    "not_found": {
+      "title": "Cette page est introuvable",
+      "text": "Elle a peut-être été déplacée ou supprimée. Nos chocolats, eux, sont toujours là.",
+      "back": "Voir la boutique"
+    }
+  },
+  "footer": {
+    "copyright": "© {{ year }} {{ shop }}"
+  }
+}

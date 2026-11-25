@@ -1,0 +1,13 @@
+{
+  "current": {
+    "logo_width": 120,
+    "color_background": "#f5f6ef",
+    "color_soft": "#e2eacb",
+    "color_accent": "#5f8a32",
+    "color_button": "#507a29",
+    "color_deep": "#3b5a1d",
+    "color_text": "#2b1d16",
+    "color_text_soft": "#6d5a4f",
+    "color_border": "#dde2cf"
+  }
+}

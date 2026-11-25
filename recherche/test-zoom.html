@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kakaw · Test du zoom</title>
+<style>
+/* Banc d'essai : cinq façons de zoomer une vignette au survol, à comparer dans Firefox */
+:root{ --bg:#f5f6ef; --soft:#e2eacb; --deep:#3b5a1d; --ink:#2b1d16; --ink-soft:#6d5a4f; --line:#dde2cf; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:32px 16px 60px}
+h1{font:600 28px/1.2 Georgia,serif;margin:0 0 6px}
+.intro{color:var(--ink-soft);margin:0 0 26px;max-width:75ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 20px}
+.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+.label{font-weight:700;font-size:20px;color:var(--deep)}
+.how{font-size:13px;color:var(--ink-soft);min-height:60px}
+.media{position:relative;aspect-ratio:4/5;border-radius:10px;background:var(--soft);overflow:hidden}
+.media img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* A · celui d'origine : zoom depuis le centre */
+.a img{transition:transform .4s}
+.a:hover img{transform:scale(1.03)}
+
+/* B · calque permanent : l'image garde son calque graphique avant, pendant et après le zoom */
+.b img{will-change:transform;transform:scale(1);transition:transform .6s cubic-bezier(.33,1,.68,1)}
+.b:hover img{transform:scale(1.04)}
+
+/* C · B + découpe des coins par clip-path au lieu d'overflow + border-radius */
+.c .media{overflow:visible;border-radius:0;clip-path:inset(0 round 10px);isolation:isolate}
+.c img{will-change:transform;transform:scale(1);transition:transform .6s cubic-bezier(.33,1,.68,1)}
+.c:hover img{transform:scale(1.04)}
+
+/* D · animation à images clés (keyframes) plutôt qu'une transition, calque permanent */
+@keyframes zin{from{transform:scale(1)}to{transform:scale(1.04)}}
+@keyframes zout{from{transform:scale(1.04)}to{transform:scale(1)}}
+.d img{will-change:transform;animation:zout .6s cubic-bezier(.33,1,.68,1) both}
+.d:hover img{animation:zin .6s cubic-bezier(.33,1,.68,1) both}
+
+/* E · l'image est déjà agrandie et réduite au repos : au survol elle revient à sa vraie taille (1:1, net) */
+.e img{width:104%;height:104%;margin:-2%;will-change:transform;transform:scale(.9615);transition:transform .6s cubic-bezier(.33,1,.68,1)}
+.e:hover img{transform:scale(1)}
+
+/* J · image servie à la taille de la vignette (srcset) : Firefox n'a presque rien à réduire pendant le zoom */
+.j img{will-change:transform;transform:scale(1);transition:transform .6s cubic-bezier(.33,1,.68,1)}
+.j:hover img{transform:scale(1.04)}
+
+/* K · zoom dessiné dans un canvas, image redessinée en haute qualité à chaque image de l'animation */
+.k canvas{display:block;width:100%;height:100%}
+
+/* G · micro-animation permanente : l'image ne quitte jamais la carte graphique, donc pas de recalage final */
+@keyframes keep-translate{from{translate:0 0}to{translate:.01px 0}}
+.g img{scale:1;transition:scale .6s cubic-bezier(.33,1,.68,1);animation:keep-translate 3s linear infinite alternate}
+.g:hover img{scale:1.04}
+
+/* H · comme G, mais le zoom et la micro-animation portent sur un cadre qui contient l'image */
+.h .zoom-layer{position:absolute;inset:0;scale:1;transition:scale .6s cubic-bezier(.33,1,.68,1);animation:keep-translate 3s linear infinite alternate}
+.h:hover .zoom-layer{scale:1.04}
+
+/* I · comme G, mais la micro-animation joue sur l'opacité (99,9 % ↔ 100 %) */
+@keyframes keep-opacity{from{opacity:1}to{opacity:.999}}
+.i img{transform:scale(1);transition:transform .6s cubic-bezier(.33,1,.68,1);animation:keep-opacity 3s linear infinite alternate}
+.i:hover img{transform:scale(1.04)}
+
+/* F · la méthode Saqr (pour comparaison) */
+.f .media{container-type:inline-size}
+.f img{transform:scale(1) rotate(.01deg);transform-origin:0 0;transition:transform .6s cubic-bezier(.33,1,.68,1)}
+.f:hover img{transform:translate(round(-2cqi,1px),round(-2.5cqi,1px)) scale(1.04) rotate(.01deg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Test du zoom au survol</h1>
+  <p class="intro">Ouvre cette page dans <strong>Firefox</strong>. Survole chaque photo, laisse le zoom finir, puis sors le curseur et laisse le dézoom finir. Note les lettres qui ne tremblent ni pendant le zoom, ni quand l'image se fixe, ni au dézoom. Même photo partout, seule la technique change.</p>
+  <p class="intro" id="diag" style="font-weight:600;color:var(--deep)"></p>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const img = "../photos/bonbons-ia/bonbon-06-pistache.jpg";
+const V = [
+  ["a","A","Celui d'origine : zoom depuis le centre, 0,4 s."],
+  ["b","B","Calque graphique permanent (will-change) : l'image ne change pas de mode de rendu en début et fin de zoom."],
+  ["c","C","Comme B, avec les coins arrondis découpés par clip-path au lieu d'overflow + border-radius."],
+  ["d","D","Comme B, mais animé par images clés au lieu d'une transition."],
+  ["e","E","Image déjà agrandie puis réduite au repos : au survol, elle revient à sa vraie taille."],
+  ["f","F","La méthode Saqr, pour comparer."],
+  ["g","G","Nouveau · micro-animation invisible en continu : l'image reste sur la carte graphique, plus de recalage quand elle se fixe."],
+  ["h","H","Nouveau · comme G, appliqué à un cadre qui contient l'image plutôt qu'à l'image elle-même."],
+  ["i","I","Nouveau · comme G, mais la micro-animation joue sur l'opacité au lieu de la position."],
+];
+V.push(
+  ["j","J","Nouveau · même zoom que B, mais la photo est envoyée à la taille de la vignette au lieu de 1024 px."],
+  ["k","K","Nouveau · le zoom est dessiné image par image dans un canvas, en haute qualité ; Firefox n'anime plus rien lui-même."],
+);
+const order = ["j","k","g","h","i","a","b","c","d","e","f"];
+V.sort((x, y) => order.indexOf(x[0]) - order.indexOf(y[0]));
+const diag = () => document.getElementById("diag").textContent =
+  `Échelle d'affichage de cette fenêtre : ${Math.round(devicePixelRatio * 100)} %` +
+  (Number.isInteger(devicePixelRatio) ? " (entière)" : " (fractionnaire : suspect n° 1)");
+diag();
+matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener("change", () => location.reload());
+document.getElementById("grid").innerHTML = V.map(([c,l,h]) => `
+  <a class="card ${c}" href="#">
+    <div class="media">${
+      c === "h" ? `<div class="zoom-layer"><img src="${img}" alt=""></div>`
+      : c === "j" ? `<img src="test-zoom/pistache-300.jpg" srcset="test-zoom/pistache-240.jpg 240w, test-zoom/pistache-300.jpg 300w, test-zoom/pistache-360.jpg 360w, test-zoom/pistache-480.jpg 480w" sizes="218px" alt="">`
+      : c === "k" ? `<canvas></canvas>`
+      : `<img src="${img}" alt="">`}</div>
+    <span class="label">${l}</span><span class="how">${h}</span>
+  </a>`).join("");
+
+document.querySelectorAll(".k").forEach(card => {
+  const canvas = card.querySelector("canvas"), ctx = canvas.getContext("2d");
+  const pic = new Image();
+  pic.src = "test-zoom/pistache-480.jpg";
+  let s = 1, from = 1, to = 1, t0 = 0, raf = 0;
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function draw() {
+    const r = canvas.getBoundingClientRect(), dpr = devicePixelRatio;
+    const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    if (!pic.complete) return;
+    const k = Math.max(W / pic.naturalWidth, H / pic.naturalHeight) * s;
+    const dw = pic.naturalWidth * k, dh = pic.naturalHeight * k;
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(pic, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  }
+  function step(now) {
+    const p = Math.min(1, (now - t0) / 600);
+    s = from + (to - from) * ease(p);
+    draw();
+    raf = p < 1 ? requestAnimationFrame(step) : 0;
+  }
+  function go(target) { from = s; to = target; t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(step); }
+  card.addEventListener("pointerenter", () => go(1.04));
+  card.addEventListener("pointerleave", () => go(1));
+  pic.onload = draw;
+  new ResizeObserver(draw).observe(canvas);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+{% doc %}
+  Renders a product card: image, optional badge and subtitle (metafields custom.badge and custom.subtitle), title and price.
+
+  @param {product} product - The product to render
+  @param {string} [sizes] - The sizes attribute for the image
+
+  @example
+  {% render 'product-card', product: product, sizes: '(min-width: 861px) 25vw, 50vw' %}
+{% enddoc %}
+
+{%- assign image_sizes = sizes | default: '(min-width: 861px) 25vw, 50vw' -%}
+
+<a class="product-card" href="{{ product.url }}">
+  <zoom-media class="product-card__media media">
+    {%- if product.metafields.custom.badge != blank -%}
+      <span class="product-card__badge">{{ product.metafields.custom.badge | escape }}</span>
+    {%- elsif product.available == false -%}
+      <span class="product-card__badge">{{ 'products.sold_out' | t }}</span>
+    {%- endif -%}
+    {%- if product.featured_image -%}
+      {{
+        product.featured_image
+        | image_url: width: 900
+        | image_tag: widths: '300, 450, 600, 900', sizes: image_sizes, loading: 'lazy'
+      }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+    {%- endif -%}
+  </zoom-media>
+  <h3 class="product-card__title">{{ product.title | escape }}</h3>
+  {%- if product.metafields.custom.subtitle != blank -%}
+    <p class="product-card__subtitle">{{ product.metafields.custom.subtitle | escape }}</p>
+  {%- endif -%}
+  <p class="product-card__price">
+    {%- if product.price_varies -%}
+      {%- assign price_min = product.price_min | money -%}
+      {{ 'products.from_price' | t: price: price_min }}
+    {%- else -%}
+      {{ product.price | money }}
+    {%- endif -%}
+  </p>
+</a>
+
+{% stylesheet %}
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .product-card__media {
+    display: block;
+    aspect-ratio: 4 / 5;
+    margin-bottom: 4px;
+  }
+
+  .zoom-media__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .product-card__badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--color-bg);
+    color: var(--color-deep);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .product-card__title {
+    font: 600 16px/1.3 var(--font-body);
+    letter-spacing: 0;
+  }
+
+  .product-card:hover .product-card__title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .product-card__subtitle {
+    font-size: 13px;
+    color: var(--color-text-soft);
+  }
+
+  .product-card__price {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  class ZoomMedia extends HTMLElement {
+    connectedCallback() {
+      this.img = this.querySelector('img');
+      if (!this.img || this.canvas) return;
+      if (!matchMedia('(hover: hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      this.scale = 1;
+      this.canvas = document.createElement('canvas');
+      this.canvas.className = 'zoom-media__canvas';
+      this.canvas.setAttribute('aria-hidden', 'true');
+      this.ctx = this.canvas.getContext('2d');
+      this.picture = new Image();
+      this.picture.decoding = 'async';
+      this.picture.addEventListener('load', () => {
+        if (!this.canvas.isConnected) this.img.after(this.canvas);
+        this.draw();
+      });
+
+      this.syncSource = () => {
+        const src = this.img.currentSrc || this.img.src;
+        if (src && src !== this.picture.src) this.picture.src = src;
+      };
+      this.img.addEventListener('load', this.syncSource);
+      if (this.img.complete) this.syncSource();
+
+      this.trigger = this.closest('a') || this;
+      this.zoomIn = () => this.animateTo(1.04);
+      this.zoomOut = () => this.animateTo(1);
+      this.trigger.addEventListener('pointerenter', this.zoomIn);
+      this.trigger.addEventListener('pointerleave', this.zoomOut);
+      this.trigger.addEventListener('focusin', this.zoomIn);
+      this.trigger.addEventListener('focusout', this.zoomOut);
+
+      this.resizeObserver = new ResizeObserver(() => this.draw());
+      this.resizeObserver.observe(this);
+    }
+
+    disconnectedCallback() {
+      if (!this.canvas) return;
+      cancelAnimationFrame(this.frame);
+      this.resizeObserver.disconnect();
+      this.img.removeEventListener('load', this.syncSource);
+      this.trigger.removeEventListener('pointerenter', this.zoomIn);
+      this.trigger.removeEventListener('pointerleave', this.zoomOut);
+      this.trigger.removeEventListener('focusin', this.zoomIn);
+      this.trigger.removeEventListener('focusout', this.zoomOut);
+    }
+
+    animateTo(target) {
+      const from = this.scale;
+      const start = performance.now();
+      const duration = 600;
+      cancelAnimationFrame(this.frame);
+      const step = (now) => {
+        const progress = Math.min(1, (now - start) / duration);
+        this.scale = from + (target - from) * (1 - Math.pow(1 - progress, 3));
+        this.draw();
+        if (progress < 1) this.frame = requestAnimationFrame(step);
+      };
+      this.frame = requestAnimationFrame(step);
+    }
+
+    draw() {
+      const box = this.getBoundingClientRect();
+      const width = Math.round(box.width * devicePixelRatio);
+      const height = Math.round(box.height * devicePixelRatio);
+      if (!width || !height || !this.picture.naturalWidth) return;
+      if (this.canvas.width !== width || this.canvas.height !== height) {
+        this.canvas.width = width;
+        this.canvas.height = height;
+      }
+      const ratio = Math.max(width / this.picture.naturalWidth, height / this.picture.naturalHeight) * this.scale;
+      const drawWidth = this.picture.naturalWidth * ratio;
+      const drawHeight = this.picture.naturalHeight * ratio;
+      this.ctx.imageSmoothingEnabled = true;
+      this.ctx.imageSmoothingQuality = 'high';
+      this.ctx.clearRect(0, 0, width, height);
+      this.ctx.drawImage(this.picture, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
+    }
+  }
+
+  if (!customElements.get('zoom-media')) customElements.define('zoom-media', ZoomMedia);
+{% endjavascript %}

@@ -1,0 +1,59 @@
+{
+  "settings_groups": {
+    "logo": "Logo",
+    "colors": "Couleurs"
+  },
+  "names": {
+    "announcement_bar": "Barre d'annonce",
+    "header": "En-tête",
+    "footer": "Pied de page",
+    "hero": "Bannière d'accueil",
+    "featured_collection": "Collection mise en avant",
+    "box_promo": "Coffret à composer",
+    "box_size": "Taille de coffret",
+    "story": "Notre cacao",
+    "fact": "Chiffre clé",
+    "subscription": "Bandeau abonnement",
+    "main_page": "Page",
+    "main_404": "Page introuvable"
+  },
+  "labels": {
+    "logo": "Image du logo",
+    "logo_width": "Largeur du logo",
+    "favicon": "Icône d'onglet",
+    "background": "Fond",
+    "soft": "Fond doux",
+    "accent": "Accent",
+    "button_color": "Boutons et bandeaux",
+    "deep": "Vert profond",
+    "text_color": "Texte",
+    "text_soft": "Texte secondaire",
+    "border": "Bordures",
+    "text": "Texte",
+    "link": "Lien",
+    "menu": "Menu",
+    "eyebrow": "Surtitre",
+    "heading": "Titre",
+    "image": "Image",
+    "button_label": "Texte du bouton",
+    "button_link": "Lien du bouton",
+    "button_2_label": "Texte du second bouton",
+    "button_2_link": "Lien du second bouton",
+    "collection": "Collection",
+    "products_to_show": "Nombre de produits",
+    "link_label": "Texte du lien",
+    "title": "Titre",
+    "detail": "Détail",
+    "highlight": "Mettre en avant",
+    "value": "Valeur",
+    "label": "Libellé",
+    "small_image_1": "Petite image 1",
+    "small_image_2": "Petite image 2",
+    "small_image_3": "Petite image 3"
+  },
+  "info": {
+    "logo": "Sans image, le nom de la boutique s'affiche dans la police des titres.",
+    "button_color": "Fond des boutons, de la barre d'annonce et du bandeau abonnement. Gardez-le assez foncé pour le texte blanc.",
+    "heading_em": "Les mots en italique s'affichent en vert profond."
+  }
+}

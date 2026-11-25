@@ -1,0 +1,199 @@
+{%- assign menu = section.settings.menu -%}
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    {%- if menu.links.size > 0 -%}
+      <details class="mobile-nav">
+        <summary class="mobile-nav__toggle">
+          <span class="visually-hidden">{{ 'general.menu' | t }}</span>
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+            <path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </summary>
+        <nav class="mobile-nav__panel" aria-label="{{ 'general.menu' | t }}">
+          <ul>
+            {%- for link in menu.links -%}
+              <li>
+                <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      </details>
+    {%- endif -%}
+
+    <a class="site-header__logo" href="{{ routes.root_url }}">
+      {%- if settings.logo -%}
+        {%- assign logo_alt = settings.logo.alt | default: shop.name -%}
+        {{
+          settings.logo
+          | image_url: width: 600
+          | image_tag: alt: logo_alt, widths: '150, 300, 450, 600', sizes: 'var(--logo-width)', class: 'site-header__logo-image'
+        }}
+      {%- else -%}
+        {{ shop.name | escape }}
+      {%- endif -%}
+    </a>
+
+    {%- if menu.links.size > 0 -%}
+      <nav class="site-nav" aria-label="{{ 'general.menu' | t }}">
+        <ul>
+          {%- for link in menu.links -%}
+            <li>
+              <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <a class="site-header__cart" href="{{ routes.cart_url }}">
+      <span>{{ 'general.cart' | t }}</span>
+      <span class="site-header__count" aria-hidden="true">{{ cart.item_count }}</span>
+      <span class="visually-hidden">{{ 'general.cart_count' | t: count: cart.item_count }}</span>
+    </a>
+  </div>
+</header>
+
+{% stylesheet %}
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    min-height: 72px;
+  }
+
+  .site-header__logo {
+    font: 400 30px/1 var(--font-display);
+    letter-spacing: -0.015em;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .site-header__logo-image {
+    width: var(--logo-width);
+    height: auto;
+  }
+
+  .site-nav ul,
+  .mobile-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+
+  .site-nav a,
+  .mobile-nav a {
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .site-nav a:hover,
+  .site-nav a[aria-current] {
+    color: var(--color-deep);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .site-header__cart {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .site-header__count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding-inline: 6px;
+    border-radius: 11px;
+    background: var(--color-button);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .mobile-nav {
+    display: none;
+  }
+
+  .mobile-nav__toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: -10px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .mobile-nav__toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-nav__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 20;
+    padding: 8px var(--gutter) 20px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+  }
+
+  .mobile-nav__panel a {
+    display: block;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 17px;
+  }
+
+  @media (max-width: 860px) {
+    .site-header__inner {
+      position: relative;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    .site-nav {
+      display: none;
+    }
+
+    .mobile-nav {
+      display: block;
+    }
+
+    .site-header__logo {
+      font-size: 26px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.header",
+  "class": "header-section",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "t:labels.menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

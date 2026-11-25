@@ -2,3 +2,4 @@ NOTES.md
 node_modules/
 .env
 .shopify/
+scripts/etat-boutique.json
