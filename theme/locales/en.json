@@ -13,6 +13,24 @@
     "from_price": "From {{ price }}",
     "placeholder_title": "Product name"
   },
+  "collections": {
+    "product_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "filter": "Filter",
+    "apply": "Apply",
+    "price_from": "From",
+    "price_to": "To",
+    "sort_by": "Sort by",
+    "remove_filter": "Remove this filter",
+    "clear_all": "Clear all",
+    "empty": "No products match these filters.",
+    "pagination": "Collection pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{ current }} of {{ total }}"
+  },
   "templates": {
     "not_found": {
       "title": "We can't find this page",

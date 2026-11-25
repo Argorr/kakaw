@@ -15,7 +15,8 @@
     "fact": "Chiffre clé",
     "subscription": "Bandeau abonnement",
     "main_page": "Page",
-    "main_404": "Page introuvable"
+    "main_404": "Page introuvable",
+    "main_collection": "Collection"
   },
   "labels": {
     "logo": "Image du logo",
@@ -49,7 +50,10 @@
     "label": "Libellé",
     "small_image_1": "Petite image 1",
     "small_image_2": "Petite image 2",
-    "small_image_3": "Petite image 3"
+    "small_image_3": "Petite image 3",
+    "products_per_page": "Produits par page",
+    "show_filters": "Afficher les filtres",
+    "show_sort": "Afficher le tri"
   },
   "info": {
     "logo": "Sans image, le nom de la boutique s'affiche dans la police des titres.",

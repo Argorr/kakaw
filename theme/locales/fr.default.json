@@ -13,6 +13,24 @@
     "from_price": "À partir de {{ price }}",
     "placeholder_title": "Nom du produit"
   },
+  "collections": {
+    "product_count": {
+      "one": "{{ count }} produit",
+      "other": "{{ count }} produits"
+    },
+    "filter": "Filtrer",
+    "apply": "Appliquer",
+    "price_from": "De",
+    "price_to": "À",
+    "sort_by": "Trier par",
+    "remove_filter": "Retirer ce filtre",
+    "clear_all": "Tout effacer",
+    "empty": "Aucun produit ne correspond à ces filtres.",
+    "pagination": "Pages de la collection",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {{ current }} sur {{ total }}"
+  },
   "templates": {
     "not_found": {
       "title": "Cette page est introuvable",

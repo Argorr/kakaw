@@ -15,7 +15,8 @@
     "fact": "Key figure",
     "subscription": "Subscription banner",
     "main_page": "Page",
-    "main_404": "Page not found"
+    "main_404": "Page not found",
+    "main_collection": "Collection"
   },
   "labels": {
     "logo": "Logo image",
@@ -49,7 +50,10 @@
     "label": "Label",
     "small_image_1": "Small image 1",
     "small_image_2": "Small image 2",
-    "small_image_3": "Small image 3"
+    "small_image_3": "Small image 3",
+    "products_per_page": "Products per page",
+    "show_filters": "Show filters",
+    "show_sort": "Show sorting"
   },
   "info": {
     "logo": "Without an image, the shop name is shown in the heading font.",
