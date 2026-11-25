@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kakaw · Écriture à la main</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&family=Kaushan+Script&family=Caveat+Brush&family=Mansalva&family=Knewave&family=Great+Vibes&family=Pinyon+Script&family=Parisienne&family=Petit+Formal+Script&family=Damion&family=Cookie&family=Grand+Hotel&family=Oleo+Script&family=Caveat:wght@600&family=Kalam:wght@400&family=Gochi+Hand&family=Sedgwick+Ave&display=swap">
+<style>
+/* Seize écritures manuscrites pour choisir un style (pas une police) : le logo final sera un lettrage unique */
+:root{ --bg:#f5f6ef; --soft:#e2eacb; --accent:#5f8a32; --deep:#3b5a1d; --ink:#2b1d16; --ink-soft:#6d5a4f; --line:#dde2cf;
+  --display:"Young Serif",Georgia,serif; --body:"Figtree",system-ui,sans-serif; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:16px}
+header.top{padding-block:36px 8px}
+h1{font:400 clamp(30px,4vw,44px)/1.1 var(--display);margin:0 0 8px}
+.intro{color:var(--ink-soft);max-width:72ch;margin:0 0 14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;position:sticky;top:0;background:var(--bg);padding-block:10px;z-index:2;border-bottom:1px solid var(--line)}
+.tools button{font:500 13px var(--body);border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer}
+.tools button[aria-pressed="true"]{background:var(--deep);color:var(--bg);border-color:var(--deep)}
+.fam{padding-block:26px 6px}
+.fam h2{font:400 24px/1.2 var(--display);margin:0}
+.fam p{color:var(--ink-soft);margin:2px 0 14px;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card.dark{background:var(--deep);border-color:var(--deep)}
+.word{flex:1;display:grid;place-items:center;min-height:170px;padding:24px 16px;color:var(--deep);font-size:72px;line-height:1.1;white-space:nowrap}
+.dark .word{color:var(--bg)}
+.hdr{display:flex;align-items:center;gap:14px;padding:10px 14px;background:var(--bg);border-top:1px solid var(--line);font-size:12px;font-weight:500;color:var(--ink)}
+.hdr .mini{font-size:26px;color:var(--deep);line-height:1}
+.hdr nav{margin-left:auto;display:flex;gap:10px;color:var(--ink-soft)}
+.meta{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-soft);background:#fff}
+.fav{border:0;background:none;font-size:18px;cursor:pointer;color:var(--line);padding:0 2px;line-height:1}
+.fav[aria-pressed="true"]{color:var(--accent)}
+.only-fav .card:not(.is-fav){display:none}
+.only-fav .fam:not(:has(.is-fav)){display:none}
+footer{padding-block:30px 50px;color:var(--ink-soft);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Kakaw, écrit à la main</h1>
+  <p class="intro">Seize écritures réparties en quatre familles. Ce ne sont <strong>pas</strong> des logos : elles servent à trouver le geste qui te plaît. Le logo final sera un lettrage unique dessiné dans ce style puis nettoyé, avec des liaisons et des K retravaillés. Coche le cœur des écritures qui te parlent (le choix reste dans ton navigateur).</p>
+</div>
+<div class="wrap tools">
+  <button id="bgBtn" aria-pressed="false">Fond vert</button>
+  <button id="favBtn" aria-pressed="false">Mes favoris seulement</button>
+  <span id="count"></span>
+</div></header>
+
+<main class="wrap" id="list"></main>
+<footer class="wrap">Toutes les écritures viennent de Google Fonts et sont libres pour un usage commercial.</footer>
+
+<script>
+const F = [
+  { t:"Pinceau", d:"Trait épais et irrégulier, on sent l'outil. Le plus proche de la cabosse 1 : énergique et artisanal.",
+    f:[["Kaushan Script",64],["Caveat Brush",80],["Mansalva",74],["Knewave",66]] },
+  { t:"Plume calligraphique", d:"Pleins et déliés, lettres liées, très chic. Évoque la confiserie fine, mais demande du soin pour rester lisible en petit.",
+    f:[["Great Vibes",84],["Pinyon Script",66],["Parisienne",74],["Petit Formal Script",54]] },
+  { t:"Script rond et gourmand", d:"Écriture liée, généreuse et douce, un peu enseigne de pâtisserie. Chaleureux, lisible de loin.",
+    f:[["Damion",78],["Cookie",90],["Grand Hotel",80],["Oleo Script",70]] },
+  { t:"Carnet et feutre", d:"Comme une étiquette écrite à la main au comptoir. Simple et sympathique, plus décontracté que luxueux.",
+    f:[["Caveat",84],["Kalam",70],["Gochi Hand",76],["Sedgwick Ave",76]] },
+];
+const KEY = "kakaw-ecriture-favs";
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...favs])); } catch(e) {} };
+
+document.getElementById("list").innerHTML = F.map(fam => `
+<section class="fam"><h2>${fam.t}</h2><p>${fam.d}</p><div class="grid">
+${fam.f.map(([n,s]) => `
+  <article class="card${favs.has(n)?" is-fav":""}" data-n="${n}">
+    <div class="word" style="font-family:'${n}';font-size:${s}px">Kakaw</div>
+    <div class="hdr"><span class="mini" style="font-family:'${n}'">Kakaw</span><nav><span>Bonbons</span><span>Coffrets</span><span>Panier</span></nav></div>
+    <div class="meta"><span>${n}</span><button class="fav" aria-pressed="${favs.has(n)}" aria-label="Favori">♥</button></div>
+  </article>`).join("")}
+</div></section>`).join("");
+
+const count = () => document.getElementById("count").textContent = favs.size ? `${favs.size} favori${favs.size>1?"s":""}` : "";
+count();
+document.addEventListener("click", e => {
+  const b = e.target.closest(".fav"); if (!b) return;
+  const card = b.closest(".card"), n = card.dataset.n;
+  favs.has(n) ? favs.delete(n) : favs.add(n);
+  card.classList.toggle("is-fav", favs.has(n)); b.setAttribute("aria-pressed", favs.has(n)); save(); count();
+});
+document.getElementById("bgBtn").onclick = e => {
+  const on = e.target.getAttribute("aria-pressed") !== "true"; e.target.setAttribute("aria-pressed", on);
+  document.querySelectorAll(".card").forEach(c => c.classList.toggle("dark", on));
+};
+document.getElementById("favBtn").onclick = e => {
+  const on = e.target.getAttribute("aria-pressed") !== "true"; e.target.setAttribute("aria-pressed", on);
+  document.body.classList.toggle("only-fav", on);
+};
+</script>
+</body>
+</html>

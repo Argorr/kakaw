@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kakaw · Pistes de logo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Planche de logos : une piste par bande, déclinée en grand, en négatif, dans l'en-tête, en icône et sur un couvercle de coffret */
+:root{ --bg:#f5f6ef; --soft:#e2eacb; --accent:#5f8a32; --deep:#3b5a1d; --ink:#2b1d16; --ink-soft:#6d5a4f; --line:#dde2cf; --kraft:#c9a77c;
+  --display:"Young Serif",Georgia,serif; --body:"Figtree",system-ui,sans-serif; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+header.top{padding-block:36px 8px}
+h1{font:400 clamp(30px,4vw,44px)/1.1 var(--display);margin:0 0 8px}
+.intro{color:var(--ink-soft);max-width:68ch;margin:0}
+section.piste{padding-block:36px;border-bottom:1px solid var(--line)}
+.ph{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.letter{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+h2{font:400 28px/1.2 var(--display);margin:0}
+.desc{color:var(--ink-soft);max-width:72ch;margin:4px 0 20px}
+.board{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:14px}
+.tile{border-radius:10px;display:grid;place-items:center;padding:28px;min-height:180px;position:relative}
+.tile small{position:absolute;left:12px;top:10px;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.t-main{background:#fff;grid-row:span 2;min-height:380px}
+.t-dark{background:var(--deep);color:#f5f6ef}
+.t-soft{background:var(--soft)}
+.t-main svg{width:min(100%,460px);height:auto}
+.t-dark svg,.t-soft svg{width:min(100%,300px);height:auto}
+.row2{display:grid;grid-template-columns:1.4fr .6fr 1fr;gap:14px;margin-top:14px}
+.hdr{background:var(--bg);border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;gap:22px;padding:16px 20px;min-height:76px;flex-wrap:wrap}
+.hdr svg{height:30px;width:auto}
+.hdr nav{display:flex;gap:16px;font-size:13px;font-weight:500;color:var(--ink)}
+.hdr .cart{margin-left:auto;font-size:13px;font-weight:500}
+.icons{background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;align-items:end;justify-content:center;gap:16px;padding:16px;position:relative}
+.icons svg{display:block}
+.icons small,.lid-wrap small{position:absolute;left:12px;top:10px;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.tab{display:flex;align-items:center;gap:6px;background:#e9ebe3;border-radius:8px 8px 0 0;padding:6px 10px;font-size:12px;color:var(--ink)}
+.lid-wrap{background:#e9e4da;border-radius:10px;display:grid;place-items:center;padding:24px;position:relative}
+.lid{width:170px;aspect-ratio:1;background:var(--kraft);border-radius:6px;display:grid;place-items:center;box-shadow:0 10px 24px rgba(43,29,22,.18),inset 0 0 0 6px rgba(255,255,255,.08);position:relative}
+.lid::after{content:"";position:absolute;left:0;right:0;top:50%;height:16px;transform:translateY(-50%);background:var(--accent);opacity:.95}
+.lid svg{width:118px;height:auto;position:relative;z-index:1;background:var(--kraft);padding:6px 10px;border-radius:4px}
+.verdict{background:var(--ink);color:#efe7df}
+.verdict .wrap{padding-block:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.verdict h3{font:400 18px var(--display);color:#fff;margin:0 0 6px}
+.verdict p{margin:0;font-size:14px}
+@media (max-width:860px){
+  .board,.row2,.verdict .wrap{grid-template-columns:1fr}
+  .t-main{grid-row:auto;min-height:260px}
+  .hdr nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- fève de cacao : amande avec sillon central -->
+    <symbol id="bean" viewBox="-12 -18 24 36">
+      <path d="M0-17C9-14 11 10 0 17C-11 10-9-14 0-17Z" fill="currentColor"/>
+      <path d="M0-13C-3-5 3 5 0 13" fill="none" stroke="var(--bean-line,#fff)" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <!-- cabosse stylisée : fuseau à côtes -->
+    <symbol id="pod" viewBox="-30 -50 60 100">
+      <path d="M0-48C20-38 27-6 22 18C18 36 8 46 0 48C-8 46-18 36-22 18C-27-6-20-38 0-48Z" fill="currentColor"/>
+      <g fill="none" stroke="var(--pod-line,#f5f6ef)" stroke-width="2.4" stroke-linecap="round">
+        <path d="M0-42C-1-10-1 20 0 42"/>
+        <path d="M-9-36C-15-10-15 18-8 38"/>
+        <path d="M9-36C15-10 15 18 8 38"/>
+      </g>
+      <path d="M0-48C2-53 6-56 10-57" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top"><div class="wrap">
+  <h1>Pistes de logo Kakaw</h1>
+  <p class="intro">Trois pistes en Young Serif et palette Pistache. Chacune est montrée en grand, en négatif sur vert profond, dans l'en-tête du site, en icône d'onglet et sur un couvercle de coffret, parce qu'un logo doit tenir à toutes ces tailles.</p>
+</div></header>
+
+<!-- ============ PISTE A ============ -->
+<section class="piste"><div class="wrap">
+  <div class="ph"><span class="letter">Piste A</span><h2>Le mot et sa fève</h2></div>
+  <p class="desc">Le nom seul, avec une fève de cacao à la place du point final. Sobre et facile à reconnaître ; la fève devient l'icône du site.</p>
+  <div class="board">
+    <div class="tile t-main"><small>Logo</small>
+      <svg viewBox="0 0 470 130" role="img" aria-label="Kakaw"><text x="0" y="100" font-family="Young Serif, Georgia, serif" font-size="112" fill="#2b1d16" letter-spacing="-2">Kakaw</text><use href="#bean" x="408" y="62" width="40" height="40" style="color:#5f8a32"/></svg>
+    </div>
+    <div class="tile t-dark"><small>Négatif</small>
+      <svg viewBox="0 0 470 130" role="img" aria-label="Kakaw"><text x="0" y="100" font-family="Young Serif, Georgia, serif" font-size="112" fill="#f5f6ef" letter-spacing="-2">Kakaw</text><use href="#bean" x="408" y="62" width="40" height="40" style="color:#a9c97a;--bean-line:#3b5a1d"/></svg>
+    </div>
+    <div class="tile t-soft"><small>Sur vert doux</small>
+      <svg viewBox="0 0 470 130" role="img" aria-label="Kakaw"><text x="0" y="100" font-family="Young Serif, Georgia, serif" font-size="112" fill="#3b5a1d" letter-spacing="-2">Kakaw</text><use href="#bean" x="408" y="62" width="40" height="40" style="color:#5f8a32;--bean-line:#e2eacb"/></svg>
+    </div>
+  </div>
+  <div class="row2">
+    <div class="hdr"><svg viewBox="0 0 470 130" aria-label="Kakaw"><text x="0" y="100" font-family="Young Serif, Georgia, serif" font-size="112" fill="#2b1d16" letter-spacing="-2">Kakaw</text><use href="#bean" x="408" y="62" width="40" height="40" style="color:#5f8a32;--bean-line:#f5f6ef"/></svg><nav><span>Bonbons</span><span>Tablettes</span><span>Coffret</span></nav><span class="cart">Panier (2)</span></div>
+    <div class="icons"><small>Icône</small>
+      <svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#5f8a32"/><use href="#bean" x="17" y="9" width="30" height="46" style="color:#f5f6ef;--bean-line:#5f8a32"/></svg>
+      <svg width="32" height="32" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#5f8a32"/><use href="#bean" x="17" y="9" width="30" height="46" style="color:#f5f6ef;--bean-line:#5f8a32"/></svg>
+      <span class="tab"><svg width="16" height="16" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#5f8a32"/><use href="#bean" x="17" y="9" width="30" height="46" style="color:#f5f6ef;--bean-line:#5f8a32"/></svg>Kakaw</span>
+    </div>
+    <div class="lid-wrap"><small>Coffret</small><div class="lid"><svg viewBox="0 0 470 130" aria-label="Kakaw"><text x="0" y="100" font-family="Young Serif, Georgia, serif" font-size="112" fill="#2b1d16" letter-spacing="-2">Kakaw</text><use href="#bean" x="408" y="62" width="40" height="40" style="color:#3b5a1d;--bean-line:#c9a77c"/></svg></div></div>
+  </div>
+</div></section>
+
+<!-- ============ PISTE B ============ -->
+<section class="piste"><div class="wrap">
+  <div class="ph"><span class="letter">Piste B</span><h2>La cabosse</h2></div>
+  <p class="desc">Une cabosse dessinée à côtes, posée devant le nom. Raconte tout de suite le cacao et l'origine ; l'emblème fonctionne seul sur les réseaux et les emballages.</p>
+  <div class="board">
+    <div class="tile t-main"><small>Logo</small>
+      <svg viewBox="0 0 560 140" role="img" aria-label="Kakaw"><use href="#pod" x="0" y="8" width="72" height="120" style="color:#5f8a32;--pod-line:#fff"/><text x="92" y="104" font-family="Young Serif, Georgia, serif" font-size="108" fill="#2b1d16" letter-spacing="-2">Kakaw</text></svg>
+    </div>
+    <div class="tile t-dark"><small>Négatif</small>
+      <svg viewBox="0 0 560 140" role="img" aria-label="Kakaw"><use href="#pod" x="0" y="8" width="72" height="120" style="color:#a9c97a;--pod-line:#3b5a1d"/><text x="92" y="104" font-family="Young Serif, Georgia, serif" font-size="108" fill="#f5f6ef" letter-spacing="-2">Kakaw</text></svg>
+    </div>
+    <div class="tile t-soft"><small>Emblème seul</small>
+      <svg viewBox="0 0 120 120" style="width:120px"><circle cx="60" cy="60" r="58" fill="#3b5a1d"/><use href="#pod" x="33" y="16" width="54" height="90" style="color:#e2eacb;--pod-line:#3b5a1d"/></svg>
+    </div>
+  </div>
+  <div class="row2">
+    <div class="hdr"><svg viewBox="0 0 560 140" aria-label="Kakaw"><use href="#pod" x="0" y="8" width="72" height="120" style="color:#5f8a32;--pod-line:#f5f6ef"/><text x="92" y="104" font-family="Young Serif, Georgia, serif" font-size="108" fill="#2b1d16" letter-spacing="-2">Kakaw</text></svg><nav><span>Bonbons</span><span>Tablettes</span><span>Coffret</span></nav><span class="cart">Panier (2)</span></div>
+    <div class="icons"><small>Icône</small>
+      <svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#3b5a1d"/><use href="#pod" x="17" y="5" width="30" height="54" style="color:#e2eacb;--pod-line:#3b5a1d"/></svg>
+      <svg width="32" height="32" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#3b5a1d"/><use href="#pod" x="17" y="5" width="30" height="54" style="color:#e2eacb;--pod-line:#3b5a1d"/></svg>
+      <span class="tab"><svg width="16" height="16" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#3b5a1d"/><use href="#pod" x="17" y="5" width="30" height="54" style="color:#e2eacb;--pod-line:#3b5a1d"/></svg>Kakaw</span>
+    </div>
+    <div class="lid-wrap"><small>Coffret</small><div class="lid"><svg viewBox="0 0 560 140" aria-label="Kakaw"><use href="#pod" x="0" y="8" width="72" height="120" style="color:#3b5a1d;--pod-line:#c9a77c"/><text x="92" y="104" font-family="Young Serif, Georgia, serif" font-size="108" fill="#2b1d16" letter-spacing="-2">Kakaw</text></svg></div></div>
+  </div>
+</div></section>
+
+<!-- ============ PISTE C ============ -->
+<section class="piste"><div class="wrap">
+  <div class="ph"><span class="letter">Piste C</span><h2>Le sceau</h2></div>
+  <p class="desc">Un cachet rond, comme sur les anciennes étiquettes de confiserie : un grand K au centre, « Kakaw · Chocolatier · Paris » sur le pourtour. Le nom s'écrit à côté dans l'en-tête ; le sceau sert d'icône et de tampon sur les coffrets.</p>
+  <div class="board">
+    <div class="tile t-main"><small>Sceau</small>
+      <svg viewBox="0 0 240 240" role="img" aria-label="Kakaw, chocolatier, Paris" style="width:min(100%,300px)">
+        <defs><path id="ring" d="M120 120m-86 0a86 86 0 1 1 172 0a86 86 0 1 1-172 0"/></defs>
+        <circle cx="120" cy="120" r="116" fill="#5f8a32"/><circle cx="120" cy="120" r="108" fill="none" stroke="#f5f6ef" stroke-width="1.5"/><circle cx="120" cy="120" r="66" fill="none" stroke="#f5f6ef" stroke-width="1.5"/>
+        <text font-family="Figtree, sans-serif" font-weight="700" font-size="17" letter-spacing="5.2" fill="#f5f6ef"><textPath href="#ring" startOffset="0">KAKAW · CHOCOLATIER · PARIS ·</textPath></text>
+        <text x="120" y="148" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="84" fill="#f5f6ef">K</text>
+      </svg>
+    </div>
+    <div class="tile t-dark"><small>Négatif</small>
+      <svg viewBox="0 0 240 240" style="width:150px" aria-label="Kakaw">
+        <circle cx="120" cy="120" r="116" fill="#f5f6ef"/><circle cx="120" cy="120" r="108" fill="none" stroke="#3b5a1d" stroke-width="1.5"/><circle cx="120" cy="120" r="66" fill="none" stroke="#3b5a1d" stroke-width="1.5"/>
+        <text font-family="Figtree, sans-serif" font-weight="700" font-size="17" letter-spacing="5.2" fill="#3b5a1d"><textPath href="#ring">KAKAW · CHOCOLATIER · PARIS ·</textPath></text>
+        <text x="120" y="148" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="84" fill="#3b5a1d">K</text>
+      </svg>
+    </div>
+    <div class="tile t-soft"><small>Avec le nom</small>
+      <svg viewBox="0 0 520 130" aria-label="Kakaw"><circle cx="62" cy="65" r="58" fill="#3b5a1d"/><text x="62" y="92" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="74" fill="#e2eacb">K</text><text x="142" y="98" font-family="Young Serif, Georgia, serif" font-size="96" fill="#3b5a1d" letter-spacing="-2">Kakaw</text></svg>
+    </div>
+  </div>
+  <div class="row2">
+    <div class="hdr"><svg viewBox="0 0 520 130" aria-label="Kakaw"><circle cx="62" cy="65" r="58" fill="#5f8a32"/><text x="62" y="92" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="74" fill="#f5f6ef">K</text><text x="142" y="98" font-family="Young Serif, Georgia, serif" font-size="96" fill="#2b1d16" letter-spacing="-2">Kakaw</text></svg><nav><span>Bonbons</span><span>Tablettes</span><span>Coffret</span></nav><span class="cart">Panier (2)</span></div>
+    <div class="icons"><small>Icône</small>
+      <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#5f8a32"/><text x="32" y="45" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="38" fill="#f5f6ef">K</text></svg>
+      <svg width="32" height="32" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#5f8a32"/><text x="32" y="45" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="38" fill="#f5f6ef">K</text></svg>
+      <span class="tab"><svg width="16" height="16" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#5f8a32"/><text x="32" y="45" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="38" fill="#f5f6ef">K</text></svg>Kakaw</span>
+    </div>
+    <div class="lid-wrap"><small>Coffret</small><div class="lid"><svg viewBox="0 0 240 240" aria-label="Kakaw" style="width:96px;padding:0;background:transparent">
+        <circle cx="120" cy="120" r="116" fill="#3b5a1d"/><circle cx="120" cy="120" r="108" fill="none" stroke="#c9a77c" stroke-width="1.5"/><circle cx="120" cy="120" r="66" fill="none" stroke="#c9a77c" stroke-width="1.5"/>
+        <text font-family="Figtree, sans-serif" font-weight="700" font-size="17" letter-spacing="5.2" fill="#c9a77c"><textPath href="#ring">KAKAW · CHOCOLATIER · PARIS ·</textPath></text>
+        <text x="120" y="148" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="84" fill="#c9a77c">K</text>
+      </svg></div></div>
+  </div>
+</div></section>
+
+<div class="verdict"><div class="wrap">
+  <div><h3>A · Le mot et sa fève</h3><p>Le plus sobre et le plus facile à lire. La fève est un petit détail qui suffit à dire « chocolat ».</p></div>
+  <div><h3>B · La cabosse</h3><p>Le plus parlant : on comprend le métier sans lire. Fait écho aux photos de plantation et à l'histoire maya.</p></div>
+  <div><h3>C · Le sceau</h3><p>Le plus « maison » : rappelle les étiquettes de confiserie, comme Young Serif. Très beau en tampon sur les coffrets.</p></div>
+</div></div>
+
+</body>
+</html>

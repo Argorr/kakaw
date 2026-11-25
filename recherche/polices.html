@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kakaw · Associations de polices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Young+Serif&family=Figtree:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Manrope:wght@400;500;600&display=swap">
+<style>
+/* Même maquette en palette Pistache. Seules les polices changent. */
+:root{ --ink:#2b1d16; --ink-soft:#6d5a4f; --white:#ffffff;
+  --bg:#f5f6ef; --soft:#e2eacb; --accent:#5f8a32; --on-accent:#ffffff; --deep:#3b5a1d; --line:#dde2cf;
+  --display:"Fraunces",Georgia,serif; --body:"Inter",system-ui,sans-serif;
+  --h-w:400; --h-track:-.01em; --logo-w:600; --em:italic; --h-scale:1; }
+.f-fraunces  { --display:"Fraunces",Georgia,serif; --body:"Inter",system-ui,sans-serif; --h-w:400; --h-track:-.01em; --logo-w:600; --em:italic; --h-scale:1 }
+.f-instrument{ --display:"Instrument Serif",Georgia,serif; --body:"Instrument Sans",system-ui,sans-serif; --h-w:400; --h-track:-.015em; --logo-w:400; --em:italic; --h-scale:1.12 }
+.f-young     { --display:"Young Serif",Georgia,serif; --body:"Figtree",system-ui,sans-serif; --h-w:400; --h-track:-.015em; --logo-w:400; --em:normal; --h-scale:.95 }
+.f-bricolage { --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif; --h-w:500; --h-track:-.035em; --logo-w:700; --em:normal; --h-scale:1 }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);transition:background .3s}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+
+/* Sélecteur de palette (hors maquette) */
+.picker{position:sticky;top:0;z-index:20;background:#1b1411;color:#f4ece6}
+.picker .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:12px}
+.picker strong{font:600 14px var(--body)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{display:flex;align-items:center;gap:8px;border:1px solid #4a3b33;background:transparent;color:#f4ece6;border-radius:999px;padding:6px 14px 6px 6px;font:500 14px var(--body);cursor:pointer}
+.tab[aria-pressed="true"]{background:#f4ece6;color:#1b1411;border-color:#f4ece6}
+.tab:focus-visible,.btn:focus-visible{outline:2px solid #f0b429;outline-offset:2px}
+.dots{display:flex}
+.dots i{width:18px;height:18px;border-radius:50%;border:2px solid #1b1411;margin-left:-6px}
+.dots i:first-child{margin-left:0}
+.hint{font-size:13px;color:#b9a79b;margin-left:auto}
+
+/* Maquette */
+.announce{background:var(--accent);color:var(--on-accent);text-align:center;font:500 13px var(--body);padding:8px 16px}
+header.site{border-bottom:1px solid var(--line);background:var(--bg)}
+header.site .wrap{display:flex;align-items:center;gap:28px;padding-block:18px}
+.logo{font:var(--logo-w) 30px/1 var(--display);letter-spacing:var(--h-track);color:var(--ink)}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:22px;font-weight:500;font-size:14px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none}
+.cart{margin-left:auto;font-size:14px;font-weight:500}
+.cart b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--accent);color:var(--on-accent);font-size:12px;margin-left:6px}
+
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;padding-block:56px}
+.eyebrow{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--deep);margin:0 0 14px}
+h1{font:var(--h-w) calc(var(--h-scale) * clamp(36px,5vw,60px))/1.05 var(--display);margin:0 0 18px;text-wrap:balance;letter-spacing:var(--h-track)}
+h1 em{font-style:var(--em);color:var(--deep)}
+.lead{color:var(--ink-soft);font-size:17px;max-width:44ch;margin:0 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;border-radius:6px;padding:13px 22px;font:600 15px var(--body);text-decoration:none;cursor:pointer;border:0}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.hero-img{border-radius:10px;overflow:hidden;aspect-ratio:3/2}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+
+section.block{padding-block:56px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+h2{font:var(--h-w) calc(var(--h-scale) * clamp(28px,3.4vw,40px))/1.1 var(--display);margin:0;text-wrap:balance;letter-spacing:var(--h-track)}
+.more{color:var(--deep);font-weight:600;font-size:14px;text-decoration:none;border-bottom:1.5px solid currentColor}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.p{display:flex;flex-direction:column;gap:10px}
+.p .ph{aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:var(--soft);position:relative}
+.p .ph img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:10px;left:10px;background:var(--bg);color:var(--deep);font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:4px}
+.p h3{font:600 16px/1.3 var(--body);margin:0}
+.p .d{color:var(--ink-soft);font-size:13px;margin:0}
+.p .price{font-weight:600;font-variant-numeric:tabular-nums}
+
+.box{background:var(--soft)}
+.box .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-block:56px}
+.box .img{border-radius:10px;overflow:hidden;aspect-ratio:1/1}
+.box .img img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.sizes{display:flex;gap:12px;margin:22px 0 26px;flex-wrap:wrap}
+.size{background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:14px 18px;min-width:150px}
+.size.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.size b{display:block;font:600 20px var(--display)}
+.size span{font-size:13px;color:var(--ink-soft)}
+
+.origin .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center;padding-block:56px}
+.origin .img{border-radius:10px;overflow:hidden;aspect-ratio:3/4}
+.origin .img img{width:100%;height:100%;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;border-top:1px solid var(--line);padding-top:22px}
+.facts b{display:block;font:var(--h-w) 32px/1 var(--display);color:var(--deep);font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--ink-soft)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.trio div{aspect-ratio:1;border-radius:8px;overflow:hidden}
+.trio img{width:100%;height:100%;object-fit:cover}
+
+.sub{background:var(--accent);color:var(--on-accent)}
+.sub .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-block:40px}
+.sub h2{color:inherit}
+.sub p{margin:6px 0 0;opacity:.85}
+.sub .btn{background:var(--on-accent);color:var(--accent)}
+footer{padding-block:28px;color:var(--ink-soft);font-size:13px;border-top:1px solid var(--line)}
+
+.note{background:#1b1411;color:#d9cbc1;font-size:14px}
+.note .wrap{padding-block:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.note h3{color:#f4ece6;font:600 15px var(--body);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.note p{margin:0}
+.note .wrap{grid-template-columns:repeat(4,1fr)}
+.aa{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#5f8a32;color:#fff;font-size:15px;line-height:1}
+.tab small{opacity:.65;font-weight:400}
+.note .on-now{outline:1.5px solid #8fb35f;outline-offset:8px;border-radius:4px}
+
+@media (max-width:860px){
+  .hero .wrap,.box .wrap,.origin .wrap{grid-template-columns:1fr;gap:28px}
+  .products{grid-template-columns:repeat(2,1fr)}
+  nav{display:none}
+  .note .wrap{grid-template-columns:1fr}
+  .hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){body{transition:none}}
+</style>
+</head>
+<body class="f-fraunces">
+
+<div class="picker"><div class="wrap">
+  <strong>Polices :</strong>
+  <div class="tabs" id="tabs">
+    <button class="tab" data-p="f-fraunces" aria-pressed="true"><span class="aa" style="font-family:'Fraunces',serif">Aa</span>Fraunces + Inter <small>(actuelle)</small></button>
+    <button class="tab" data-p="f-instrument" aria-pressed="false"><span class="aa" style="font-family:'Instrument Serif',serif">Aa</span>Instrument Serif + Sans</button>
+    <button class="tab" data-p="f-young" aria-pressed="false"><span class="aa" style="font-family:'Young Serif',serif">Aa</span>Young Serif + Figtree</button>
+    <button class="tab" data-p="f-bricolage" aria-pressed="false"><span class="aa" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700">Aa</span>Bricolage + Manrope</button>
+  </div>
+  <span class="hint">Touches 1 à 4 pour passer de l'une à l'autre</span>
+</div></div>
+
+<div class="announce">Livraison offerte dès 45 € · France, Royaume-Uni, Suisse</div>
+
+<header class="site"><div class="wrap">
+  <div class="logo">Kakaw<span>.</span></div>
+  <nav><a href="#">Bonbons</a><a href="#">Tablettes</a><a href="#">Coffret à composer</a><a href="#">Abonnement</a><a href="#">Notre cacao</a></nav>
+  <div class="cart">Panier<b>2</b></div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Chocolatier · Paris</p>
+    <h1>Le cacao, de la cabosse <em>à la boîte</em>.</h1>
+    <p class="lead">Truffes, bonbons et tablettes travaillés en petites séries, à partir de fèves dont on connaît la plantation.</p>
+    <div class="ctas"><a class="btn primary" href="#">Composer mon coffret</a><a class="btn ghost" href="#">Voir les bonbons</a></div>
+  </div>
+  <div class="hero-img"><img src="../photos/coffrets/046-deux-truffes-dans-une-petite-boite-unsplash.jpg" alt="Deux truffes dans une boîte en carton kraft"></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="head"><h2>Nos best-sellers</h2><a class="more" href="#">Toute la boutique</a></div>
+  <div class="products">
+    <div class="p"><div class="ph"><span class="badge">Nouveau</span><img src="../photos/bonbons/015-truffes-roulees-dans-le-cacao-unsplash.jpg" alt=""></div><h3>Truffes cacao pur</h3><p class="d">Ganache 70 %, roulées dans le cacao · 12 pièces</p><span class="price">18,00 €</span></div>
+    <div class="p"><div class="ph"><img src="../photos/bonbons/020-bonbons-faits-main-demi-coques-pexels.jpg" alt=""></div><h3>Bonbons de Noël</h3><p class="d">Praliné noisette, caramel beurre salé · 9 pièces</p><span class="price">16,50 €</span></div>
+    <div class="p"><div class="ph"><img src="../photos/tablettes/068-tablette-sur-table-blanche-unsplash.jpg" alt=""></div><h3>Tablette lait 45 %</h3><p class="d">Grué de cacao torréfié · 80 g</p><span class="price">7,90 €</span></div>
+    <div class="p"><div class="ph"><span class="badge">Cadeau</span><img src="../photos/coffrets/057-coffret-de-truffes-assorties-pexels.jpg" alt=""></div><h3>Coffret Signature</h3><p class="d">Assortiment de la maison · 16 pièces</p><span class="price">32,00 €</span></div>
+  </div>
+</div></section>
+
+<section class="box"><div class="wrap">
+  <div class="img"><img src="../photos/coffrets/063-pralines-en-boite-et-carte-pexels.jpg" alt="Pralines dans une boîte avec une carte"></div>
+  <div>
+    <p class="eyebrow">Coffret à composer</p>
+    <h2>Choisissez chaque pièce, on s'occupe du ruban.</h2>
+    <div class="sizes">
+      <div class="size"><b>9 pièces</b><span>19,00 € · −5 %</span></div>
+      <div class="size on"><b>16 pièces</b><span>31,00 € · −10 %</span></div>
+    </div>
+    <a class="btn primary" href="#">Commencer mon coffret</a>
+  </div>
+</div></section>
+
+<section class="origin"><div class="wrap">
+  <div class="img"><img src="../photos/cacao/111-cabosse-jaune-sur-tronc-moussu-unsplash.jpg" alt="Cabosse jaune sur un tronc moussu"></div>
+  <div>
+    <p class="eyebrow">Notre cacao</p>
+    <h2>Kakaw, c'est le mot maya pour le cacao.</h2>
+    <p class="lead" style="margin-top:16px">On achète nos fèves directement à trois coopératives. Chaque tablette indique la plantation et l'année de récolte.</p>
+    <div class="trio">
+      <div><img src="../photos/cacao/109-feves-sechees-dans-la-main-unsplash.jpg" alt=""></div>
+      <div><img src="../photos/cacao/117-fruits-du-cacaoyer-unsplash.jpg" alt=""></div>
+      <div><img src="../photos/textures/176-chocolat-fondu-qui-coule-d-une-spatule-unsplash.jpg" alt=""></div>
+    </div>
+    <div class="facts">
+      <div><b>3</b><span>coopératives partenaires</span></div>
+      <div><b>72 h</b><span>de conchage</span></div>
+      <div><b>0</b><span>arôme ajouté</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sub"><div class="wrap">
+  <div><h2>Une boîte surprise chaque mois</h2><p>12 bonbons de saison, livrés chez vous. Sans engagement.</p></div>
+  <a class="btn" href="#">S'abonner · 24 € / mois</a>
+</div></section>
+
+<footer><div class="wrap">Maquette de travail · textes et prix provisoires · photos Unsplash et Pexels (voir photos/CREDITS.md)</div></footer>
+
+<div class="note"><div class="wrap">
+  <div data-n="f-fraunces"><h3>Fraunces + Inter</h3><p>Serif à l'ancienne avec un peu de fantaisie dans les courbes. Artisanal et rassurant. Inter est très lisible mais très répandue.</p></div>
+  <div data-n="f-instrument"><h3>Instrument Serif + Instrument Sans</h3><p>Serif fine et étroite, très mode et éditoriale. Le côté maison parisienne. Les titres doivent rester grands pour bien se lire.</p></div>
+  <div data-n="f-young"><h3>Young Serif + Figtree</h3><p>Serif ronde et épaisse, gourmande, qui évoque les vieilles étiquettes de confiserie. Figtree est douce et amicale. La plus chaleureuse.</p></div>
+  <div data-n="f-bricolage"><h3>Bricolage Grotesque + Manrope</h3><p>Sans empattements avec du caractère, très actuelle. Plus épicerie fine contemporaine que chocolatier traditionnel.</p></div>
+</div></div>
+
+<script>
+const tabs = [...document.querySelectorAll(".tab")];
+function setP(p){
+  document.body.className = p;
+  tabs.forEach(t => t.setAttribute("aria-pressed", String(t.dataset.p === p)));
+  document.querySelectorAll(".note [data-n]").forEach(n => n.classList.toggle("on-now", n.dataset.n === p));
+  try { localStorage.setItem("kakaw-fonts", p); } catch(e) {}
+}
+tabs.forEach(t => t.onclick = () => setP(t.dataset.p));
+document.addEventListener("keydown", e => { const i = ["1","2","3","4"].indexOf(e.key); if (i > -1) setP(tabs[i].dataset.p); });
+setP("f-fraunces");
+try { const s = localStorage.getItem("kakaw-fonts"); if (s && s.startsWith("f-")) setP(s); } catch(e) {}
+</script>
+</body>
+</html>

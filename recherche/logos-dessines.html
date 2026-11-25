@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kakaw · Cabosses dessinées</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Les trois cabosses dessinées par IA, détourées et recolorées, dans la mise en page habituelle */
+:root{ --bg:#f5f6ef; --soft:#e2eacb; --accent:#5f8a32; --deep:#3b5a1d; --ink:#2b1d16; --ink-soft:#6d5a4f; --line:#dde2cf;
+  --display:"Young Serif",Georgia,serif; --body:"Figtree",system-ui,sans-serif; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left))}
+header.top{padding-block:36px 12px}
+h1{font:400 clamp(30px,4vw,44px)/1.1 var(--display);margin:0 0 8px}
+.intro{color:var(--ink-soft);max-width:70ch;margin:0}
+.v{padding-block:28px;border-bottom:1px solid var(--line)}
+.vh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.num{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+h2{font:400 24px/1.2 var(--display);margin:0}
+.desc{color:var(--ink-soft);margin:2px 0 16px;max-width:72ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{border-radius:10px;display:grid;place-items:center;padding:32px 24px 24px;min-height:260px;position:relative}
+.tile small,.hdr small,.icons small{position:absolute;left:12px;top:10px;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.light{background:#fff}.dark{background:var(--deep);color:var(--bg)}.cream{background:var(--bg);border:1px solid var(--line)}
+.row2{grid-column:1/-1;display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+
+/* Assemblage : dessin + nom */
+.lockup{display:flex;align-items:center;gap:.35em;font:400 64px/1 var(--display);letter-spacing:-.01em}
+.lockup img{height:1.7em;width:auto;display:block}
+.lockup.wide img{height:1.25em}
+.stack{display:flex;flex-direction:column;align-items:center;gap:14px;font:400 44px/1 var(--display)}
+.stack img{height:150px;width:auto}
+.stack.wide img{height:110px}
+
+.hdr{background:var(--bg);border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;gap:24px;padding:30px 20px 16px;position:relative;font-size:13px;font-weight:500}
+.hdr .lockup{font-size:26px}
+.hdr nav{display:flex;gap:18px;margin-left:auto}
+.icons{background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;align-items:flex-end;justify-content:center;gap:18px;padding:34px 14px 16px;position:relative}
+.ic{background:var(--soft);border-radius:22%;display:grid;place-items:center}
+.ic img{height:80%;width:auto}
+.ic.wide img{height:auto;width:84%}
+.icons figure{margin:0;display:grid;justify-items:center;gap:6px;font-size:11px;color:var(--ink-soft)}
+.tab{display:flex;align-items:center;gap:6px;background:#eceee6;border-radius:8px 8px 0 0;padding:6px 10px;font-size:12px}
+.tab img{width:16px;height:16px;object-fit:contain}
+
+.src{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--ink-soft);margin-top:12px}
+.src img{height:56px;border:1px solid var(--line);border-radius:6px;background:#fff}
+@media (max-width:860px){.grid,.row2{grid-template-columns:1fr}.lockup{font-size:44px}.hdr nav{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <h1>Trois cabosses dessinées</h1>
+  <p class="intro">Les dessins générés à partir de <code>prompts-logo.md</code>, détourés (fond transparent) puis recolorés en vert profond #3b5a1d, en brun cacao #2b1d16 et en blanc. Le nom reste en Young Serif. Rien n'est retouché à la main pour l'instant : on choisit d'abord le dessin, je le nettoie ensuite.</p>
+</div></header>
+
+<main id="variants"></main>
+
+<script>
+const D = "logo-ia/detoure/";
+const V = [
+  { n:1, t:"Pinceau et encre", wide:false,
+    d:"Trait épais et vivant, texture de pinceau sec. C'est le plus lisible en petit : il tient encore à 32 px et reste reconnaissable à 16 px." },
+  { n:2, t:"Gravure à la plume", wide:false,
+    d:"Branche, feuille et hachures fines, très « étiquette de confiserie ancienne ». Le plus élégant en grand, mais les hachures se bouchent sous 48 px : il faudrait une version simplifiée pour l'icône." },
+  { n:3, t:"Cabosse ouverte au feutre", wide:true,
+    d:"Montre les fèves, donc le plus parlant sur le produit. Format couché : il s'aligne bien dans un en-tête, moins bien dans une icône carrée." },
+];
+const img = (v,c) => `<img src="${D}cabosse-${v.n}-${c}.png" alt="">`;
+const lockup = (v,c,txt) => `<div class="lockup${v.wide?" wide":""}" style="color:${txt}">${img(v,c)}<span>Kakaw</span></div>`;
+
+document.getElementById("variants").innerHTML = V.map(v => `
+<section class="v"><div class="wrap">
+  <div class="vh"><span class="num">Cabosse ${v.n}</span><h2>${v.t}</h2></div>
+  <p class="desc">${v.d}</p>
+  <div class="grid">
+    <div class="tile light"><small>Logo · vert + cacao</small>${lockup(v,"vert","#2b1d16")}</div>
+    <div class="tile cream"><small>Logo · tout cacao</small>${lockup(v,"cacao","#2b1d16")}</div>
+    <div class="tile dark"><small>Négatif</small>${lockup(v,"blanc","#f5f6ef")}</div>
+    <div class="tile light"><small>Empilé (étiquette, coffret)</small><div class="stack${v.wide?" wide":""}">${img(v,"vert")}<span>Kakaw</span></div></div>
+    <div class="row2">
+      <div class="hdr"><small>En-tête du site</small>${lockup(v,"vert","#2b1d16")}<nav><span>Bonbons</span><span>Coffrets</span><span>Tablettes</span><span>Panier (2)</span></nav></div>
+      <div class="icons"><small>Icônes</small>
+        <figure><div class="ic${v.wide?" wide":""}" style="width:96px;height:96px">${img(v,"vert")}</div>96 px</figure>
+        <figure><div class="ic${v.wide?" wide":""}" style="width:48px;height:48px">${img(v,"vert")}</div>48 px</figure>
+        <figure><div class="ic${v.wide?" wide":""}" style="width:32px;height:32px">${img(v,"vert")}</div>32 px</figure>
+        <figure><div class="tab">${img(v,"cacao")}Kakaw</div>onglet 16 px</figure>
+      </div>
+    </div>
+  </div>
+  <div class="src"><img src="logo-ia/cabosse-${v.n}x.jpg" alt="">Image d'origine</div>
+</div></section>`).join("");
+</script>
+</body>
+</html>

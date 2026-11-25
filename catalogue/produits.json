@@ -1,0 +1,303 @@
+{
+  "_info": "Catalogue Kakaw validé le 24 novembre 2026. Prix de base en EUR (marché France). Servira aux scripts de création des produits (Admin API).",
+  "regles": {
+    "coffret_a_composer": {
+      "prix_piece": 2.2,
+      "tailles": {
+        "9": {
+          "remise_pct": 5
+        },
+        "16": {
+          "remise_pct": 10
+        }
+      }
+    },
+    "metafields": [
+      "cacao_pct",
+      "origine",
+      "allergenes",
+      "poids_g",
+      "conservation"
+    ]
+  },
+  "collections": [
+    {
+      "handle": "bonbons",
+      "titre": "Bonbons à la pièce",
+      "produits": [
+        {
+          "handle": "bonbon-praline-noisette",
+          "titre": "Praliné noisette du Piémont",
+          "chocolat": "lait",
+          "prix": 2.2,
+          "photo": "photos/bonbons-ia/bonbon-01-praline-noisette.jpg"
+        },
+        {
+          "handle": "bonbon-caramel-beurre-sale",
+          "titre": "Caramel beurre salé",
+          "chocolat": "lait",
+          "prix": 2.2,
+          "photo": "photos/bonbons-ia/bonbon-02-caramel-beurre-sale.jpg"
+        },
+        {
+          "handle": "bonbon-ganache-70",
+          "titre": "Ganache grand cru 70 %",
+          "chocolat": "noir",
+          "prix": 2.2,
+          "photo": "photos/bonbons-ia/bonbon-03-ganache-70.jpg"
+        },
+        {
+          "handle": "bonbon-framboise",
+          "titre": "Framboise",
+          "chocolat": "noir",
+          "prix": 2.2,
+          "photo": "photos/bonbons-ia/bonbon-04-framboise.jpg"
+        },
+        {
+          "handle": "bonbon-passion-mangue",
+          "titre": "Passion-mangue",
+          "chocolat": "lait",
+          "prix": 2.2,
+          "photo": "photos/bonbons-ia/bonbon-05-passion-mangue.jpg"
+        },
+        {
+          "handle": "bonbon-pistache",
+          "titre": "Pistache de Sicile",
+          "chocolat": "blanc",
+          "prix": 2.2,
+          "photo": "photos/bonbons-ia/bonbon-06-pistache.jpg"
+        },
+        {
+          "handle": "bonbon-gianduja-amande",
+          "titre": "Gianduja amande",
+          "chocolat": "lait",
+          "prix": 2.2,
+          "photo": "photos/bonbons-ia/bonbon-07-gianduja-amande.jpg"
+        },
+        {
+          "handle": "bonbon-cafe",
+          "titre": "Café d'Éthiopie",
+          "chocolat": "noir",
+          "prix": 2.2,
+          "photo": "photos/bonbons-ia/bonbon-08-cafe.jpg"
+        },
+        {
+          "handle": "bonbon-yuzu",
+          "titre": "Yuzu",
+          "chocolat": "noir",
+          "prix": 2.2,
+          "photo": "photos/bonbons-ia/bonbon-09-yuzu.jpg"
+        },
+        {
+          "handle": "bonbon-earl-grey",
+          "titre": "Thé Earl Grey",
+          "chocolat": "noir",
+          "prix": 2.2,
+          "photo": "photos/bonbons-ia/bonbon-10-earl-grey.jpg"
+        },
+        {
+          "handle": "bonbon-miel-sarrasin",
+          "titre": "Miel et sarrasin",
+          "chocolat": "lait",
+          "prix": 2.2,
+          "photo": "photos/bonbons-ia/bonbon-11-miel-sarrasin.jpg"
+        },
+        {
+          "handle": "bonbon-cacao-maya",
+          "titre": "Cacao maya : piment et cannelle",
+          "chocolat": "noir",
+          "prix": 2.2,
+          "photo": "photos/bonbons-ia/bonbon-12-cacao-maya.jpg"
+        }
+      ]
+    },
+    {
+      "handle": "coffrets",
+      "titre": "Coffrets",
+      "produits": [
+        {
+          "handle": "coffret-a-composer",
+          "titre": "Coffret à composer",
+          "variantes": [
+            {
+              "option": "9 pièces",
+              "prix": 19.8
+            },
+            {
+              "option": "16 pièces",
+              "prix": 35.2
+            }
+          ],
+          "note": "Prix avant remise ; la Function applique -5 % / -10 %.",
+          "photo": "photos/coffrets/063-pralines-en-boite-et-carte-pexels.jpg"
+        },
+        {
+          "handle": "coffret-signature",
+          "titre": "Coffret Signature",
+          "description_courte": "16 pièces choisies par la maison",
+          "prix": 32,
+          "photo": "photos/coffrets/057-coffret-de-truffes-assorties-pexels.jpg"
+        },
+        {
+          "handle": "coffret-decouverte",
+          "titre": "Coffret Découverte",
+          "description_courte": "9 pièces",
+          "prix": 19,
+          "photo": "photos/bonbons/025-chocolats-marbres-sur-plateau-en-bois-pexels.jpg"
+        },
+        {
+          "handle": "duo-de-truffes",
+          "titre": "Duo de truffes",
+          "description_courte": "Petit cadeau",
+          "prix": 6.5,
+          "photo": "photos/coffrets/046-deux-truffes-dans-une-petite-boite-unsplash.jpg"
+        }
+      ]
+    },
+    {
+      "handle": "truffes",
+      "titre": "Truffes",
+      "produits": [
+        {
+          "handle": "truffes-cacao-pur",
+          "titre": "Truffes cacao pur",
+          "variantes": [
+            {
+              "option": "12 pièces",
+              "prix": 18
+            },
+            {
+              "option": "24 pièces",
+              "prix": 32
+            }
+          ],
+          "photo": "photos/bonbons/015-truffes-roulees-dans-le-cacao-unsplash.jpg"
+        },
+        {
+          "handle": "truffes-enrobees-noir",
+          "titre": "Truffes enrobées noir",
+          "variantes": [
+            {
+              "option": "12 pièces",
+              "prix": 19
+            },
+            {
+              "option": "24 pièces",
+              "prix": 34
+            }
+          ],
+          "photo": "photos/bonbons/013-boules-de-chocolat-unsplash.jpg"
+        }
+      ]
+    },
+    {
+      "handle": "tablettes",
+      "titre": "Tablettes",
+      "produits": [
+        {
+          "handle": "tablette-noir-70-perou",
+          "titre": "Noir 70 % Pérou",
+          "poids_g": 80,
+          "prix": 7.9,
+          "photo": "photos/tablettes/082-tablette-sur-table-noire-unsplash.jpg"
+        },
+        {
+          "handle": "tablette-noir-85-equateur",
+          "titre": "Noir 85 % Équateur",
+          "poids_g": 80,
+          "prix": 8.5,
+          "photo": "photos/tablettes/079-tablettes-noires-et-blanches-unsplash.jpg"
+        },
+        {
+          "handle": "tablette-lait-45-grue",
+          "titre": "Lait 45 % et grué de cacao",
+          "poids_g": 80,
+          "prix": 7.9,
+          "photo": "photos/tablettes/068-tablette-sur-table-blanche-unsplash.jpg"
+        },
+        {
+          "handle": "tablette-blanc-vanille",
+          "titre": "Blanc vanille de Madagascar",
+          "poids_g": 80,
+          "prix": 7.5,
+          "photo": "photos/tablettes/078-chocolat-noir-et-blanc-unsplash.jpg"
+        },
+        {
+          "handle": "tablette-duo-noir-blanc",
+          "titre": "Duo noir et blanc",
+          "poids_g": 80,
+          "prix": 8.5,
+          "photo": "photos/tablettes/078-chocolat-noir-et-blanc-unsplash.jpg"
+        }
+      ]
+    },
+    {
+      "handle": "epicerie",
+      "titre": "Épicerie",
+      "produits": [
+        {
+          "handle": "chocolat-chaud-ancienne",
+          "titre": "Chocolat chaud à l'ancienne",
+          "description_courte": "Pépites à fondre",
+          "poids_g": 250,
+          "prix": 12.5,
+          "photo": "photos/boissons/186-tasse-de-chocolat-chaud-unsplash.jpg"
+        },
+        {
+          "handle": "grue-de-cacao",
+          "titre": "Grué de cacao torréfié",
+          "poids_g": 150,
+          "prix": 9,
+          "photo": "photos/cacao/127-feves-en-vrac-unsplash.jpg"
+        }
+      ]
+    },
+    {
+      "handle": "abonnement",
+      "titre": "Abonnement",
+      "produits": [
+        {
+          "handle": "boite-du-mois",
+          "titre": "La boîte du mois",
+          "description_courte": "12 bonbons de saison, sans engagement",
+          "prix": 24,
+          "selling_plan": "mensuel",
+          "photo": "photos/bonbons/020-bonbons-faits-main-demi-coques-pexels.jpg"
+        }
+      ]
+    },
+    {
+      "handle": "editions-ephemeres",
+      "titre": "Éditions éphémères",
+      "regles": {
+        "duree_jours": 11,
+        "date_debut": null,
+        "numerotees": true,
+        "fin": "le produit est retiré de la boutique à la date de fin",
+        "compte_a_rebours": true
+      },
+      "produits": [
+        {
+          "handle": "edition-nexus-noir-proteine",
+          "titre": "Nexus · Noir protéiné 80 %",
+          "description_courte": "Tablette à carrés hexagonaux, logo Nexus en relief",
+          "poids_g": 100,
+          "prix": 19,
+          "stock": 300,
+          "clin_d_oeil": "Nexus",
+          "photo": "photos/editions-ia/edition-nexus-noir-proteine.jpg"
+        },
+        {
+          "handle": "edition-saqr-plume-de-cacao",
+          "titre": "Saqr · Plume de cacao",
+          "description_courte": "Écrin de 6 plumes de chocolat au bord cuivré",
+          "pieces": 6,
+          "prix": 34,
+          "stock": 150,
+          "clin_d_oeil": "Saqr",
+          "photo": "photos/editions-ia/edition-saqr-plume-sombre.jpg"
+        }
+      ]
+    }
+  ]
+}

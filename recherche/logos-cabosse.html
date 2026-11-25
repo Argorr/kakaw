@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kakaw · Cinq cabosses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Cinq dessins de cabosse dans la même mise en page que la piste B : logo, négatif, en-tête, icônes */
+:root{ --bg:#f5f6ef; --soft:#e2eacb; --accent:#5f8a32; --deep:#3b5a1d; --ink:#2b1d16; --ink-soft:#6d5a4f; --line:#dde2cf;
+  --display:"Young Serif",Georgia,serif; --body:"Figtree",system-ui,sans-serif; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+header.top{padding-block:36px 12px}
+h1{font:400 clamp(30px,4vw,44px)/1.1 var(--display);margin:0 0 8px}
+.intro{color:var(--ink-soft);max-width:70ch;margin:0}
+.v{padding-block:28px;border-bottom:1px solid var(--line)}
+.vh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.num{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+h2{font:400 24px/1.2 var(--display);margin:0}
+.desc{color:var(--ink-soft);margin:2px 0 16px;max-width:72ch}
+.grid{display:grid;grid-template-columns:1.5fr 1fr .9fr;gap:14px}
+.tile{border-radius:10px;display:grid;place-items:center;padding:24px;min-height:200px;position:relative}
+.tile small{position:absolute;left:12px;top:10px;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.light{background:#fff}.dark{background:var(--deep)}
+.light svg{width:min(100%,420px);height:auto}.dark svg{width:min(100%,300px);height:auto}
+.side{display:grid;grid-template-rows:1fr 1fr;gap:14px}
+.hdr{background:var(--bg);border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;padding:14px 18px;position:relative}
+.hdr svg{height:30px;width:auto}
+.hdr span{margin-left:auto;font-size:13px;font-weight:500}
+.icons{background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;gap:14px;padding:14px}
+.big{background:var(--soft);border-radius:10px;display:grid;place-items:center;padding:20px}
+.big svg{width:120px;height:auto}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- forme commune : cabosse allongée, plus large au milieu, pointe légèrement recourbée -->
+  <path id="pod-shape" d="M0-44C17-40 26-16 25 6C24 26 14 40 3 47C1 48-1 48-3 47C-14 40-24 26-25 6C-26-16-17-40 0-44Z"/>
+
+  <!-- 1 · Au trait -->
+  <symbol id="c1" viewBox="-30 -52 60 106">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#pod-shape"/>
+      <path d="M0-40C-1-12-1 18 0 46"/>
+      <path d="M-11-35C-17-10-17 20-9 41"/>
+      <path d="M11-35C17-10 17 20 9 41"/>
+      <path d="M0-44C1-48 4-51 8-52"/>
+    </g>
+  </symbol>
+
+  <!-- 2 · Ouverte, fèves visibles -->
+  <symbol id="c2" viewBox="-30 -52 60 106">
+    <use href="#pod-shape" fill="currentColor"/>
+    <path d="M0-35C12-31 18-12 18 6C18 22 10 34 0 39C-10 34-18 22-18 6C-18-12-12-31 0-35Z" fill="var(--pulp,#f5f6ef)"/>
+    <g fill="currentColor">
+      <ellipse cx="0" cy="-22" rx="4.2" ry="6"/><ellipse cx="0" cy="-6" rx="4.6" ry="6.5"/><ellipse cx="0" cy="10" rx="4.6" ry="6.5"/><ellipse cx="0" cy="25" rx="4" ry="5.6"/>
+      <ellipse cx="-9.5" cy="-13" rx="3.6" ry="5.6" transform="rotate(-12 -9.5 -13)"/><ellipse cx="9.5" cy="-13" rx="3.6" ry="5.6" transform="rotate(12 9.5 -13)"/>
+      <ellipse cx="-10.5" cy="3" rx="3.8" ry="6" transform="rotate(-6 -10.5 3)"/><ellipse cx="10.5" cy="3" rx="3.8" ry="6" transform="rotate(6 10.5 3)"/>
+      <ellipse cx="-9" cy="18" rx="3.4" ry="5.4" transform="rotate(10 -9 18)"/><ellipse cx="9" cy="18" rx="3.4" ry="5.4" transform="rotate(-10 9 18)"/>
+    </g>
+    <path d="M0-44C1-48 4-51 8-52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- 3 · Géométrique, à facettes -->
+  <symbol id="c3" viewBox="-30 -52 60 106">
+    <polygon points="0,-46 -20,-28 -25,4 -16,36 0,48" fill="currentColor"/>
+    <polygon points="0,-46 20,-28 25,4 16,36 0,48" fill="currentColor" opacity=".72"/>
+    <g fill="none" stroke="var(--facet,#f5f6ef)" stroke-width="2.2" stroke-linejoin="round">
+      <polyline points="0,-46 -9,-26 -11,4 -7,36 0,48"/>
+      <polyline points="0,-46 9,-26 11,4 7,36 0,48"/>
+      <line x1="0" y1="-46" x2="0" y2="48"/>
+    </g>
+    <path d="M0-46L5-52" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- 4 · Avec sa feuille -->
+  <symbol id="c4" viewBox="-34 -58 72 112">
+    <path d="M18-44C30-58 36-48 33-38C29-28 18-26 12-30C14-36 15-40 18-44Z" fill="var(--leaf,#a9c97a)"/>
+    <path d="M13-31C19-38 25-45 31-50" fill="none" stroke="var(--leafvein,#5f8a32)" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M0-43C4-48 8-50 13-50" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+    <use href="#pod-shape" fill="currentColor"/>
+    <g fill="none" stroke="var(--rib,#f5f6ef)" stroke-width="2.2" stroke-linecap="round">
+      <path d="M0-38C-1-12-1 18 0 44"/>
+      <path d="M-11-33C-17-10-17 20-9 40"/>
+      <path d="M11-33C17-10 17 20 9 40"/>
+    </g>
+  </symbol>
+
+  <!-- 5 · Motif maya en gradins -->
+  <symbol id="c5" viewBox="-30 -52 60 106">
+    <clipPath id="clip5"><use href="#pod-shape"/></clipPath>
+    <use href="#pod-shape" fill="currentColor"/>
+    <g clip-path="url(#clip5)" fill="none" stroke="var(--step,#f5f6ef)" stroke-width="2.6" stroke-linejoin="miter">
+      <polyline points="-30,-14 -18,-14 -18,-20 -6,-20 -6,-26 6,-26 6,-20 18,-20 18,-14 30,-14"/>
+      <polyline points="-30,6 -18,6 -18,0 -6,0 -6,-6 6,-6 6,0 18,0 18,6 30,6"/>
+      <polyline points="-30,26 -18,26 -18,20 -6,20 -6,14 6,14 6,20 18,20 18,26 30,26"/>
+    </g>
+    <path d="M0-44C1-48 4-51 8-52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+  </symbol>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+  <h1>Cinq dessins de cabosse</h1>
+  <p class="intro">Même mise en page que la piste B, seul le dessin change. Les cinq partent d'une forme plus fidèle à une vraie cabosse : allongée, plus large au milieu, pointe légèrement recourbée.</p>
+</div></header>
+
+<main id="list"></main>
+
+<script>
+const V = [
+  { id:"c1", t:"Au trait", d:"Un seul trait, comme une gravure. Le plus fin et le plus élégant ; très net en petit.", light:"--x:0", vb:"-30 -52 60 106", w:60 },
+  { id:"c2", t:"Ouverte", d:"La cabosse coupée en deux, les fèves visibles. Raconte ce qu'il y a dedans : le cacao, pas seulement le fruit.", vb:"-30 -52 60 106", w:60 },
+  { id:"c3", t:"Géométrique", d:"Des facettes nettes en deux verts, presque une pierre taillée. Le plus moderne.", vb:"-30 -52 60 106", w:60 },
+  { id:"c4", t:"Avec sa feuille", d:"La cabosse et une feuille de cacaoyer. La plus naturelle, la plus proche de la plantation.", vb:"-34 -58 72 112", w:72 },
+  { id:"c5", t:"Motif maya", d:"Les côtes remplacées par des gradins, comme les frises et les pyramides mayas. Relie le dessin au nom Kakaw.", vb:"-30 -52 60 106", w:60 }
+];
+const word = (fill) => `<text x="0" y="0" font-family="Young Serif, Georgia, serif" font-size="108" fill="${fill}" letter-spacing="-2">Kakaw</text>`;
+function lockup(v, podColor, vars, textFill){
+  const h = 124, pw = Math.round(h * v.w / 106);
+  return `<svg viewBox="0 0 ${pw + 22 + 330} 140" role="img" aria-label="Kakaw">
+    <use href="#${v.id}" x="0" y="8" width="${pw}" height="${h}" style="color:${podColor};${vars}"/>
+    <g transform="translate(${pw + 22} 106)">${word(textFill)}</g></svg>`;
+}
+function icon(v, size, bg, podColor, vars){
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${bg}"/>
+    <use href="#${v.id}" x="${32 - 27*v.w/106}" y="5" width="${54*v.w/106}" height="54" style="color:${podColor};${vars}"/></svg>`;
+}
+const L = "--pulp:#fff;--facet:#fff;--rib:#fff;--step:#fff;--leaf:#a9c97a;--leafvein:#5f8a32";
+const D = "--pulp:#3b5a1d;--facet:#3b5a1d;--rib:#3b5a1d;--step:#3b5a1d;--leaf:#e2eacb;--leafvein:#3b5a1d";
+const S = "--pulp:#5f8a32;--facet:#5f8a32;--rib:#5f8a32;--step:#5f8a32;--leaf:#a9c97a;--leafvein:#f5f6ef";
+const BG = "--pulp:#f5f6ef;--facet:#f5f6ef;--rib:#f5f6ef;--step:#f5f6ef;--leaf:#a9c97a;--leafvein:#5f8a32";
+
+document.getElementById("list").innerHTML = V.map((v,i) => `
+<section class="v"><div class="wrap">
+  <div class="vh"><span class="num">Cabosse ${i+1}</span><h2>${v.t}</h2></div>
+  <p class="desc">${v.d}</p>
+  <div class="grid">
+    <div class="tile light"><small>Logo</small>${lockup(v, "#5f8a32", L, "#2b1d16")}</div>
+    <div class="tile dark"><small>Négatif</small>${lockup(v, "#a9c97a", D, "#f5f6ef")}</div>
+    <div class="side">
+      <div class="hdr">${lockup(v, "#5f8a32", BG, "#2b1d16")}<span>Panier (2)</span></div>
+      <div class="icons">${icon(v,64,"#5f8a32","#f5f6ef",S)}${icon(v,32,"#5f8a32","#f5f6ef",S)}${icon(v,16,"#5f8a32","#f5f6ef",S)}</div>
+    </div>
+  </div>
+</div></section>`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kakaw · Repérage photos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Planche de repérage : bandeau de filtres collant, grille de vignettes, panier de sélection en bas */
+:root{
+  --bg:#fbfaf8; --surface:#ffffff; --ink:#2a211c; --muted:#7a6d64; --line:#e9e3dd;
+  --cacao:#5b3a29; --pick:#2f7d5b; --pick-soft:#e3f1ea;
+  --display:"Fraunces",Georgia,serif; --body:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+header{padding:28px 20px 8px;max-width:1400px;margin:0 auto}
+h1{font:600 clamp(26px,4vw,38px)/1.1 var(--display);margin:0 0 6px;color:var(--cacao)}
+.intro{color:var(--muted);max-width:70ch;margin:0}
+.intro b{color:var(--ink);font-weight:600}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1400px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.group{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:500 13px var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--cacao);border-color:var(--cacao);color:#fff}
+.chip:focus-visible,.card button:focus-visible,.btn:focus-visible{outline:2px solid var(--pick);outline-offset:2px}
+.sep{width:1px;height:24px;background:var(--line)}
+main{max-width:1400px;margin:0 auto;padding:20px 20px 120px}
+section{margin-bottom:36px}
+h2{font:600 22px/1.2 var(--display);margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+.card.on{border-color:var(--pick);box-shadow:0 0 0 2px var(--pick)}
+.thumb{position:relative;aspect-ratio:4/3;background:#f1ece7;cursor:zoom-in;border:0;padding:0;display:block;width:100%}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .err{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px}
+.src{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.92);color:var(--ink);font:600 11px var(--body);letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:4px}
+.meta{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cap{margin:0;font-size:14px;line-height:1.35}
+.by{color:var(--muted);font-size:12px}
+.by a{color:inherit}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.tog{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 10px;font:500 13px var(--body);cursor:pointer;color:var(--ink)}
+.card.on .tog{background:var(--pick);border-color:var(--pick);color:#fff}
+.num{font:500 11px var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(42,33,28,.06)}
+.tray-in{max-width:1400px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.count{font-weight:600}
+.btn{border:0;border-radius:8px;padding:10px 16px;font:600 14px var(--body);cursor:pointer}
+.btn.main{background:var(--pick);color:#fff}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.msg{color:var(--pick);font-size:13px}
+.spacer{flex:1}
+textarea#out{width:100%;height:140px;font:12px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:8px}
+.box{position:fixed;inset:0;z-index:10;background:rgba(20,14,10,.86);display:flex;align-items:center;justify-content:center;padding:24px;flex-direction:column;gap:12px}
+.box img{max-width:100%;max-height:82vh;border-radius:6px;object-fit:contain}
+.box p{color:#f3ece6;margin:0;font-size:14px;text-align:center}
+.box .btn{background:#fff;color:var(--ink)}
+.notice{background:var(--pick-soft);border-radius:8px;padding:10px 14px;font-size:13px;margin:14px 0 0;max-width:90ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Repérage photos Kakaw</h1>
+  <p class="intro">Photos gratuites trouvées sur <b>Unsplash</b>, <b>Pexels</b> et <b>Pixabay</b>, rangées par thème. Clique sur une image pour l'agrandir, sur <b>Choisir</b> pour la garder. Ta sélection reste enregistrée dans ce navigateur. À la fin, clique sur <b>Copier ma sélection</b> et colle la liste à Claude.</p>
+  <p class="notice">Ces trois licences autorisent l'usage commercial gratuit, sans mention obligatoire. Évite les photos où une marque est visible : la licence ne couvre pas les marques ni les logos.</p>
+</header>
+
+<div class="bar"><div class="bar-in">
+  <div class="group" id="cats"></div>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="group" id="srcs"></div>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="group"><button class="chip" id="onlyPicked" aria-pressed="false">Ma sélection seulement</button></div>
+</div></div>
+
+<main id="main"></main>
+
+<div class="tray"><div class="tray-in">
+  <span class="count" id="count">0 photo choisie</span>
+  <span class="spacer"></span>
+  <span class="msg" id="msg" role="status"></span>
+  <button class="btn ghost" id="clear">Tout décocher</button>
+  <button class="btn main" id="copy">Copier ma sélection</button>
+</div></div>
+
+<script>
+const CATS = {
+  bonbons:  ["Bonbons et truffes", "Pièces seules, assortiments, truffes"],
+  coffrets: ["Coffrets et cadeaux", "Boîtes ouvertes, emballages"],
+  tablettes:["Tablettes", "Tablettes entières, cassées, aux fruits secs"],
+  cacao:    ["Cacao", "Cabosses, cacaoyers, fèves, grué. Pour raconter l'origine"],
+  textures: ["Chocolat fondu et textures", "Fonds possibles pour bannières et sections"],
+  boissons: ["Chocolat chaud", "Pour une gamme boisson ou l'ambiance hiver"],
+  boutique: ["Boutiques et ateliers", "Vitrines, rayons, fabrication"]
+};
+const SRC = {u:"Unsplash", p:"Pexels", x:"Pixabay"};
+
+// [cat, source, image, auteur, légende, page]
+// Unsplash : image = chemin après images.unsplash.com/, page = identifiant court
+const D = [
+["bonbons","u","photo-1682120501920-7ce18b00237a","Rosemary Williams","Plateau de chocolats en gros plan","MUbR4H4UhAM"],
+["bonbons","u","photo-1702744217578-109f77831534","Serghey Savchuk","Table couverte de bonbons au chocolat","5-Qbq8z1p2o"],
+["bonbons","u","photo-1702744217978-233e3cfd92ca","Serghey Savchuk","Table couverte de bonbons au chocolat (2)","xDNLts5e0xo"],
+["bonbons","u","photo-1702744217602-c93a922b7c59","Serghey Savchuk","Table couverte de bonbons au chocolat (3)","k8vK6yUl9to"],
+["bonbons","u","photo-1706147602203-6e2c340fb6db","Hannah Tu","Table de bonbons au chocolat","yJV8CrhBKx0"],
+["bonbons","u","photo-1526081715791-7c538f86060e","Monique Carrati","Plateau de chocolats","ONn4OfAnxZY"],
+["bonbons","u","photo-1567270745444-ca3f1e2ba6c1","Massimo Adami","Framboises et bâtonnets de chocolat","mnu0ErKoA3s"],
+["bonbons","u","flagged/photo-1554216728-8c7f65f64070","May Lawrence","Chocolats et pâtisseries","1DXmlEcH8y4"],
+["bonbons","u","photo-1621134283184-5e7881013013","May Lawrence","Chocolats sur assiette blanche","YlKxxX1fRWw"],
+["bonbons","u","photo-1503153888445-cd465dba5c3a","Monika Grabkowska","Truffes en caissettes","0rf3k5tms_0"],
+["bonbons","u","photo-1503153554456-938cf7ee200c","Monika Grabkowska","Bol de fruits secs enrobés","3AnjIdy2804"],
+["bonbons","u","photo-1757450317518-9d385619f5ee","sheri silver","Assortiment de truffes sur plat blanc","8RsjFltG9hQ"],
+["bonbons","u","photo-1549007994-cb92caebd54b","Merve Aydın","Boules de chocolat","jD2dIC2IZME"],
+["bonbons","u","photo-1545015451-f05567aa6bcc","Kyaw Tun","Main tenant une truffe","ssG41C6mwrQ"],
+["bonbons","u","photo-1775201630951-665651af1747","Ines Iachelini","Truffes roulées dans le cacao","JSw7LIOwKeo"],
+["bonbons","u","photo-1656821991459-ae723d90d648","Scarlett Alt","Bol de chocolats","DjXW0dj1VPM"],
+["bonbons","u","photo-1787788629722-02cf905bb188","Rafael Rodrigues","Truffes aux noix et à la noix de coco","9wkPa2VVkdM"],
+["bonbons","u","photo-1769433509476-bd68b1229916","Mila","Truffes dans un bol vert, table rustique","NOhJmWEuTKw"],
+["bonbons","u","photo-1776892194683-76f217772a07","Jacob McGowin","Bols de chocolats et de noix","_VLS9QCGZO4"],
+["bonbons","p","https://images.pexels.com/photos/6036358/pexels-photo-6036358.jpeg?cs=tinysrgb&dpr=1&w=500","Anna Tarazevich","Bonbons faits main, demi-coques","https://www.pexels.com/photo/halves-of-chocolate-for-christmas-6036358/"],
+["bonbons","p","https://images.pexels.com/photos/36914954/pexels-photo-36914954/free-photo-of-elegant-display-of-assorted-gourmet-chocolates.jpeg?cs=tinysrgb&dpr=1&w=500","Soufian Lafnesh","Chocolats sur présentoir à étages","https://www.pexels.com/photo/elegant-display-of-assorted-gourmet-chocolates-36914954/"],
+["bonbons","p","https://images.pexels.com/photos/35237564/pexels-photo-35237564/free-photo-of-chocolate-bonbons-arranged-on-gingham-tablecloth.jpeg?cs=tinysrgb&dpr=1&w=500","Jonathan Borba","Bonbons sur nappe vichy","https://www.pexels.com/photo/chocolate-bonbons-arranged-on-gingham-tablecloth-35237564/"],
+["bonbons","p","https://images.pexels.com/photos/14275557/pexels-photo-14275557.jpeg?cs=tinysrgb&dpr=1&w=500","Olenka Pasichnyk","Chocolats dans un bol violet, rose blanche","https://www.pexels.com/photo/exclusive-candy-chocolates-in-bowl-14275557/"],
+["bonbons","p","https://images.pexels.com/photos/14275679/pexels-photo-14275679.jpeg?cs=tinysrgb&dpr=1&w=500","Olenka Pasichnyk","Bonbons et plumes orange","https://www.pexels.com/photo/exclusive-candy-chocolates-14275679/"],
+["bonbons","p","https://images.pexels.com/photos/14275678/pexels-photo-14275678.jpeg?cs=tinysrgb&dpr=1&w=500","Olenka Pasichnyk","Chocolats marbrés sur plateau en bois","https://www.pexels.com/photo/exclusive-candy-chocolates-14275678/"],
+["bonbons","p","https://images.pexels.com/photos/31325605/pexels-photo-31325605/free-photo-of-gourmet-chocolate-truffles-and-iced-coffee-flat-lay.jpeg?cs=tinysrgb&dpr=1&w=500","Planka","Truffes et café glacé vus de dessus","https://www.pexels.com/photo/gourmet-chocolate-truffles-and-iced-coffee-flat-lay-31325605/"],
+["bonbons","p","https://images.pexels.com/photos/11180599/pexels-photo-11180599.jpeg?cs=tinysrgb&dpr=1&w=500","Rahel R","Bonbons noirs sur fond brun","https://www.pexels.com/photo/chocolates-on-a-dark-brown-surface-11180599/"],
+["bonbons","p","https://images.pexels.com/photos/13947840/pexels-photo-13947840.jpeg?cs=tinysrgb&dpr=1&w=500","Roxana Palos","Pralines sur papier journal, fleurs roses","https://www.pexels.com/photo/chocolate-pralines-on-newspaper-next-to-pink-flowers-13947840/"],
+["bonbons","p","https://images.pexels.com/photos/28504176/pexels-photo-28504176.jpeg?cs=tinysrgb&dpr=1&w=500","Paloma Clarice","Truffes en caissettes fleuries, fond rose","https://www.pexels.com/photo/delicious-chocolate-truffles-on-pink-display-28504176/"],
+["bonbons","p","https://images.pexels.com/photos/35985229/pexels-photo-35985229.jpeg?cs=tinysrgb&dpr=1&w=500","Jonathan Borba","Chocolats noirs à la feuille d'or","https://www.pexels.com/photo/luxurious-dark-chocolate-with-gold-flakes-35985229/"],
+["bonbons","p","https://images.pexels.com/photos/10972833/pexels-photo-10972833.jpeg?cs=tinysrgb&dpr=1&w=500","Towfiqu barbhuiya","Assortiment de chocolats en gros plan","https://www.pexels.com/photo/brown-chocolates-in-close-up-shot-10972833/"],
+["bonbons","p","https://images.pexels.com/photos/31647079/pexels-photo-31647079/free-photo-of-elegant-dessert-display-with-red-rose.jpeg?cs=tinysrgb&dpr=1&w=500","Vinicius Vieira","Bonbons au chocolat blanc et rose rouge","https://www.pexels.com/photo/elegant-dessert-display-with-red-rose-31647079/"],
+["bonbons","x","https://cdn.pixabay.com/photo/2016/10/13/11/44/chocolates-1737503_640.jpg","pixel2013","Chocolats de confiserie","https://pixabay.com/photos/chocolates-chocolate-confiserie-1737503/"],
+["bonbons","x","https://cdn.pixabay.com/photo/2016/10/13/11/31/chocolates-1737462_640.jpg","pixel2013","Chocolats de confiserie (2)","https://pixabay.com/photos/chocolates-chocolate-confiserie-1737462/"],
+["bonbons","x","https://cdn.pixabay.com/photo/2016/10/13/11/58/chocolates-1737580_640.jpg","pixel2013","Chocolats de confiserie (3)","https://pixabay.com/photos/chocolates-chocolate-confiserie-1737580/"],
+["bonbons","x","https://cdn.pixabay.com/photo/2017/11/20/16/59/praline-2966091_640.jpg","Sponchia","Praline en dessert","https://pixabay.com/photos/praline-dessert-chocolate-2966091/"],
+["bonbons","x","https://cdn.pixabay.com/photo/2014/10/16/13/20/chocolates-491165_640.jpg","congerdesign","Assortiment de chocolats","https://pixabay.com/photos/chocolates-valentines-day-food-491165/"],
+["bonbons","x","https://cdn.pixabay.com/photo/2017/09/19/08/49/chocolate-2764581_640.jpg","Nawalescape","Chocolat noir","https://pixabay.com/photos/chocolate-dark-chocolate-2764581/"],
+["bonbons","x","https://cdn.pixabay.com/photo/2023/12/21/16/24/chocolate-truffles-8462167_640.jpg","ChiemSeherin","Truffes au chocolat","https://pixabay.com/photos/chocolate-truffles-8462167/"],
+["bonbons","x","https://cdn.pixabay.com/photo/2024/01/10/15/41/chocolate-8499837_640.jpg","ChiemSeherin","Truffes de confiserie","https://pixabay.com/photos/chocolate-truffles-confectionery-8499837/"],
+["bonbons","x","https://cdn.pixabay.com/photo/2013/09/16/16/50/praline-182861_640.jpg","AlexanderStein","Bonbons au chocolat","https://pixabay.com/photos/chocolate-candy-chocolates-chocolate-182861/"],
+["bonbons","x","https://cdn.pixabay.com/photo/2016/11/09/06/42/figures-1810135_640.jpg","ajcespedes","Figurines en chocolat","https://pixabay.com/photos/figures-chocolates-chocolate-sweet-1810135/"],
+
+["coffrets","u","photo-1481391319762-47dff72954d9","Jennifer Pallian","Chocolats et leur boîte sur fond blanc","dcPNZeSY3yk"],
+["coffrets","u","photo-1526081347589-7fa3cb41b4b2","Monique Carrati","Assortiment dans sa boîte","--uvxmcdMv4"],
+["coffrets","u","photo-1614631016624-cb89bceec02c","Clint McKoy","Tablettes dans une boîte kraft","2TN8bSoWWeA"],
+["coffrets","u","photo-1763700667398-24ae7f2289fc","Cohen Berg","Deux truffes dans une petite boîte","JRa_7eKqSQU"],
+["coffrets","u","photo-1566565286951-f81c7ba5619d","Jessica Johnston","Boîte de chocolats","SAlVV13XgTo"],
+["coffrets","u","photo-1769775264026-fbc4e974dea8","Eunkwang Choi","Chocolats fins dans une boîte décorée","p4E1o15SQqc"],
+["coffrets","u","photo-1687795097254-f019f9d7fd17","sooji min","Boîte de chocolats assortis","Kfdvn0cW9FE"],
+["coffrets","u","photo-1767510533183-425731f088a7","Madeline Liu","Boîte de chocolats colorés","Fzu0ot7AThE"],
+["coffrets","u","photo-1548741487-18d363dc4469","Igor Lifar","Boîte de chocolats ouverte","DPNrBT1WCMs"],
+["coffrets","u","photo-1573013835014-60d1590bfa38","Igor Lifar","Chocolats sur boîte noir et blanc","N6zVU-E7mYs"],
+["coffrets","u","photo-1773516035245-26f07b76c114","Hoai Nam Mai","Chocolats en coffrets et plateaux","0C4GRBLAP3s"],
+["coffrets","u","photo-1784003822973-7c5a6abfb36a","Lucky Alamanda","Boîte ouverte de trois chocolats","anE-0BE1OT8"],
+["coffrets","u","photo-1734692928513-351516b38869","Hrushi Chavhan","Boîte de chocolats variés","Fvmk6_Ryakg"],
+["coffrets","u","photo-1644745547446-f04a49a3693f","Anshu A","Vase de roses rouges et chocolats","jTvUOGSSQz4"],
+["coffrets","p","https://images.pexels.com/photos/38444667/pexels-photo-38444667/free-photo-of-elegant-box-of-assorted-chocolate-truffles.jpeg?cs=tinysrgb&dpr=1&w=500","Anthony Rahayel","Coffret de truffes assorties","https://www.pexels.com/photo/elegant-box-of-assorted-chocolate-truffles-38444667/"],
+["coffrets","p","https://images.pexels.com/photos/7407278/pexels-photo-7407278.jpeg?cs=tinysrgb&dpr=1&w=500","Pexels","Coffret de chocolats fins","https://www.pexels.com/photo/close-up-of-a-chocolate-box-7407278/"],
+["coffrets","p","https://images.pexels.com/photos/14275689/pexels-photo-14275689.jpeg?cs=tinysrgb&dpr=1&w=500","Olenka Pasichnyk","Coffret au ruban orange","https://www.pexels.com/photo/close-up-of-an-elegant-box-of-chocolate-pralines-14275689/"],
+["coffrets","p","https://images.pexels.com/photos/14275691/pexels-photo-14275691.jpeg?cs=tinysrgb&dpr=1&w=500","Olenka Pasichnyk","Chocolats artisanaux en coffret","https://www.pexels.com/photo/exclusive-candy-chocolates-in-box-14275691/"],
+["coffrets","p","https://images.pexels.com/photos/14275577/pexels-photo-14275577.jpeg?cs=tinysrgb&dpr=1&w=500","Olenka Pasichnyk","Coffret et carte de remerciement","https://www.pexels.com/photo/exclusive-candy-chocolates-in-box-14275577/"],
+["coffrets","p","https://images.pexels.com/photos/14275563/pexels-photo-14275563.jpeg?cs=tinysrgb&dpr=1&w=500","Olenka Pasichnyk","Boîte rose de chocolats","https://www.pexels.com/photo/exclusive-candy-chocolates-in-box-14275563/"],
+["coffrets","p","https://images.pexels.com/photos/14275580/pexels-photo-14275580.jpeg?cs=tinysrgb&dpr=1&w=500","Olenka Pasichnyk","Pralines en boîte et carte","https://www.pexels.com/photo/close-up-of-a-box-of-chocolate-pralines-and-a-thank-you-card-14275580/"],
+["coffrets","p","https://images.pexels.com/photos/14275709/pexels-photo-14275709.jpeg?cs=tinysrgb&dpr=1&w=500","Olenka Pasichnyk","Chocolats marbrés en coffret","https://www.pexels.com/photo/exclusive-candy-chocolates-in-box-14275709/"],
+["coffrets","p","https://images.pexels.com/photos/14275713/pexels-photo-14275713.jpeg?cs=tinysrgb&dpr=1&w=500","Olenka Pasichnyk","Bonbons colorés en coffret","https://www.pexels.com/photo/sweets-inside-a-gift-box-14275713/"],
+["coffrets","p","https://images.pexels.com/photos/13278153/pexels-photo-13278153.jpeg?cs=tinysrgb&dpr=1&w=500","Egor Komarov","Pralines dans une boîte élégante","https://www.pexels.com/photo/a-box-of-chocolate-pralines-13278153/"],
+["coffrets","x","https://cdn.pixabay.com/photo/2017/02/11/14/19/valentines-day-2057745_640.jpg","JillWellington","Chocolats de Saint-Valentin","https://pixabay.com/photos/valentines-day-chocolates-candies-2057745/"],
+
+["tablettes","u","photo-1623660053975-cf75a8be0908","Tetiana Bykovets","Tablette sur table blanche","TzN2odwnesg"],
+["tablettes","u","photo-1610450949065-1f2841536c88","Tetiana Bykovets","Tablettes sur table blanche","H22N-9s8AUw"],
+["tablettes","u","photo-1614088685112-0a760b71a3c8","Tetiana Bykovets","Tablette sur surface blanche","2SoEaPFcEt4"],
+["tablettes","u","photo-1638194645412-1d0b4c53ffed","Tetiana Bykovets","Tablette et tas de noix","7LKpstdOad0"],
+["tablettes","u","photo-1772984963856-ae3d2b33caa5","Tamanna Rumee","Assortiment de tablettes et morceaux","OOSUjQkvl_k"],
+["tablettes","u","photo-1772985427174-e140b55944a5","Tamanna Rumee","Tablettes éparpillées sur fond blanc","LkL_SShz8as"],
+["tablettes","u","photo-1772985192877-dc4c8b753d56","Tamanna Rumee","Tablettes et pistaches sur fond blanc","IT9-h1iDMNc"],
+["tablettes","u","photo-1772984968679-1ff172336b77","Tamanna Rumee","Tablettes sur tissu violet","TT_vWpxTuGo"],
+["tablettes","u","photo-1772986511163-58d3eef073b1","Tamanna Rumee","Tablettes aux noix, fond rose","B20UwruZ5aE"],
+["tablettes","u","photo-1772986236859-b16543cea543","Tamanna Rumee","Chocolats et gaufrettes sur tissu sombre","LT3KACiT2dY"],
+["tablettes","u","photo-1627647227768-705244233b56","Julia Zyablova","Chocolat noir et blanc","EwaJbJvS9io"],
+["tablettes","u","photo-1599599810769-bcde5a160d32","Jessica Loaiza","Tablettes noires et blanches","DHYfjAe_eeo"],
+["tablettes","u","photo-1609074458316-3e282975bb1e","Hugo Kruip","Tablettes noires et blanches","lOa7OZvs4ps"],
+["tablettes","u","photo-1565071559227-20ab25b7685e","Michele Blackwell","Chocolat en gros plan","evRB-x0TJkM"],
+["tablettes","u","photo-1626697556651-67ebdcb8cbd6","Towfiqu barbhuiya","Tablette sur table noire","uNi4M3sHqOo"],
+["tablettes","u","photo-1678303054612-a1410c71ec21","David Foodphototasty","Tablette sur assiette","MqpebjZVrEU"],
+["tablettes","u","photo-1678303054611-ba9fbbebf3fa","David Foodphototasty","Trois carrés sur fond blanc","YS3OUQUVxgA"],
+["tablettes","u","photo-1720029106261-0d0396bb270d","D. Stoyanova","Chocolat aux noix sur fond blanc","h9C9GLb_gyU"],
+["tablettes","p","https://images.pexels.com/photos/4113363/pexels-photo-4113363.jpeg?cs=tinysrgb&dpr=1&w=500","Alleksana","Tablettes assorties sur marbre","https://www.pexels.com/photo/close-up-shot-of-assorted-chocolate-bars-on-a-white-surface-4113363/"],
+["tablettes","p","https://images.pexels.com/photos/4113348/pexels-photo-4113348.jpeg?cs=tinysrgb&dpr=1&w=500","Alleksana","Morceaux nappés de chocolat blanc","https://www.pexels.com/photo/close-up-shot-of-chocolates-on-a-white-surface-4113348/"],
+["tablettes","p","https://images.pexels.com/photos/4113295/pexels-photo-4113295.jpeg?cs=tinysrgb&dpr=1&w=500","Alleksana","Tablettes lait et noir, éclats","https://www.pexels.com/photo/chocolate-bars-on-white-background-4113295/"],
+["tablettes","p","https://images.pexels.com/photos/4113340/pexels-photo-4113340.jpeg?cs=tinysrgb&dpr=1&w=500","Alleksana","Tablettes assorties sur marbre (2)","https://www.pexels.com/photo/chocolate-bars-on-white-background-4113340/"],
+["tablettes","p","https://images.pexels.com/photos/4113365/pexels-photo-4113365.jpeg?cs=tinysrgb&dpr=1&w=500","Alleksana","Tablettes sur surface texturée","https://www.pexels.com/photo/close-up-shot-of-assorted-chocolate-bars-4113365/"],
+["tablettes","p","https://images.pexels.com/photos/4113305/pexels-photo-4113305.jpeg?cs=tinysrgb&dpr=1&w=500","Alleksana","Tablettes et morceaux vus de dessus","https://www.pexels.com/photo/chocolate-bars-on-white-background-4113305/"],
+["tablettes","p","https://images.pexels.com/photos/8356298/pexels-photo-8356298.jpeg?cs=tinysrgb&dpr=1&w=500","Marina M","Trois tablettes sur fond beige","https://www.pexels.com/photo/chocolate-bars-on-beige-background-8356298/"],
+["tablettes","p","https://images.pexels.com/photos/14456375/pexels-photo-14456375.jpeg?cs=tinysrgb&dpr=1&w=500","Duygu Kamar","Pile de tablettes au lait","https://www.pexels.com/photo/a-stack-of-chocolate-14456375/"],
+["tablettes","p","https://images.pexels.com/photos/14456366/pexels-photo-14456366.jpeg?cs=tinysrgb&dpr=1&w=500","Duygu Kamar","Pile de tablettes au lait (2)","https://www.pexels.com/photo/alpine-milk-chocolate-14456366/"],
+["tablettes","p","https://images.pexels.com/photos/14456465/pexels-photo-14456465.jpeg?cs=tinysrgb&dpr=1&w=500","Duygu Kamar","Tablettes au lait à motif étoile","https://www.pexels.com/photo/close-up-photograph-of-a-chocolate-bar-14456465/"],
+["tablettes","p","https://images.pexels.com/photos/14456511/pexels-photo-14456511.jpeg?cs=tinysrgb&dpr=1&w=500","Duygu Kamar","Chocolat croqué, intérieur crémeux","https://www.pexels.com/photo/bitten-chocolate-in-close-up-view-14456511/"],
+["tablettes","p","https://images.pexels.com/photos/8794060/pexels-photo-8794060.jpeg?cs=tinysrgb&dpr=1&w=500","Tamanna Rumee","Tablettes sur fond blanc, vues de dessus","https://www.pexels.com/photo/brown-chocolates-on-white-surface-8794060/"],
+["tablettes","p","https://images.pexels.com/photos/6167341/pexels-photo-6167341.jpeg?cs=tinysrgb&dpr=1&w=500","Vie Studio","Tablette noire sur papier froissé","https://www.pexels.com/photo/close-up-shot-of-chocolate-6167341/"],
+["tablettes","p","https://images.pexels.com/photos/6167340/pexels-photo-6167340.jpeg?cs=tinysrgb&dpr=1&w=500","Vie Studio","Tablettes noires sur papier blanc","https://www.pexels.com/photo/chocolate-bars-in-close-up-photography-6167340/"],
+["tablettes","p","https://images.pexels.com/photos/6167332/pexels-photo-6167332.jpeg?cs=tinysrgb&dpr=1&w=500","Vie Studio","Tablettes empilées sur fond blanc","https://www.pexels.com/photo/chocolate-bars-on-white-surface-6167332/"],
+["tablettes","p","https://images.pexels.com/photos/6167328/pexels-photo-6167328.jpeg?cs=tinysrgb&dpr=1&w=500","Vie Studio","Tablette noire sur papier froissé (2)","https://www.pexels.com/photo/chocolate-bar-on-white-paper-6167328/"],
+["tablettes","p","https://images.pexels.com/photos/6167331/pexels-photo-6167331.jpeg?cs=tinysrgb&dpr=1&w=500","Vie Studio","Tablettes noires sur marbre blanc","https://www.pexels.com/photo/chocolate-bars-on-white-background-6167331/"],
+["tablettes","p","https://images.pexels.com/photos/10823180/pexels-photo-10823180.jpeg?cs=tinysrgb&dpr=1&w=500","Yeremia Ganda","Tablette sur papier brut","https://www.pexels.com/photo/close-up-photo-of-chocolates-10823180/"],
+["tablettes","p","https://images.pexels.com/photos/10303625/pexels-photo-10303625.jpeg?cs=tinysrgb&dpr=1&w=500","Nikita Grishin","Tablette aux noix et baies","https://www.pexels.com/photo/chocolates-on-white-plate-10303625/"],
+["tablettes","p","https://images.pexels.com/photos/7440409/pexels-photo-7440409.jpeg?cs=tinysrgb&dpr=1&w=500","Amanda Hemphill","Tablettes et framboises sur fond noir","https://www.pexels.com/photo/selective-focus-of-chocolate-bars-on-black-surface-7440409/"],
+["tablettes","p","https://images.pexels.com/photos/32402905/pexels-photo-32402905.jpeg?cs=tinysrgb&dpr=1&w=500","Miff Ibra","Noir, lait, blanc et amandes","https://www.pexels.com/photo/assorted-chocolate-bars-with-nuts-on-white-background-32402905/"],
+["tablettes","p","https://images.pexels.com/photos/5469121/pexels-photo-5469121.jpeg?cs=tinysrgb&dpr=1&w=500","Polina Tankilevitch","Chocolats variés sur fond jaune","https://www.pexels.com/photo/close-up-shot-of-chocolates-on-yellow-background-5469121/"],
+["tablettes","p","https://images.pexels.com/photos/8987040/pexels-photo-8987040.jpeg?cs=tinysrgb&dpr=1&w=500","Foyu","Tablettes aux noisettes","https://www.pexels.com/photo/brown-and-white-chocolate-bars-8987040/"],
+
+["cacao","u","photo-1493925410384-84f842e616fb","Pablo Merchán Montes","Fèves séchées dans la main","SCbq6uKCyMY"],
+["cacao","u","photo-1507576164121-220762647800","Etty Fidele","Fèves dans la main","oJpkjWcScyg"],
+["cacao","u","photo-1781453640762-560b2a6537d2","Kawê Rodrigues","Cabosse jaune sur tronc moussu","azoyW_wRuoU"],
+["cacao","u","photo-1781453642358-e6f8a279724e","Kawê Rodrigues","Cacaoyer et cabosses mûres","9cAidv04oe0"],
+["cacao","u","photo-1781453641222-5eefaed81436","Kawê Rodrigues","Cabosses rouge sombre sur le tronc","O5-7S-pgP3g"],
+["cacao","u","photo-1781453641585-911f8db9d67f","Kawê Rodrigues","Cabosses rouges sur le tronc","A327vwUZEHQ"],
+["cacao","u","photo-1781453641834-11f5b4fd5d03","Kawê Rodrigues","Cacaoyer en forêt tropicale","K8fsPtqLQGE"],
+["cacao","u","photo-1781453641585-a7c854ce66e9","Kawê Rodrigues","Cabosses en forêt tropicale","O7cJpwjrLKg"],
+["cacao","u","photo-1573710661345-610f790e1218","Ly Le Minh","Fruits du cacaoyer","jF3zJ1EFuNM"],
+["cacao","u","photo-1602101025912-f4a36c505e28","Samuel Belachew","Fruit rond brun et noir","ES2OGPgGnig"],
+["cacao","u","photo-1665597681049-39532eed2661","Isuru Ranasinha","Arbre en fleur (recherche « cacao »)","g1uin4ebL0U"],
+["cacao","u","photo-1743252878695-367d69dc87a8","Aleksandar Popovski","Cabosses pendant à une branche","sFCOat9rphk"],
+["cacao","u","photo-1689760661402-1d194799b1ac","Monika Guzikowska","Cabosse pendant à une branche","0j4mQEe2Clw"],
+["cacao","u","photo-1667900598245-6620cea1c04c","Elle inlom","Arbre, feuilles et fruits","VcUH1qneMeg"],
+["cacao","u","photo-1745879985235-d3f2ad8b58c3","Oby Studio","Chef tenant deux cabosses colorées","k_Ar0isLiio"],
+["cacao","u","photo-1663904459101-78345f6b8300","Perry Stevens","Tas de cabosses jaunes et vertes","v8IutOBbi1Q"],
+["cacao","u","photo-1543840312-56c8bf2c350d","Tomáš Malík","Cagette de cabosses mûres et vertes","5VORokHbWEs"],
+["cacao","u","photo-1545567725-ab9b17093edc","Kristiana Pinne","Coque verte","IYICRYI9MtM"],
+["cacao","u","photo-1545567724-9b16e57c906d","Kristiana Pinne","Fèves en vrac (recherche « fèves de cacao »)","3mEXrWRGElA"],
+["cacao","u","photo-1545587163-44a5e98b9f99","Kristiana Pinne","Tas de fèves (recherche « cabosse »)","77rg6BfdNfo"],
+["cacao","u","photo-1610230123451-d7f34fa817b6","Tetiana Bykovets","Fèves sur fond noir","w8BZiYqk488"],
+["cacao","u","photo-1730766450751-070098b86214","Sara Gomes","Fruits séchés sur table en bois","6XVJsOLL5mc"],
+["cacao","p","https://images.pexels.com/photos/39520216/pexels-photo-39520216/free-photo-of-cocoa-pods-growing-on-tree-in-lush-jungle-setting.jpeg?cs=tinysrgb&dpr=1&w=500","Mikhael Mayim","Cabosses vertes dans la jungle","https://www.pexels.com/photo/cocoa-pods-growing-on-tree-in-lush-jungle-setting-39520216/"],
+["cacao","p","https://images.pexels.com/photos/37062650/pexels-photo-37062650/free-photo-of-ripe-cocoa-pods-on-tree-in-tropical-setting.jpeg?cs=tinysrgb&dpr=1&w=500","Valeria Drozdova","Cabosses mûres sur une branche","https://www.pexels.com/photo/ripe-cocoa-pods-on-tree-in-tropical-setting-37062650/"],
+["cacao","p","https://images.pexels.com/photos/37680483/pexels-photo-37680483/free-photo-of-close-up-of-opened-cacao-pod-on-grass.jpeg?cs=tinysrgb&dpr=1&w=500","JMRA Photo","Cabosse ouverte sur l'herbe","https://www.pexels.com/photo/close-up-of-opened-cacao-pod-on-grass-37680483/"],
+["cacao","p","https://images.pexels.com/photos/31821114/pexels-photo-31821114/free-photo-of-close-up-of-cacao-tree-with-ripening-pods.jpeg?cs=tinysrgb&dpr=1&w=500","Shiloh Spice","Cacaoyer, cabosses qui mûrissent","https://www.pexels.com/photo/close-up-of-cacao-tree-with-ripening-pods-31821114/"],
+["cacao","p","https://images.pexels.com/photos/34750860/pexels-photo-34750860/free-photo-of-close-up-of-green-cacao-pod-on-tree.jpeg?cs=tinysrgb&dpr=1&w=500","Ajnaz","Cabosse verte sur l'arbre","https://www.pexels.com/photo/close-up-of-green-cacao-pod-on-tree-34750860/"],
+["cacao","p","https://images.pexels.com/photos/5988005/pexels-photo-5988005.jpeg?cs=tinysrgb&dpr=1&w=500","Eva Bronzini","Tas de grué de cacao","https://www.pexels.com/photo/a-pile-of-cacao-nibs-5988005/"],
+["cacao","p","https://images.pexels.com/photos/37516658/pexels-photo-37516658/free-photo-of-colorful-cacao-pods-on-lush-green-grass.jpeg?cs=tinysrgb&dpr=1&w=500","JMRA Photo","Cabosses rouges et jaunes sur l'herbe","https://www.pexels.com/photo/colorful-cacao-pods-on-lush-green-grass-37516658/"],
+["cacao","p","https://images.pexels.com/photos/37516665/pexels-photo-37516665.jpeg?cs=tinysrgb&dpr=1&w=500","JMRA Photo","Cabosses jaunes et rouges sur l'herbe (2)","https://www.pexels.com/photo/vibrant-cocoa-pods-on-lush-green-grass-37516665/"],
+["cacao","p","https://images.pexels.com/photos/37675230/pexels-photo-37675230.jpeg?cs=tinysrgb&dpr=1&w=500","JMRA Photo","Cabosses, une ouverte","https://www.pexels.com/photo/close-up-of-cocoa-pods-with-opened-seed-37675230/"],
+["cacao","p","https://images.pexels.com/photos/14436367/pexels-photo-14436367.jpeg?cs=tinysrgb&dpr=1&w=500","Messina","Cabosse jaune sur une branche","https://www.pexels.com/photo/yellow-cacao-fruit-in-close-up-shot-14436367/"],
+["cacao","p","https://images.pexels.com/photos/40439805/pexels-photo-40439805.jpeg?cs=tinysrgb&dpr=1&w=500","Noemi","Cabosses mûres dans un carton, vue de dessus","https://www.pexels.com/photo/ripe-cacao-pods-in-cardboard-box-top-view-40439805/"],
+["cacao","p","https://images.pexels.com/photos/30420479/pexels-photo-30420479.jpeg?cs=tinysrgb&dpr=1&w=500","Caleb Pineda","Cabosse sur une branche","https://www.pexels.com/photo/close-up-of-cacao-pod-on-tree-branch-outdoors-30420479/"],
+["cacao","p","https://images.pexels.com/photos/7450070/pexels-photo-7450070.jpeg?cs=tinysrgb&dpr=1&w=500","KLT Dinusha","Cabosses mûres sur le tronc","https://www.pexels.com/photo/cacao-fruits-on-tree-7450070/"],
+["cacao","p","https://images.pexels.com/photos/36575460/pexels-photo-36575460/free-photo-of-green-cocoa-pods-on-tree-in-tropical-forest.jpeg?cs=tinysrgb&dpr=1&w=500","William Zali","Cabosses vertes en forêt tropicale","https://www.pexels.com/photo/green-cocoa-pods-on-tree-in-tropical-forest-36575460/"],
+["cacao","p","https://images.pexels.com/photos/16964902/pexels-photo-16964902.jpeg?cs=tinysrgb&dpr=1&w=500","Koji Aranda","Cabosses au sol","https://www.pexels.com/photo/cacao-beans-lying-on-ground-16964902/"],
+["cacao","p","https://images.pexels.com/photos/33662917/pexels-photo-33662917/free-photo-of-close-up-of-a-cacao-pod-with-seeds.jpeg?cs=tinysrgb&dpr=1&w=500","Aaron H.","Cabosse ouverte, graines visibles","https://www.pexels.com/photo/close-up-of-a-cacao-pod-with-seeds-33662917/"],
+["cacao","p","https://images.pexels.com/photos/33662924/pexels-photo-33662924.jpeg?cs=tinysrgb&dpr=1&w=500","Aaron H.","Grué torréfié sur fond sombre","https://www.pexels.com/photo/close-up-of-roasted-cocoa-nibs-on-dark-surface-33662924/"],
+["cacao","p","https://images.pexels.com/photos/33662914/pexels-photo-33662914.jpeg?cs=tinysrgb&dpr=1&w=500","Aaron H.","Cabosse et grué sur fond blanc","https://www.pexels.com/photo/close-up-of-cacao-pod-and-nibs-on-white-background-33662914/"],
+["cacao","p","https://images.pexels.com/photos/33662913/pexels-photo-33662913.jpeg?cs=tinysrgb&dpr=1&w=500","Aaron H.","Cabosse mûre et grué sur fond blanc","https://www.pexels.com/photo/cacao-pod-with-cocoa-nibs-on-white-background-33662913/"],
+["cacao","p","https://images.pexels.com/photos/39899868/pexels-photo-39899868.jpeg?cs=tinysrgb&dpr=1&w=500","Lemuraw","Cabosse verte, Mexique","https://www.pexels.com/photo/close-up-of-a-green-cocoa-pod-on-tree-in-mexico-39899868/"],
+["cacao","p","https://images.pexels.com/photos/3635143/pexels-photo-3635143.jpeg?cs=tinysrgb&dpr=1&w=500","Seyiram","Cabosse mûre, Ghana","https://www.pexels.com/photo/branch-with-coconut-3635143/"],
+["cacao","p","https://images.pexels.com/photos/10336644/pexels-photo-10336644.jpeg?cs=tinysrgb&dpr=1&w=500","Daniel Intus","Cabosse mûre sur le tronc","https://www.pexels.com/photo/a-close-up-shot-of-a-cocoa-fruit-10336644/"],
+["cacao","p","https://images.pexels.com/photos/7543116/pexels-photo-7543116.jpeg?cs=tinysrgb&dpr=1&w=500","Daniel Dan","Cabosses mûres de plusieurs couleurs","https://www.pexels.com/photo/close-up-of-cooked-vegetables-7543116/"],
+["cacao","x","https://cdn.pixabay.com/photo/2016/05/30/03/49/cocoa-pods-1424219_640.jpg","myfriendkarla","Cabosses fraîches","https://pixabay.com/photos/cocoa-pods-chocolate-pods-fresh-1424219/"],
+["cacao","x","https://cdn.pixabay.com/photo/2021/11/01/22/38/cocoa-6761956_640.jpg","marvinbla","Cabosses, Costa Rica","https://pixabay.com/photos/cocoa-cocoa-pods-fruits-costa-rica-6761956/"],
+["cacao","x","https://cdn.pixabay.com/photo/2019/09/11/16/35/cacao-pod-4469210_640.jpg","Maliflac","Cabosse sur le cacaoyer","https://pixabay.com/photos/cacao-pod-cacao-fruit-cacao-plant-4469210/"],
+["cacao","x","https://cdn.pixabay.com/photo/2017/10/11/23/36/ghana-2842927_640.jpg","jkebbie","Culture du cacao, Ghana","https://pixabay.com/photos/ghana-africa-cocoa-culture-country-2842927/"],
+["cacao","x","https://cdn.pixabay.com/photo/2021/08/17/23/29/cacao-6554305_640.jpg","Graniel7","Fruits du cacaoyer","https://pixabay.com/photos/cacao-fruits-food-fresh-cocoa-6554305/"],
+["cacao","x","https://cdn.pixabay.com/photo/2021/08/17/23/26/cacao-6554303_640.jpg","Graniel7","Fruits sur l'arbre","https://pixabay.com/photos/cacao-fruits-food-tree-fresh-6554303/"],
+["cacao","x","https://cdn.pixabay.com/photo/2021/08/17/23/33/cacao-6554307_640.jpg","Graniel7","Fruit du cacaoyer","https://pixabay.com/photos/cacao-fruit-food-tree-fresh-cocoa-6554307/"],
+["cacao","x","https://cdn.pixabay.com/photo/2026/03/19/04/31/04-31-28-684_640.jpg","alyerika","Fèves de cacao","https://pixabay.com/photos/chocolate-cocoa-beans-10181616/"],
+["cacao","x","https://cdn.pixabay.com/photo/2020/07/11/14/25/cacao-5394185_640.jpg","gnr588","Cabosse coupée","https://pixabay.com/photos/cacao-chocolate-fruit-cutting-5394185/"],
+["cacao","x","https://cdn.pixabay.com/photo/2014/03/05/14/41/cocoa-bean-280110_640.jpg","falco","Fèves de cacao","https://pixabay.com/photos/cocoa-cocoa-bean-cacao-cocoa-chocolate-280110/"],
+["cacao","x","https://cdn.pixabay.com/photo/2012/10/26/03/12/cocoa-bean-63177_640.jpg","WikiImages","Fèves de cacao (2)","https://pixabay.com/photos/cocoa-cocoa-bean-cocoa-chocolate-63177/"],
+["cacao","x","https://cdn.pixabay.com/photo/2016/07/20/07/06/cocoa-1529746_640.jpg","HOLIET","Récolte du cacao","https://pixabay.com/photos/cocoa-cultivation-fruit-harvest-1529746/"],
+["cacao","x","https://cdn.pixabay.com/photo/2023/07/27/13/08/cocoa-8153358_640.jpg","CamilleDerayPhotographe","Graines et fruits du cacaoyer","https://pixabay.com/photos/cocoa-chocolate-seed-cacao-fruits-8153358/"],
+["cacao","x","https://cdn.pixabay.com/photo/2020/06/19/21/42/cocoa-5318927_640.jpg","outsideclick","Cacao en fond","https://pixabay.com/photos/cocoa-try-the-background-chocolate-5318927/"],
+["cacao","x","https://cdn.pixabay.com/photo/2019/02/14/07/26/cacao-3995995_640.jpg","allybally4b","Cacao","https://pixabay.com/photos/cacao-cocoa-chocolate-food-3995995/"],
+
+["textures","u","photo-1676817167465-38a0fe938c53","bader photographer","Volutes de chocolat au lait","OLwCpJmzJOA"],
+["textures","u","photo-1657502096852-340a75dc56f7","James Trenda","Volutes de ganache noire brillante","gNm9YigxOCI"],
+["textures","u","photo-1551578657-a7e74acb0135","Kaffee Meister","Chocolat brun","XhWntGj2N98"],
+["textures","u","photo-1782891854937-93dc3d6eca50","Zulfikar Laode","Chocolat noir et menthe en remous","VVTnm6ASU-Y"],
+["textures","u","photo-1671059949904-affc44138b43","Allison Saeng","Chocolat liquide en gros plan","EcnpwkMQb0o"],
+["textures","u","photo-1653750660628-49a3414cf892","NIKHIL","Surface liquide en gros plan","mfIIbW5J-0M"],
+["textures","u","photo-1733560175037-249f8954789b","Has Tahishi","Chocolat qui coule dans un bol","67j_Tv-Ub-8"],
+["textures","u","photo-1760445528687-3528e6e5ea73","Ahmet Koç","Chocolat fondu qui coule d'une spatule","5NoDogo8r9w"],
+["textures","u","photo-1777647322811-af273ac27c29","Arwen","Pâte au chocolat versée dans un moule","pxlY9fABKI0"],
+["textures","u","photo-1599599811214-3d44be99547f","Jessica Loaiza","Chocolat sur fond noir","jxfByDVJmS4"],
+["textures","u","photo-1623000850264-08be785877bd","Kier in Sight Archives","Cœurs en chocolat","LjzAqkZnGFM"],
+["textures","u","photo-1541779774450-da0f04dd9080","Jordane Mathieu","Dessert au chocolat et à la crème","lwkuaGoDTXE"],
+
+["boissons","u","photo-1542990253-0d0f5be5f0ed","Maddi Bazzocco","Chocolat versé dans une tasse blanche","MjZq7A2RJxQ"],
+["boissons","u","photo-1762411238451-b90dd1c74238","Karthick Gislen","Tasse de chocolat chaud sur soucoupe","yDW7zDoDRQo"],
+["boissons","u","photo-1762411245614-e0f145ba7183","Karthick Gislen","Chocolat chaud mousseux, table en bois","GHnsgYYsY8M"],
+["boissons","u","photo-1637572815755-c4b80092dce1","Elena Leya","Chocolat chaud et guimauves","NtmNhrdfs-o"],
+["boissons","u","photo-1707219811253-b4197a022ffa","Elena Leya","Chocolat chaud et guimauves sur serviette","Gk2a6AnlAaU"],
+["boissons","u","photo-1517578239113-b03992dcdd25","Giancarlo Duarte","Tasse de chocolat chaud","RtHw0PWCLhw"],
+["boissons","u","photo-1607196707151-2db8b71294ba","Katya Azimova","Mug blanc de chocolat chaud","AHIS5FUW0gk"],
+["boissons","u","photo-1702165639524-252a1c1b1ab5","Melody Zimmerman","Chocolat chaud sur planche en bois","7GkyzWeM0eg"],
+
+["boutique","u","photo-1772990915862-0ae9b2cc961a","Mathis Mauprivez","Devanture dorée d'une boutique de pralines","0ihXGabRfYI"],
+["boutique","u","photo-1771722054301-9181c0edf159","Vito Natale","Vitrine de chocolats et biscuits","eYLoRHCQPTo"],
+["boutique","u","photo-1689150831245-267e43023a70","Jemima Whyles","Vitrine de desserts","ccie1GL_csQ"],
+["boutique","u","photo-1784870520485-c4cbb26bcaac","Fabio Sasso","Rayons de confiseries en bois","_H71fWTU21k"],
+["boutique","u","photo-1766593896605-4ed14f45bf95","lesha tuman","Cliente devant une vitrine de confiseries","DMCvn2-wQmc"],
+["boutique","u","photo-1770843245196-fe189c71d4fb","Tim Büning","Sucettes en chocolat en rayon","K9t-Hzw0ztc"],
+["boutique","u","photo-1592049952425-44f19c0e41d3","Joe Styer","Bonbons dans des bocaux en verre","ZhoYZAdyAJ0"],
+["boutique","p","https://images.pexels.com/photos/38594567/pexels-photo-38594567.jpeg?cs=tinysrgb&dpr=1&w=500","Kübra Nur Çakıroğlu","Enrobage de truffes en machine","https://www.pexels.com/photo/truffle-coating-in-industrial-chocolate-machine-38594567/"],
+["boutique","p","https://images.pexels.com/photos/39150141/pexels-photo-39150141/free-photo-of-assorted-chocolate-bars-display-in-store.jpeg?cs=tinysrgb&dpr=1&w=500","Hanna M","Tablettes en rayon","https://www.pexels.com/photo/assorted-chocolate-bars-display-in-store-39150141/"]
+];
+
+const items = D.map(([cat,s,img,by,cap,page]) => {
+  let thumb, big, link, key;
+  if (s === "u") {
+    thumb = `https://images.unsplash.com/${img}?w=600&q=70&auto=format&fit=crop`;
+    big = `https://images.unsplash.com/${img}?w=1800&q=80&auto=format`;
+    link = `https://unsplash.com/photos/${page}`;
+    key = "unsplash:" + page;
+  } else if (s === "p") {
+    thumb = img;
+    big = img.replace("w=500", "w=1800");
+    link = page;
+    key = "pexels:" + (page.match(/-(\d+)\/?$/) || [,img])[1];
+  } else {
+    thumb = img;
+    big = img.replace("_640.", "_1280.");
+    link = page;
+    key = "pixabay:" + (page.match(/-(\d+)\/?$/) || [,img])[1];
+  }
+  return {cat, s, by, cap, thumb, big, link, key};
+});
+items.forEach((it,i) => it.n = i + 1);
+
+let picked = new Set();
+try { picked = new Set(JSON.parse(localStorage.getItem("kakaw-picks") || "[]")); } catch (e) {}
+const save = () => { try { localStorage.setItem("kakaw-picks", JSON.stringify([...picked])); } catch (e) {} };
+
+const state = {cat:"all", src:"all", only:false};
+const $ = s => document.querySelector(s);
+
+function chip(label, group, val) {
+  const b = document.createElement("button");
+  b.className = "chip"; b.textContent = label;
+  b.setAttribute("aria-pressed", String(state[group] === val));
+  b.onclick = () => { state[group] = val; renderChips(); render(); };
+  return b;
+}
+function renderChips() {
+  const c = $("#cats"); c.replaceChildren(chip("Tous les thèmes","cat","all"));
+  for (const k in CATS) c.append(chip(CATS[k][0], "cat", k));
+  const s = $("#srcs"); s.replaceChildren(chip("Toutes les banques","src","all"));
+  for (const k in SRC) s.append(chip(SRC[k], "src", k));
+}
+
+function card(it) {
+  const el = document.createElement("article");
+  el.className = "card" + (picked.has(it.key) ? " on" : "");
+  const th = document.createElement("button");
+  th.className = "thumb"; th.setAttribute("aria-label", "Agrandir : " + it.cap);
+  const img = document.createElement("img");
+  img.loading = "lazy"; img.alt = it.cap; img.src = it.thumb;
+  img.onerror = () => { img.remove(); const e = document.createElement("span"); e.className = "err"; e.textContent = "Image indisponible"; th.append(e); };
+  const tag = document.createElement("span"); tag.className = "src"; tag.textContent = SRC[it.s];
+  th.append(img, tag);
+  th.onclick = () => openBox(it);
+
+  const meta = document.createElement("div"); meta.className = "meta";
+  const cap = document.createElement("p"); cap.className = "cap"; cap.textContent = it.cap;
+  const by = document.createElement("span"); by.className = "by";
+  const a = document.createElement("a"); a.href = it.link; a.target = "_blank"; a.rel = "noopener"; a.textContent = it.by;
+  by.append("Photo : ", a);
+  const row = document.createElement("div"); row.className = "row";
+  const num = document.createElement("span"); num.className = "num"; num.textContent = "n° " + it.n;
+  const tog = document.createElement("button"); tog.className = "tog";
+  const setTog = () => { const on = picked.has(it.key); tog.textContent = on ? "✓ Choisie" : "Choisir"; tog.setAttribute("aria-pressed", String(on)); el.classList.toggle("on", on); };
+  setTog();
+  tog.onclick = () => { picked.has(it.key) ? picked.delete(it.key) : picked.add(it.key); save(); setTog(); updateCount(); if (state.only) render(); };
+  row.append(num, tog);
+  meta.append(cap, by, row);
+  el.append(th, meta);
+  return el;
+}
+
+function render() {
+  const main = $("#main"); main.replaceChildren();
+  for (const k in CATS) {
+    if (state.cat !== "all" && state.cat !== k) continue;
+    const list = items.filter(it => it.cat === k && (state.src === "all" || it.s === state.src) && (!state.only || picked.has(it.key)));
+    if (!list.length) continue;
+    const sec = document.createElement("section");
+    const h = document.createElement("h2"); h.textContent = CATS[k][0];
+    const p = document.createElement("p"); p.className = "sub"; p.textContent = `${CATS[k][1]} · ${list.length} photo${list.length > 1 ? "s" : ""}`;
+    const g = document.createElement("div"); g.className = "grid";
+    list.forEach(it => g.append(card(it)));
+    sec.append(h, p, g); main.append(sec);
+  }
+  if (!main.children.length) {
+    const p = document.createElement("p"); p.className = "sub";
+    p.textContent = state.only ? "Aucune photo choisie avec ces filtres. Clique sur « Choisir » sous une image pour l'ajouter." : "Aucune photo avec ces filtres.";
+    main.append(p);
+  }
+  updateCount();
+}
+
+function updateCount() {
+  const n = picked.size;
+  $("#count").textContent = n + (n > 1 ? " photos choisies" : " photo choisie");
+}
+
+function openBox(it) {
+  const box = document.createElement("div"); box.className = "box"; box.setAttribute("role","dialog"); box.setAttribute("aria-label", it.cap);
+  const img = document.createElement("img"); img.src = it.big; img.alt = it.cap;
+  img.onerror = () => { img.src = it.thumb; };
+  const p = document.createElement("p"); p.textContent = `n° ${it.n} · ${it.cap} · ${it.by} (${SRC[it.s]})`;
+  const close = document.createElement("button"); close.className = "btn"; close.textContent = "Fermer";
+  const done = () => { box.remove(); document.removeEventListener("keydown", esc); };
+  const esc = e => { if (e.key === "Escape") done(); };
+  close.onclick = done; box.onclick = e => { if (e.target === box) done(); };
+  document.addEventListener("keydown", esc);
+  box.append(img, p, close); document.body.append(box); close.focus();
+}
+
+function listText() {
+  return items.filter(it => picked.has(it.key))
+    .map(it => `${it.n}. [${CATS[it.cat][0]}] ${it.cap} | ${it.by} | ${it.link}`).join("\n");
+}
+
+$("#copy").onclick = () => {
+  const txt = listText();
+  const msg = $("#msg");
+  if (!txt) { msg.textContent = "Aucune photo choisie pour l'instant."; return; }
+  const fallback = () => {
+    let ta = $("#out");
+    if (!ta) { ta = document.createElement("textarea"); ta.id = "out"; ta.readOnly = true; $(".tray-in").append(ta); }
+    ta.value = txt; ta.select();
+    msg.textContent = "Copie automatique impossible : la liste est sélectionnée, fais Ctrl+C.";
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => { msg.textContent = `Liste de ${picked.size} photos copiée. Colle-la à Claude.`; }, fallback);
+  } else fallback();
+};
+$("#clear").onclick = () => {
+  const msg = $("#msg");
+  if ($("#clear").dataset.armed !== "1") { $("#clear").dataset.armed = "1"; $("#clear").textContent = "Confirmer ?"; msg.textContent = "Clique encore pour tout décocher."; return; }
+  picked.clear(); save(); $("#clear").dataset.armed = ""; $("#clear").textContent = "Tout décocher"; msg.textContent = "Sélection vidée."; render();
+};
+$("#onlyPicked").onclick = () => { state.only = !state.only; $("#onlyPicked").setAttribute("aria-pressed", String(state.only)); render(); };
+
+renderChips(); render();
+</script>
+</body>
+</html>
