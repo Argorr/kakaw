@@ -19,7 +19,8 @@
         "heading": "Nos best-sellers",
         "collection": "best-sellers",
         "products_to_show": 4,
-        "link_label": "Toute la boutique"
+        "link_label": "Toute la boutique",
+        "link_url": "shopify://collections/all"
       }
     },
     "box": {

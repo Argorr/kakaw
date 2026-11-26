@@ -11,7 +11,31 @@
   "products": {
     "sold_out": "Épuisé",
     "from_price": "À partir de {{ price }}",
-    "placeholder_title": "Nom du produit"
+    "placeholder_title": "Nom du produit",
+    "add_to_cart": "Ajouter au panier",
+    "quantity": "Quantité",
+    "decrease": "Retirer un",
+    "increase": "Ajouter un",
+    "taxes_included": "TVA incluse, livraison calculée à l'étape suivante.",
+    "cacao": "Cacao",
+    "weight": "Poids",
+    "origin": "Origine",
+    "allergens": "Allergènes",
+    "allergens_none": "Aucun allergène majeur dans la recette.",
+    "allergens_traces_title": "Traces possibles",
+    "allergens_traces": "Notre atelier travaille aussi ces ingrédients : des traces peuvent subsister malgré nos précautions.",
+    "storage": "Conservation",
+    "added": "Ajouté au panier",
+    "add_error": "Impossible d'ajouter ce produit pour le moment. Réessayez ou rechargez la page."
+  },
+  "allergens": {
+    "lait": "Lait",
+    "fruits_a_coque": "Fruits à coque",
+    "arachide": "Arachide",
+    "soja": "Soja",
+    "gluten": "Gluten",
+    "oeufs": "Œufs",
+    "sesame": "Sésame"
   },
   "collections": {
     "product_count": {

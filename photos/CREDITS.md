@@ -19,6 +19,7 @@ Téléchargées le 24 novembre 2026.
 | tablettes/078-chocolat-noir-et-blanc-unsplash.jpg | Chocolat noir et blanc | Julia Zyablova | unsplash | https://unsplash.com/photos/EwaJbJvS9io |
 | tablettes/079-tablettes-noires-et-blanches-unsplash.jpg | Tablettes noires et blanches | Jessica Loaiza | unsplash | https://unsplash.com/photos/DHYfjAe_eeo |
 | tablettes/082-tablette-sur-table-noire-unsplash.jpg | Tablette sur table noire | Towfiqu barbhuiya | unsplash | https://unsplash.com/photos/uNi4M3sHqOo |
+| tablettes/198-tablette-de-chocolat-blanc-sur-assiette-pexels.jpg | Tablette de chocolat blanc sur assiette (ajoutée le 26/11/2026) | Anete Lusina | pexels | https://www.pexels.com/photo/delicious-white-chocolate-near-notebook-on-table-4791273/ |
 | cacao/109-feves-sechees-dans-la-main-unsplash.jpg | Fèves séchées dans la main | Pablo Merchán Montes | unsplash | https://unsplash.com/photos/SCbq6uKCyMY |
 | cacao/111-cabosse-jaune-sur-tronc-moussu-unsplash.jpg | Cabosse jaune sur tronc moussu | Kawê Rodrigues | unsplash | https://unsplash.com/photos/azoyW_wRuoU |
 | cacao/112-cacaoyer-et-cabosses-mures-unsplash.jpg | Cacaoyer et cabosses mûres | Kawê Rodrigues | unsplash | https://unsplash.com/photos/9cAidv04oe0 |

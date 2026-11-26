@@ -16,7 +16,8 @@
     "subscription": "Bandeau abonnement",
     "main_page": "Page",
     "main_404": "Page introuvable",
-    "main_collection": "Collection"
+    "main_collection": "Collection",
+    "main_product": "Produit"
   },
   "labels": {
     "logo": "Image du logo",
@@ -43,6 +44,7 @@
     "collection": "Collection",
     "products_to_show": "Nombre de produits",
     "link_label": "Texte du lien",
+    "link_url": "Lien",
     "title": "Titre",
     "detail": "Détail",
     "highlight": "Mettre en avant",
@@ -56,6 +58,7 @@
     "show_sort": "Afficher le tri"
   },
   "info": {
+    "link_url": "Vide : toute la boutique. Ne pointez pas vers la collection affichée, ce serait redondant.",
     "logo": "Sans image, le nom de la boutique s'affiche dans la police des titres.",
     "button_color": "Fond des boutons, de la barre d'annonce et du bandeau abonnement. Gardez-le assez foncé pour le texte blanc.",
     "heading_em": "Les mots en italique s'affichent en vert profond."

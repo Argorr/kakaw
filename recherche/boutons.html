@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kakaw · Animations du bouton</title>
+<style>
+@font-face{font-family:"Young Serif";src:url("../theme/assets/young-serif-latin.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Figtree";src:url("../theme/assets/figtree-latin.woff2") format("woff2");font-weight:300 900;font-display:swap}
+/* Propositions d'animation pour « Ajouter au panier » : survol (3) et clic (3), à essayer dans Firefox */
+:root{--bg:#f5f6ef;--soft:#e2eacb;--accent:#5f8a32;--button:#507a29;--deep:#3b5a1d;--ink:#2b1d16;--ink-soft:#6d5a4f;--line:#dde2cf;
+  --display:"Young Serif",Georgia,serif;--body:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:16px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;min-height:64px}
+.logo{font:400 28px/1 var(--display)}
+.cart{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:500}
+.count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding-inline:6px;border-radius:12px;background:var(--button);color:#fff;font-size:12px;font-weight:600}
+.count.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+h1{font:400 clamp(30px,4vw,42px)/1.1 var(--display);margin:32px 0 8px}
+h2{font:400 26px/1.2 var(--display);margin:0 0 4px}
+.intro{color:var(--ink-soft);max-width:70ch;margin:0}
+section{padding-block:30px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:18px}
+.demo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:14px;align-content:start}
+.demo h3{margin:0;font:700 18px var(--body);color:var(--deep)}
+.demo p{margin:0;font-size:14px;color:var(--ink-soft);min-height:44px}
+
+/* Bouton de base, identique au thème */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:52px;padding:12px 22px;border:0;border-radius:6px;background:var(--button);color:#fff;
+  font:600 16px/1.2 var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+.label{position:relative;display:inline-flex;align-items:center;gap:10px}
+
+/* Survol 1 · Remplissage : une couche vert profond balaie le bouton de gauche à droite */
+.h1::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--deep);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.h1:hover::before,.h1:focus-visible::before{transform:scaleX(1)}
+
+/* Survol 2 · Reflet : un éclat de lumière traverse le bouton, comme sur un chocolat brillant */
+.h2{transition:background-color .3s}
+.h2::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.28) 48%,rgba(255,255,255,.08) 55%,transparent 70%);transform:translateX(-110%)}
+.h2:hover,.h2:focus-visible{background:var(--deep)}
+.h2:hover::after,.h2:focus-visible::after{transform:translateX(110%);transition:transform .8s cubic-bezier(.3,0,.2,1)}
+
+/* Survol 3 · Panier : un petit sac apparaît en fondu à côté du texte, le fond fonce */
+.h3{transition:background-color .3s}
+.h3 .bag{width:0;opacity:0;transition:width .3s cubic-bezier(.3,0,.2,1),opacity .25s}
+.h3:hover,.h3:focus-visible{background:var(--deep)}
+.h3:hover .bag,.h3:focus-visible .bag{width:20px;opacity:1}
+.bag{display:inline-block;height:20px;overflow:hidden;flex:none}
+.bag svg{width:20px;height:20px}
+
+/* Clic, commun : le bouton s'enfonce légèrement */
+.press{transition:background-color .3s,box-shadow .15s}
+.press:active{box-shadow:inset 0 3px 0 rgba(0,0,0,.18)}
+
+/* Clic 1 · Confirmation : le texte laisse place à « Ajouté » et une coche qui se dessine */
+.state{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;opacity:0;transition:opacity .25s}
+.check{width:22px;height:22px}
+.check path{stroke-dasharray:24;stroke-dashoffset:24}
+.btn.done{background:var(--deep)}
+.btn.done .label{opacity:0}
+.btn.done .state{opacity:1}
+.btn.done .check path{transition:stroke-dashoffset .45s .1s cubic-bezier(.65,0,.35,1);stroke-dashoffset:0}
+.label{transition:opacity .25s}
+.btn.loading .label{opacity:.35}
+
+/* Clic 2 · Onde : un cercle de lumière part du point cliqué */
+.ripple{position:absolute;z-index:-1;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:ripple .7s cubic-bezier(.2,.6,.3,1) forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+
+/* Clic 3 · Envol : un carré de chocolat part du bouton et file vers le panier */
+.fly{position:fixed;left:0;top:0;z-index:50;width:18px;height:18px;border-radius:4px;background:#5a3320;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25),inset 2px 2px 0 rgba(255,255,255,.15);pointer-events:none}
+
+.note{font-size:14px;color:var(--ink-soft);margin-top:16px;max-width:75ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span class="logo">Kakaw</span><span class="cart">Panier <span class="count" id="count">0</span></span></div></div>
+
+<div class="wrap">
+  <h1>Animations du bouton « Ajouter au panier »</h1>
+  <p class="intro">Trois effets de survol et trois effets de clic, à combiner. Essaie-les dans Firefox. Aucun ne touche à une photo : seuls la couleur et le texte du bouton bougent.</p>
+
+  <section>
+    <h2>Au survol</h2>
+    <div class="grid">
+      <div class="demo"><h3>1 · Remplissage</h3><p>Le vert profond balaie le bouton de gauche à droite. Net et affirmé.</p>
+        <button class="btn h1" type="button"><span class="label">Ajouter au panier</span></button></div>
+      <div class="demo"><h3>2 · Reflet</h3><p>Un éclat de lumière traverse le bouton, comme le brillant d'un chocolat bien tempéré.</p>
+        <button class="btn h2" type="button"><span class="label">Ajouter au panier</span></button></div>
+      <div class="demo"><h3>3 · Petit sac</h3><p>Le fond fonce et un petit sac apparaît à côté du texte : on comprend ce qui va se passer.</p>
+        <button class="btn h3" type="button"><span class="label"><span class="bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg></span>Ajouter au panier</span></button></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Au clic</h2>
+    <div class="grid">
+      <div class="demo"><h3>A · Confirmation</h3><p>Le bouton s'enfonce, puis affiche « Ajouté » avec une coche qui se dessine. Le compteur du panier rebondit.</p>
+        <button class="btn h1 press" type="button" data-click="confirm"><span class="label">Ajouter au panier</span><span class="state"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>Ajouté au panier</span></button></div>
+      <div class="demo"><h3>B · Onde + confirmation</h3><p>Une onde de lumière part de l'endroit cliqué, puis la confirmation de A.</p>
+        <button class="btn h1 press" type="button" data-click="ripple"><span class="label">Ajouter au panier</span><span class="state"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>Ajouté au panier</span></button></div>
+      <div class="demo"><h3>C · Envol + confirmation</h3><p>Un petit carré de chocolat s'envole du bouton jusqu'au panier en haut, qui rebondit en l'attrapant.</p>
+        <button class="btn h1 press" type="button" data-click="fly"><span class="label">Ajouter au panier</span><span class="state"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>Ajouté au panier</span></button></div>
+    </div>
+    <p class="note">Les effets de clic sont montrés ici avec le survol 1, mais chacun marche avec n'importe quel survol. Dans le thème, le clic ajoutera le produit sans quitter la page (le compteur se met à jour) ; aujourd'hui, le bouton envoie vers la page panier, ce qui couperait toute animation.</p>
+  </section>
+</div>
+
+<script>
+const count = document.getElementById("count");
+const bump = () => { count.textContent = +count.textContent + 1; count.classList.remove("bump"); void count.offsetWidth; count.classList.add("bump"); };
+function confirm(btn) {
+  btn.classList.add("loading");
+  setTimeout(() => { btn.classList.remove("loading"); btn.classList.add("done"); bump(); }, 350);
+  setTimeout(() => btn.classList.remove("done"), 2200);
+}
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-click]"); if (!btn || btn.classList.contains("done")) return;
+  const kind = btn.dataset.click;
+  if (kind === "ripple") {
+    const r = btn.getBoundingClientRect(), size = Math.hypot(r.width, r.height) * 2;
+    const dot = document.createElement("span"); dot.className = "ripple";
+    Object.assign(dot.style, { width: size + "px", height: size + "px", left: e.clientX - r.left - size / 2 + "px", top: e.clientY - r.top - size / 2 + "px" });
+    btn.append(dot); setTimeout(() => dot.remove(), 750);
+  }
+  if (kind === "fly" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const from = btn.getBoundingClientRect(), to = count.getBoundingClientRect();
+    const sq = document.createElement("span"); sq.className = "fly"; document.body.append(sq);
+    const x0 = from.left + from.width / 2 - 9, y0 = from.top + from.height / 2 - 9, x1 = to.left + to.width / 2 - 9, y1 = to.top + to.height / 2 - 9;
+    const cx = x0 + (x1 - x0) * 0.25, cy = Math.min(y0, y1) - 120;
+    const start = performance.now(), duration = 750;
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const frame = now => {
+      const t = ease(Math.min(1, (now - start) / duration)), u = 1 - t;
+      const x = u * u * x0 + 2 * u * t * cx + t * t * x1;
+      const y = u * u * y0 + 2 * u * t * cy + t * t * y1;
+      sq.style.transform = `translate(${x}px, ${y}px) rotate(${t * 300}deg) scale(${1 - t * .5})`;
+      if (now - start < duration) requestAnimationFrame(frame); else sq.remove();
+    };
+    sq.style.transform = `translate(${x0}px, ${y0}px)`;
+    requestAnimationFrame(frame);
+    btn.classList.add("loading");
+    setTimeout(() => { btn.classList.remove("loading"); btn.classList.add("done"); bump(); }, 750);
+    setTimeout(() => btn.classList.remove("done"), 2600);
+    return;
+  }
+  confirm(btn);
+});
+</script>
+</body>
+</html>

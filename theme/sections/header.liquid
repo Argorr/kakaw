@@ -49,8 +49,13 @@
 
     <a class="site-header__cart" href="{{ routes.cart_url }}">
       <span>{{ 'general.cart' | t }}</span>
-      <span class="site-header__count" aria-hidden="true">{{ cart.item_count }}</span>
-      <span class="visually-hidden">{{ 'general.cart_count' | t: count: cart.item_count }}</span>
+      <span class="site-header__count" aria-hidden="true" data-cart-count>{{ cart.item_count }}</span>
+      <span
+        class="visually-hidden"
+        data-cart-count-label
+        data-one="{{ 'general.cart_count.one' | t: count: '[count]' }}"
+        data-other="{{ 'general.cart_count.other' | t: count: '[count]' }}"
+      >{{ 'general.cart_count' | t: count: cart.item_count }}</span>
     </a>
   </div>
 </header>
@@ -128,6 +133,16 @@
     color: #fff;
     font-size: 12px;
     font-weight: 600;
+  }
+
+  .site-header__count.is-bumping {
+    animation: cart-bump 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  @keyframes cart-bump {
+    40% {
+      transform: scale(1.35);
+    }
   }
 
   .mobile-nav {

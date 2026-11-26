@@ -18,6 +18,7 @@ const STORE = args.includes("--store") ? args[args.indexOf("--store") + 1] : "ka
 const DRY = args.includes("--dry-run");
 const STATE_FILE = join(ROOT, "scripts", "etat-boutique.json");
 const state = existsSync(STATE_FILE) ? JSON.parse(readFileSync(STATE_FILE, "utf8")) : { fichiers: {} };
+state.photos ||= {};
 const saveState = () => writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + "\n");
 
 const CLI = join(execFileSync("npm", ["root", "-g"], { shell: true, encoding: "utf8" }).trim(), "@shopify", "cli", "bin", "run.js");
@@ -65,6 +66,12 @@ const Q_SETUP = `query Setup {
 const M_MFDEF = `mutation DefineMetafield($definition: MetafieldDefinitionInput!) {
   metafieldDefinitionCreate(definition: $definition) { createdDefinition { id } userErrors { field message code } }
 }`;
+const Q_MFDEF = `query MetafieldDefinition($key: String!) {
+  metafieldDefinitions(first: 1, ownerType: PRODUCT, namespace: "custom", key: $key) { nodes { id type { name } } }
+}`;
+const M_MFDEF_DELETE = `mutation DeleteMetafieldDefinition($id: ID!) {
+  metafieldDefinitionDelete(id: $id, deleteAllAssociatedMetafields: true) { deletedDefinitionId userErrors { field message } }
+}`;
 const Q_COLLECTION = `query CollectionByHandle($handle: String!) {
   collectionByIdentifier(identifier: { handle: $handle }) { id }
 }`;
@@ -98,6 +105,9 @@ const M_MENU = `mutation UpdateMenu($id: ID!, $title: String!, $items: [MenuItem
 
 // ---------- Données ----------
 const catalogue = JSON.parse(readFileSync(join(ROOT, "catalogue", "produits.json"), "utf8"));
+const contenu = JSON.parse(readFileSync(join(ROOT, "catalogue", "contenu.json"), "utf8"));
+const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const toHtml = (text) => text.split("\n").filter(Boolean).map((line) => `<p>${escapeHtml(line)}</p>`).join("");
 const CHOCOLAT = { lait: "Chocolat au lait", noir: "Chocolat noir", blanc: "Chocolat blanc" };
 const BEST_SELLERS = ["truffes-cacao-pur", "coffret-signature", "tablette-lait-45-grue", "coffret-decouverte"];
 const DRAFT_COLLECTIONS = ["editions-ephemeres"];
@@ -134,6 +144,15 @@ function metafields(p, collectionHandle) {
   const pct = p.titre.match(/(\d+)\s?%/);
   if (pct) m.push({ namespace: "custom", key: "cacao_pct", type: "number_integer", value: pct[1] });
   if (collectionHandle === "editions-ephemeres") m.push({ namespace: "custom", key: "badge", type: "single_line_text_field", value: "Édition limitée" });
+  const c = contenu.produits[p.handle];
+  if (c) {
+    if (c.origine) m.push({ namespace: "custom", key: "origine", type: "single_line_text_field", value: c.origine });
+    m.push({ namespace: "custom", key: "allergenes", type: "list.single_line_text_field", value: JSON.stringify(c.allergenes || []) });
+    m.push({ namespace: "custom", key: "allergenes_detail", type: "json", value: JSON.stringify(c.allergenes_detail || {}) });
+    if (c.allergenes_note) m.push({ namespace: "custom", key: "allergenes_note", type: "single_line_text_field", value: c.allergenes_note });
+    const storage = contenu.conservation[c.conservation];
+    if (storage) m.push({ namespace: "custom", key: "conservation", type: "multi_line_text_field", value: storage });
+  }
   return m;
 }
 
@@ -159,10 +178,17 @@ function defineMetafields() {
     ["cacao_pct", "Cacao (%)", "number_integer"],
     ["poids_g", "Poids (g)", "number_integer"],
     ["origine", "Origine", "single_line_text_field"],
-    ["allergenes", "Allergènes", "multi_line_text_field"],
+    ["allergenes", "Allergènes", "list.single_line_text_field"],
+    ["allergenes_detail", "Allergènes : ingrédients", "json"],
+    ["allergenes_note", "Allergènes : précision", "single_line_text_field"],
     ["conservation", "Conservation", "multi_line_text_field"],
   ];
   for (const [key, name, type] of defs) {
+    const existing = gql(Q_MFDEF, { key }).metafieldDefinitions.nodes[0];
+    if (existing && existing.type.name !== type) {
+      check(gql(M_MFDEF_DELETE, { id: existing.id }, { mutation: true }).metafieldDefinitionDelete, `suppression de custom.${key}`);
+      log(`  metafield custom.${key} : type ${existing.type.name} remplacé par ${type}`);
+    }
     const r = gql(M_MFDEF, { definition: { ownerType: "PRODUCT", namespace: "custom", key, name, type, access: { storefront: "PUBLIC_READ" } } }, { mutation: true }).metafieldDefinitionCreate;
     const taken = r.userErrors.some((e) => e.code === "TAKEN");
     if (r.userErrors.length && !taken) check(r, `metafield ${key}`);
@@ -192,6 +218,7 @@ async function upsertProduct(p, collectionIds, collectionHandle, location, onlin
     vendor: "Kakaw",
     productType: catalogue.collections.find((c) => c.handle === collectionHandle).titre,
     status: isEdition ? "DRAFT" : "ACTIVE",
+    ...(contenu.produits[p.handle]?.description ? { descriptionHtml: toHtml(contenu.produits[p.handle].description) } : {}),
     collections: collectionIds,
     metafields: metafields(p, collectionHandle),
     productOptions: [{ name: optionName, values: values.map((v) => ({ name: v.name })) }],
@@ -202,12 +229,16 @@ async function upsertProduct(p, collectionIds, collectionHandle, location, onlin
       ...(p.stock && location ? { inventoryQuantities: [{ locationId: location, name: "available", quantity: p.stock }] } : {}),
     })),
   };
-  if (!existing || existing.mediaCount.count === 0) {
+  // Photo envoyée si le produit n'en a pas, ou remplacée si elle a changé dans produits.json depuis le dernier envoi.
+  const photoChanged = state.photos[p.handle] && state.photos[p.handle] !== p.photo;
+  if (!existing || existing.mediaCount.count === 0 || photoChanged) {
     input.files = [{ originalSource: await uploadImage(p.photo), contentType: "IMAGE", alt: p.titre }];
   }
   const product = check(gql(M_PRODUCT_SET, { input, identifier: { handle: p.handle } }, { mutation: true }).productSet, `produit ${p.handle}`).product;
   if (onlineStore && !isEdition) check(gql(M_PUBLISH, { id: product.id, input: [{ publicationId: onlineStore }] }, { mutation: true }).publishablePublish, `publication ${p.handle}`);
-  log(`  ${existing ? "mis à jour" : "créé"} : ${p.titre}${isEdition ? " (brouillon)" : ""}`);
+  state.photos[p.handle] = p.photo;
+  saveState();
+  log(`  ${existing ? "mis à jour" : "créé"} : ${p.titre}${isEdition ? " (brouillon)" : ""}${photoChanged ? ", photo remplacée" : ""}`);
   return product.id;
 }
 
@@ -244,7 +275,7 @@ function updateMenus(collectionIds) {
       gql(M_MENU, {
         id: main.id,
         title: main.title,
-        items: [item("Bonbons", "bonbons"), item("Coffrets", "coffrets"), item("Truffes", "truffes"), item("Tablettes", "tablettes"), item("Épicerie", "epicerie"), item("Abonnement", "abonnement")],
+        items: [{ title: "Boutique", type: "CATALOG" }, item("Bonbons", "bonbons"), item("Coffrets", "coffrets"), item("Truffes", "truffes"), item("Tablettes", "tablettes"), item("Épicerie", "epicerie"), item("Abonnement", "abonnement")],
       }, { mutation: true }).menuUpdate,
       "menu principal",
     );

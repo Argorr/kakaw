@@ -11,7 +11,31 @@
   "products": {
     "sold_out": "Sold out",
     "from_price": "From {{ price }}",
-    "placeholder_title": "Product name"
+    "placeholder_title": "Product name",
+    "add_to_cart": "Add to basket",
+    "quantity": "Quantity",
+    "decrease": "Remove one",
+    "increase": "Add one",
+    "taxes_included": "VAT included, delivery calculated at the next step.",
+    "cacao": "Cacao",
+    "weight": "Weight",
+    "origin": "Origin",
+    "allergens": "Allergens",
+    "allergens_none": "No major allergens in the recipe.",
+    "allergens_traces_title": "May contain traces",
+    "allergens_traces": "Our workshop also handles these ingredients: traces may remain despite our precautions.",
+    "storage": "Storage",
+    "added": "Added to basket",
+    "add_error": "We couldn't add this product just now. Please try again or reload the page."
+  },
+  "allergens": {
+    "lait": "Milk",
+    "fruits_a_coque": "Nuts",
+    "arachide": "Peanuts",
+    "soja": "Soya",
+    "gluten": "Gluten",
+    "oeufs": "Eggs",
+    "sesame": "Sesame"
   },
   "collections": {
     "product_count": {

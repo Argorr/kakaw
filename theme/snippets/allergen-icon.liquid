@@ -1,0 +1,46 @@
+{% doc %}
+  Renders a line icon for an allergen code, drawn in the current text colour.
+
+  @param {string} code - Allergen code: lait, fruits-a-coque, arachide, soja, gluten, oeufs or sesame
+
+  @example
+  {% render 'allergen-icon', code: 'lait' %}
+{% enddoc %}
+
+<svg class="allergen-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {%- case code -%}
+    {%- when 'lait' -%}
+      <path d="M12.5 4h7M13.5 4v4.2L11 12v13.5A2.5 2.5 0 0 0 13.5 28h5a2.5 2.5 0 0 0 2.5-2.5V12l-2.5-3.8V4"/>
+      <path d="M11 17.5c1.7 1.1 3.3 1.1 5 0s3.3-1.1 5 0"/>
+    {%- when 'fruits-a-coque' -%}
+      <path d="M16 3.5c5.6 4.4 8.5 10 8.5 15.2A8.4 8.4 0 0 1 16 27.5a8.4 8.4 0 0 1-8.5-8.8C7.5 13.5 10.4 7.9 16 3.5Z"/>
+      <path d="M16 8.5c-1.6 4.6-1.8 10.4 0 15.5"/>
+      <path d="M12.2 15.5l.01.01M12.6 20.5l.01.01M19.6 13.5l.01.01M20 19l.01.01"/>
+    {%- when 'arachide' -%}
+      <path d="M12.6 4.6a5.2 5.2 0 0 1 6.8 0c1.9 1.7 2 4.5.8 6.5-.8 1.3-.8 2.5 0 3.8 1.4 2.1 1.1 5-.8 6.8l-.6.5a5.2 5.2 0 0 1-5.6 0l-.6-.5c-1.9-1.8-2.2-4.7-.8-6.8.8-1.3.8-2.5 0-3.8-1.2-2-1.1-4.8.8-6.5Z" transform="translate(0 3)"/>
+      <path d="M14 11.5h.01M18 11.5h.01M16 15h.01M14 20h.01M18 20h.01"/>
+    {%- when 'soja' -%}
+      <path d="M6 25c1.5-9 7.5-15.5 20-19-1.2 12-8 18.5-17.5 20"/>
+      <circle cx="12.5" cy="20.5" r="2.3"/>
+      <circle cx="17" cy="15.5" r="2.3"/>
+      <circle cx="21.2" cy="10.8" r="2.1"/>
+    {%- when 'gluten' -%}
+      <path d="M16 29V10"/>
+      <path d="M16 13c-2.8 0-4.6-2-4.6-4.6 2.8 0 4.6 2 4.6 4.6Zm0 0c2.8 0 4.6-2 4.6-4.6-2.8 0-4.6 2-4.6 4.6Z"/>
+      <path d="M16 18.5c-2.8 0-4.6-2-4.6-4.6 2.8 0 4.6 2 4.6 4.6Zm0 0c2.8 0 4.6-2 4.6-4.6-2.8 0-4.6 2-4.6 4.6Z"/>
+      <path d="M16 24c-2.8 0-4.6-2-4.6-4.6 2.8 0 4.6 2 4.6 4.6Zm0 0c2.8 0 4.6-2 4.6-4.6-2.8 0-4.6 2-4.6 4.6Z"/>
+      <path d="M16 8.5c-1.3-1.2-1.3-3.3 0-4.8 1.3 1.5 1.3 3.6 0 4.8Z"/>
+    {%- when 'oeufs' -%}
+      <path d="M16 4c4.4 0 8 6.6 8 12.4C24 21.4 20.4 28 16 28s-8-6.6-8-11.6C8 10.6 11.6 4 16 4Z" transform="matrix(1 0 0 .92 0 2)"/>
+      <path d="M12.2 15.2c.4-2.4 1.5-4.4 3-5.6"/>
+    {%- when 'sesame' -%}
+      <path d="M10 5c2.7 2 3.3 6.2 1.2 8.8-2.7-2-3.3-6.2-1.2-8.8Z"/>
+      <path d="M24 6.5c.9 3.3-1.1 6.9-4.4 7.6-.9-3.3 1.1-6.9 4.4-7.6Z"/>
+      <path d="M15.5 15.5c2.7 2 3.3 6.2 1.2 8.8-2.7-2-3.3-6.2-1.2-8.8Z"/>
+      <path d="M5 20.5c3.4-.3 6.3 2.4 6.3 5.8-3.4.3-6.3-2.4-6.3-5.8Z"/>
+      <path d="M27.5 18.5c-.6 3.4-3.9 5.6-7.1 5 .6-3.4 3.9-5.6 7.1-5Z"/>
+    {%- else -%}
+      <circle cx="16" cy="16" r="9"/>
+      <path d="M16 11.5v5.5M16 20.5h.01"/>
+  {%- endcase -%}
+</svg>

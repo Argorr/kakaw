@@ -1,0 +1,315 @@
+{
+  "_info": "Textes des fiches produit (ton chaleureux et gourmand, vouvoiement), origine du cacao, allergènes (codes : lait, fruits-a-coque, arachide, soja, gluten, oeufs, sesame) et conservation. Fusionné avec produits.json par scripts/catalogue.mjs. Rédigé le 25 novembre 2026. allergenes_detail : ingrédient qui apporte chaque allergène ; allergenes_note : précision affichée sous la liste.",
+  "conservation": {
+    "bonbons": "Entre 15 et 18 °C, à l'abri de la lumière, de l'humidité et des odeurs. Jamais au réfrigérateur.\nÀ déguster dans les 3 semaines, à température ambiante pour profiter de tous les arômes.",
+    "truffes": "Entre 12 et 16 °C, dans leur boîte fermée.\nÀ déguster dans les 2 semaines. Sortez-les 15 minutes avant la dégustation pour qu'elles retrouvent leur fondant.",
+    "tablettes": "Entre 15 et 18 °C, à l'abri de la lumière et de l'humidité.\nÀ consommer de préférence dans les 12 mois. Un voile blanc peut apparaître après un coup de chaleur : il ne change rien au goût.",
+    "chocolat_chaud": "Dans un endroit sec et frais, sachet bien refermé.\nÀ consommer de préférence dans les 12 mois.",
+    "grue": "Dans un bocal hermétique, à l'abri de la chaleur et de l'humidité.\nÀ consommer de préférence dans les 12 mois.",
+    "plumes": "Entre 15 et 18 °C, dans leur écrin, posé à plat : les plumes sont très fines.\nÀ déguster dans les 6 semaines."
+  },
+  "produits": {
+    "bonbon-praline-noisette": {
+      "description": "Des noisettes du Piémont torréfiées à cœur, broyées avec un sucre caramélisé jusqu'à obtenir un praliné à 60 % de fruits. Il croustille légèrement sous la dent avant de fondre dans une fine coque de chocolat au lait.\nLe bonbon que l'on reprend sans y penser.",
+      "origine": "Équateur · Manabí",
+      "allergenes": [
+        "lait",
+        "fruits-a-coque"
+      ],
+      "conservation": "bonbons",
+      "allergenes_detail": {
+        "lait": "Chocolat au lait de la coque",
+        "fruits-a-coque": "Noisettes du Piémont (praliné à 60 % de fruits)"
+      }
+    },
+    "bonbon-caramel-beurre-sale": {
+      "description": "Un caramel coulant cuit au chaudron de cuivre, monté au beurre demi-sel de Bretagne et à la crème fraîche. Il s'échappe dès la première bouchée, retenu par une coque de chocolat au lait juste assez fine.\nUne pointe de fleur de sel sur le dessus fait le reste.",
+      "origine": "Équateur · Manabí",
+      "allergenes": [
+        "lait"
+      ],
+      "conservation": "bonbons",
+      "allergenes_detail": {
+        "lait": "Beurre demi-sel, crème fraîche et chocolat au lait"
+      }
+    },
+    "bonbon-ganache-70": {
+      "description": "Une ganache au chocolat noir 70 % du Pérou, et rien d'autre : du cacao, de la crème et un peu de patience. Notes de fruits jaunes et de cacao torréfié, longue persistance en bouche.\nPour celles et ceux qui aiment le chocolat pour lui-même.",
+      "origine": "Pérou · Piura",
+      "allergenes": [
+        "lait"
+      ],
+      "conservation": "bonbons",
+      "allergenes_detail": {
+        "lait": "Crème de la ganache"
+      }
+    },
+    "bonbon-framboise": {
+      "description": "Une ganache noire infusée à la pulpe de framboise, vive et légèrement acidulée, sur un cacao de Madagascar qui partage avec elle ses notes de fruits rouges.\nUn bonbon franc, qui réveille.",
+      "origine": "Madagascar · Sambirano",
+      "allergenes": [
+        "lait"
+      ],
+      "conservation": "bonbons",
+      "allergenes_detail": {
+        "lait": "Crème de la ganache"
+      }
+    },
+    "bonbon-passion-mangue": {
+      "description": "Fruit de la passion et mangue mixés dans une ganache au chocolat au lait, à la fois solaire et acidulée. La douceur du lait arrondit l'acidité du fruit sans l'éteindre.\nUn petit air de vacances, même en novembre.",
+      "origine": "Équateur · Manabí",
+      "allergenes": [
+        "lait"
+      ],
+      "conservation": "bonbons",
+      "allergenes_detail": {
+        "lait": "Chocolat au lait et crème de la ganache"
+      }
+    },
+    "bonbon-pistache": {
+      "description": "Une crème de pistaches de Bronte, en Sicile, travaillée avec un chocolat blanc peu sucré pour laisser toute la place au fruit. Couleur tendre, goût intense, quelques éclats de pistache sur le dessus.\nLe préféré de la maison.",
+      "origine": "Beurre de cacao d'Équateur · pistache de Sicile",
+      "allergenes": [
+        "lait",
+        "fruits-a-coque"
+      ],
+      "conservation": "bonbons",
+      "allergenes_detail": {
+        "lait": "Chocolat blanc (lait en poudre) et crème",
+        "fruits-a-coque": "Pistaches de Bronte, en crème et en éclats"
+      }
+    },
+    "bonbon-gianduja-amande": {
+      "description": "Un gianduja onctueux à l'amande grillée de Provence, lissé longuement avec du chocolat au lait. La texture d'une pâte à tartiner raffinée, une finale douce et légèrement toastée.",
+      "origine": "Équateur · Manabí",
+      "allergenes": [
+        "lait",
+        "fruits-a-coque"
+      ],
+      "conservation": "bonbons",
+      "allergenes_detail": {
+        "lait": "Chocolat au lait",
+        "fruits-a-coque": "Amandes grillées de Provence"
+      }
+    },
+    "bonbon-cafe": {
+      "description": "Un café d'Éthiopie torréfié pour nous, infusé à froid dans la crème pendant toute une nuit. La ganache noire garde le parfum floral du grain, sans la moindre amertume.\nÀ glisser à côté de l'expresso.",
+      "origine": "Équateur · Manabí",
+      "allergenes": [
+        "lait"
+      ],
+      "conservation": "bonbons",
+      "allergenes_detail": {
+        "lait": "Crème infusée au café"
+      }
+    },
+    "bonbon-yuzu": {
+      "description": "Le zeste et le jus du yuzu, cet agrume japonais entre citron et mandarine, dans une ganache noire de Madagascar. Frais, parfumé, étonnamment léger.",
+      "origine": "Madagascar · Sambirano",
+      "allergenes": [
+        "lait"
+      ],
+      "conservation": "bonbons",
+      "allergenes_detail": {
+        "lait": "Crème de la ganache"
+      }
+    },
+    "bonbon-earl-grey": {
+      "description": "Une ganache noire infusée au thé Earl Grey : la bergamote s'ouvre d'abord, puis le cacao d'Équateur prend le relais.\nLe bonbon des fins d'après-midi.",
+      "origine": "Équateur · Manabí",
+      "allergenes": [
+        "lait"
+      ],
+      "conservation": "bonbons",
+      "allergenes_detail": {
+        "lait": "Crème infusée au thé"
+      }
+    },
+    "bonbon-miel-sarrasin": {
+      "description": "Un miel de sarrasin breton aux notes de malt et de pain d'épices, marié à une ganache au chocolat au lait. Puissant, rond, réconfortant comme une tartine au coin du feu.",
+      "origine": "Équateur · Manabí",
+      "allergenes": [
+        "lait"
+      ],
+      "conservation": "bonbons",
+      "allergenes_detail": {
+        "lait": "Chocolat au lait et crème de la ganache"
+      },
+      "allergenes_note": "Miel de fleurs de sarrasin : la recette ne contient ni sarrasin ni gluten."
+    },
+    "bonbon-cacao-maya": {
+      "description": "Un clin d'œil au nom de la maison : une ganache noire relevée de piment doux et de cannelle, comme on buvait le cacao il y a des siècles en Amérique centrale. La chaleur arrive doucement et repart sans brûler.",
+      "origine": "Pérou · Piura",
+      "allergenes": [
+        "lait"
+      ],
+      "conservation": "bonbons",
+      "allergenes_detail": {
+        "lait": "Crème de la ganache"
+      }
+    },
+    "coffret-a-composer": {
+      "description": "Choisissez vous-même chaque pièce parmi nos douze bonbons : nous les rangeons dans un coffret en kraft, fermé d'un ruban.\nRemise appliquée automatiquement au panier : 5 % pour 9 pièces, 10 % pour 16 pièces.",
+      "origine": "Pérou, Équateur et Madagascar",
+      "allergenes": [
+        "lait",
+        "fruits-a-coque"
+      ],
+      "conservation": "bonbons",
+      "allergenes_detail": {
+        "lait": "Dans chacun des douze bonbons (crème, beurre ou chocolat au lait)",
+        "fruits-a-coque": "Selon votre choix : praliné noisette, pistache et gianduja amande"
+      }
+    },
+    "coffret-signature": {
+      "description": "Seize bonbons choisis par la maison pour faire le tour de la boutique : pralinés, caramels, ganaches pures et fruitées.\nLe coffret à offrir les yeux fermés.",
+      "origine": "Pérou, Équateur et Madagascar",
+      "allergenes": [
+        "lait",
+        "fruits-a-coque"
+      ],
+      "conservation": "bonbons",
+      "allergenes_detail": {
+        "lait": "Dans chaque bonbon (crème, beurre ou chocolat au lait)",
+        "fruits-a-coque": "Dans le praliné noisette, la pistache et le gianduja amande"
+      }
+    },
+    "coffret-decouverte": {
+      "description": "Neuf bonbons pour une première rencontre avec Kakaw, des plus doux aux plus intenses. Une carte glissée dans la boîte vous indique l'ordre de dégustation.",
+      "origine": "Pérou, Équateur et Madagascar",
+      "allergenes": [
+        "lait",
+        "fruits-a-coque"
+      ],
+      "conservation": "bonbons",
+      "allergenes_detail": {
+        "lait": "Dans chaque bonbon (crème, beurre ou chocolat au lait)",
+        "fruits-a-coque": "Dans le praliné noisette et la pistache"
+      }
+    },
+    "duo-de-truffes": {
+      "description": "Deux truffes cacao pur dans une petite boîte en kraft, à glisser avec un mot ou à poser à côté du café.\nLe petit cadeau qui fait toujours plaisir.",
+      "origine": "Pérou · Piura",
+      "allergenes": [
+        "lait"
+      ],
+      "conservation": "truffes",
+      "allergenes_detail": {
+        "lait": "Crème de la ganache"
+      }
+    },
+    "truffes-cacao-pur": {
+      "description": "Une ganache 70 % du Pérou, roulée à la main puis enrobée de poudre de cacao non sucrée. Fondante, intense, légèrement amère en surface : la truffe telle qu'on l'aime.",
+      "origine": "Pérou · Piura",
+      "allergenes": [
+        "lait"
+      ],
+      "conservation": "truffes",
+      "allergenes_detail": {
+        "lait": "Crème de la ganache"
+      }
+    },
+    "truffes-enrobees-noir": {
+      "description": "Le même cœur de ganache fondante, enrobé d'une fine couche croquante de chocolat noir de Madagascar. Tout se joue dans le contraste entre le craquant et le fondant.",
+      "origine": "Madagascar · Sambirano",
+      "allergenes": [
+        "lait"
+      ],
+      "conservation": "truffes",
+      "allergenes_detail": {
+        "lait": "Crème de la ganache"
+      }
+    },
+    "tablette-noir-70-perou": {
+      "description": "Un cacao de la coopérative de Piura, au nord du Pérou, fermenté six jours puis conché 72 heures. Notes de fruits jaunes, de miel et de noix de cajou.\nDeux ingrédients seulement : du cacao et du sucre de canne.",
+      "origine": "Pérou · Piura",
+      "allergenes": [],
+      "conservation": "tablettes",
+      "allergenes_note": "Les notes de noix de cajou viennent du cacao lui-même : aucun fruit à coque dans la recette."
+    },
+    "tablette-noir-85-equateur": {
+      "description": "Un cacao Arriba Nacional de la province de Manabí, réputé pour ses arômes floraux. À 85 %, il garde de la douceur et finit sur le jasmin et la noisette grillée.\nPour les amateurs de chocolat intense.",
+      "origine": "Équateur · Manabí",
+      "allergenes": [],
+      "conservation": "tablettes",
+      "allergenes_note": "Les notes de noisette grillée viennent du cacao lui-même : aucun fruit à coque dans la recette."
+    },
+    "tablette-lait-45-grue": {
+      "description": "Un chocolat au lait généreux à 45 % de cacao, parsemé de grué torréfié pour le croquant et une pointe d'amertume. Le caramel au lait d'abord, le cacao ensuite.",
+      "origine": "Équateur · Manabí",
+      "allergenes": [
+        "lait"
+      ],
+      "conservation": "tablettes",
+      "allergenes_detail": {
+        "lait": "Lait entier en poudre du chocolat au lait"
+      }
+    },
+    "tablette-blanc-vanille": {
+      "description": "Un chocolat blanc au beurre de cacao d'Équateur, parfumé à la gousse de vanille de Madagascar, dont on voit les grains. Peu sucré, crémeux, avec une vraie vanille.",
+      "origine": "Beurre de cacao d'Équateur · vanille de Madagascar",
+      "allergenes": [
+        "lait"
+      ],
+      "conservation": "tablettes",
+      "allergenes_detail": {
+        "lait": "Lait entier en poudre du chocolat blanc"
+      }
+    },
+    "tablette-duo-noir-blanc": {
+      "description": "Une moitié de noir 70 % du Pérou, une moitié de blanc à la vanille, coulées ensemble dans le même moule.\nÀ partager, ou à déguster en alternant les carrés.",
+      "origine": "Pérou et Équateur",
+      "allergenes": [
+        "lait"
+      ],
+      "conservation": "tablettes",
+      "allergenes_detail": {
+        "lait": "Lait en poudre de la moitié chocolat blanc"
+      }
+    },
+    "chocolat-chaud-ancienne": {
+      "description": "Des pépites de chocolat noir du Pérou à faire fondre dans du lait chaud, comme dans les salons de thé d'autrefois. Comptez 30 g par tasse : épais, velouté, à peine sucré.\nLe sachet de 250 g donne environ huit tasses.",
+      "origine": "Pérou · Piura",
+      "allergenes": [],
+      "conservation": "chocolat_chaud",
+      "allergenes_note": "Le lait de la préparation n'est pas fourni : les pépites ne contiennent que du cacao et du sucre."
+    },
+    "grue-de-cacao": {
+      "description": "Des éclats de fèves de cacao d'Équateur, torréfiés puis concassés. Croquants, peu sucrés, aux notes de noisette.\nÀ parsemer sur un yaourt, une salade de fruits ou une pâte à crêpes.",
+      "origine": "Équateur · Manabí",
+      "allergenes": [],
+      "conservation": "grue",
+      "allergenes_note": "Les notes de noisette viennent de la fève elle-même : aucun fruit à coque dans le sachet."
+    },
+    "boite-du-mois": {
+      "description": "Chaque mois, douze bonbons de saison livrés chez vous, dont au moins deux créations que vous ne trouverez pas en boutique. Une carte présente chaque pièce.\nSans engagement : vous suspendez ou arrêtez quand vous le souhaitez.",
+      "origine": "Selon la saison : Pérou, Équateur ou Madagascar",
+      "allergenes": [
+        "lait",
+        "fruits-a-coque"
+      ],
+      "conservation": "bonbons",
+      "allergenes_detail": {
+        "lait": "Dans chaque bonbon (crème, beurre ou chocolat au lait)",
+        "fruits-a-coque": "Dans certains bonbons selon la saison : la carte jointe précise lesquels"
+      }
+    },
+    "edition-nexus-noir-proteine": {
+      "description": "Une tablette à 80 % de cacao du Pérou, enrichie en protéines de lait, aux carrés hexagonaux marqués du logo Nexus en relief.\nÉdition numérotée, tirée à 300 exemplaires et disponible 11 jours seulement.",
+      "origine": "Pérou · Piura",
+      "allergenes": [
+        "lait"
+      ],
+      "conservation": "tablettes",
+      "allergenes_detail": {
+        "lait": "Protéines de lait ajoutées"
+      }
+    },
+    "edition-saqr-plume-de-cacao": {
+      "description": "Six plumes de chocolat noir de Madagascar, fines comme du papier, au bord rehaussé d'une poudre cuivrée alimentaire.\nPrésentées dans un écrin numéroté, tiré à 150 exemplaires et disponible 11 jours seulement.",
+      "origine": "Madagascar · Sambirano",
+      "allergenes": [],
+      "conservation": "plumes"
+    }
+  }
+}

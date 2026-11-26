@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": { "type": "main-product", "settings": {} },
+    "more": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Vous aimerez aussi",
+        "collection": "best-sellers",
+        "products_to_show": 4,
+        "link_label": "Toute la boutique"
+      }
+    }
+  },
+  "order": ["main", "more"]
+}

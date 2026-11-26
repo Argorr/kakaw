@@ -1,0 +1,836 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign has_options = true
+  if product.has_only_default_variant
+    assign has_options = false
+  endif
+  assign main_collection = product.collections | reject: 'handle', 'best-sellers' | first
+  assign info = product.metafields.custom
+-%}
+
+<section class="main-product section">
+  <div class="container main-product__grid">
+    <div class="main-product__gallery">
+      <div class="main-product__media media">
+        {%- if product.metafields.custom.badge != blank -%}
+          <span class="main-product__badge">{{ product.metafields.custom.badge | escape }}</span>
+        {%- endif -%}
+        {%- if product.featured_media -%}
+          {{
+            product.featured_media.preview_image
+            | image_url: width: 1600
+            | image_tag: widths: '500, 800, 1100, 1400, 1600', sizes: '(min-width: 861px) 55vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: product.featured_media.alt
+          }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+        {%- endif -%}
+      </div>
+
+      {%- if product.media.size > 1 -%}
+        <ul class="main-product__thumbs" role="list">
+          {%- for media in product.media offset: 1 limit: 6 -%}
+            <li class="media">
+              {{ media.preview_image | image_url: width: 600 | image_tag: widths: '300, 600', sizes: '(min-width: 861px) 18vw, 33vw', loading: 'lazy' }}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="main-product__info">
+      {%- if main_collection -%}
+        <a class="eyebrow main-product__collection" href="{{ main_collection.url }}">{{ main_collection.title | escape }}</a>
+      {%- endif -%}
+      <h1>{{ product.title | escape }}</h1>
+      {%- if info.subtitle != blank -%}
+        <p class="main-product__subtitle">{{ info.subtitle | escape }}</p>
+      {%- endif -%}
+
+      <div class="main-product__price" data-product-price>
+        {%- render 'product-price', variant: current_variant -%}
+      </div>
+      {%- if shop.taxes_included -%}
+        <p class="main-product__tax">{{ 'products.taxes_included' | t }}</p>
+      {%- endif -%}
+
+      {%- form 'product', product, class: 'main-product__form', data-product-form: '' -%}
+        {%- if has_options -%}
+          {%- for option in product.options_with_values -%}
+            <fieldset class="variant-picker">
+              <legend>{{ option.name | escape }}</legend>
+              <div class="variant-picker__values">
+                {%- for variant in product.variants -%}
+                  <label class="variant-picker__value">
+                    <input
+                      type="radio"
+                      name="id"
+                      value="{{ variant.id }}"
+                      data-price="{{ variant.price | money | escape }}"
+                      data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}"
+                      data-available="{{ variant.available }}"
+                      {% if variant.id == current_variant.id %}checked{% endif %}
+                    >
+                    <span>
+                      {{- variant.title | escape -}}
+                      {%- unless variant.available %} · {{ 'products.sold_out' | t }}{% endunless -%}
+                    </span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endfor -%}
+        {%- else -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {%- endif -%}
+
+        <div class="main-product__buy">
+          <div class="quantity">
+            <label class="visually-hidden" for="Quantity-{{ section.id }}">{{ 'products.quantity' | t }}</label>
+            <button type="button" class="quantity__button" data-quantity="-1" aria-label="{{ 'products.decrease' | t }}">−</button>
+            <input id="Quantity-{{ section.id }}" type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric">
+            <button type="button" class="quantity__button" data-quantity="1" aria-label="{{ 'products.increase' | t }}">+</button>
+          </div>
+          <button
+            type="submit"
+            class="btn btn--primary main-product__add add-button"
+            data-add-button
+            data-label-add="{{ 'products.add_to_cart' | t }}"
+            data-label-sold-out="{{ 'products.sold_out' | t }}"
+            {% unless current_variant.available %}disabled{% endunless %}
+          >
+            <span class="add-button__label">
+              <span class="add-button__bag" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>
+                </svg>
+              </span>
+              <span data-add-text>
+                {%- if current_variant.available -%}
+                  {{ 'products.add_to_cart' | t }}
+                {%- else -%}
+                  {{ 'products.sold_out' | t }}
+                {%- endif -%}
+              </span>
+            </span>
+            <span class="add-button__done" aria-hidden="true">
+              <svg class="add-button__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M4.5 12.5l5 5 10-11"/>
+              </svg>
+              {{ 'products.added' | t }}
+            </span>
+          </button>
+        </div>
+        <p class="main-product__status visually-hidden" role="status" data-add-status data-added="{{ 'products.added' | t }}"></p>
+        <p class="main-product__error" role="alert" data-add-error data-message="{{ 'products.add_error' | t }}" hidden></p>
+        {{ form.errors | default_errors }}
+      {%- endform -%}
+
+      {%- if product.description != blank -%}
+        <div class="main-product__description rte">{{ product.description }}</div>
+      {%- endif -%}
+
+      {%- if info.cacao_pct != blank or info.poids_g != blank or info.origine != blank -%}
+        <dl class="main-product__facts">
+          {%- if info.cacao_pct != blank -%}
+            <div><dt>{{ 'products.cacao' | t }}</dt><dd>{{ info.cacao_pct }} %</dd></div>
+          {%- endif -%}
+          {%- if info.poids_g != blank -%}
+            <div><dt>{{ 'products.weight' | t }}</dt><dd>{{ info.poids_g }} g</dd></div>
+          {%- endif -%}
+          {%- if info.origine != blank -%}
+            <div><dt>{{ 'products.origin' | t }}</dt><dd>{{ info.origine | escape }}</dd></div>
+          {%- endif -%}
+        </dl>
+      {%- endif -%}
+
+      {%- if info.allergenes != nil -%}
+        {%- assign allergens = info.allergenes.value -%}
+        {%- assign allergen_details = info.allergenes_detail.value -%}
+        {%- assign workshop = 'fruits-a-coque,arachide,lait,soja,sesame,gluten' | split: ',' -%}
+        <div class="allergens">
+          <h2 class="allergens__title">{{ 'products.allergens' | t }}</h2>
+          {%- if allergens.size > 0 -%}
+            <ul class="allergens__list" role="list">
+              {%- for code in allergens -%}
+                {%- assign allergen_key = code | replace: '-', '_' | prepend: 'allergens.' -%}
+                <li class="allergens__item">
+                  <span class="allergens__badge">{% render 'allergen-icon', code: code %}</span>
+                  <span class="allergens__text">
+                    <span class="allergens__name">{{ allergen_key | t }}</span>
+                    {%- if allergen_details[code] != blank -%}
+                      <span class="allergens__source">{{ allergen_details[code] | escape }}</span>
+                    {%- endif -%}
+                  </span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- else -%}
+            <p class="allergens__none">{{ 'products.allergens_none' | t }}</p>
+          {%- endif -%}
+          {%- if info.allergenes_note != blank -%}
+            <p class="allergens__note">{{ info.allergenes_note | escape }}</p>
+          {%- endif -%}
+
+          <div class="allergens__traces">
+            <h3 class="allergens__traces-title">{{ 'products.allergens_traces_title' | t }}</h3>
+            <ul class="allergens__trace-list" role="list">
+              {%- for code in workshop -%}
+                {%- unless allergens contains code -%}
+                  {%- assign allergen_key = code | replace: '-', '_' | prepend: 'allergens.' -%}
+                  <li class="allergens__trace">
+                    <span class="allergens__trace-badge">{% render 'allergen-icon', code: code %}</span>
+                    {{ allergen_key | t }}
+                  </li>
+                {%- endunless -%}
+              {%- endfor -%}
+            </ul>
+            <p class="allergens__traces-text">{{ 'products.allergens_traces' | t }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if info.conservation != blank -%}
+        <div class="main-product__accordions">
+          {%- if info.conservation != blank -%}
+            <details>
+              <summary>{{ 'products.storage' | t }}</summary>
+              <div class="rte">{{ info.conservation | metafield_text | newline_to_br }}</div>
+            </details>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+{% stylesheet %}
+  .main-product__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .main-product__gallery {
+    position: sticky;
+    top: 24px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .main-product__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .main-product__badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 1;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: var(--color-bg);
+    color: var(--color-deep);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .main-product__thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .main-product__thumbs .media {
+    aspect-ratio: 1;
+    border-radius: 8px;
+  }
+
+  .main-product__info {
+    display: grid;
+    gap: 0;
+    padding-top: 8px;
+  }
+
+  .main-product__collection {
+    text-decoration: none;
+  }
+
+  .main-product__collection:hover {
+    text-decoration: underline;
+  }
+
+  .main-product__subtitle {
+    margin-top: 10px;
+    font-size: 17px;
+    color: var(--color-text-soft);
+  }
+
+  .main-product__price {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 22px;
+    font-size: 22px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .main-product__price s {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--color-text-soft);
+  }
+
+  .main-product__tax {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--color-text-soft);
+  }
+
+  .main-product__form {
+    display: grid;
+    gap: 22px;
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .variant-picker {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .variant-picker legend {
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-deep);
+  }
+
+  .variant-picker__values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .variant-picker__value input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .variant-picker__value span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 1.5px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-bg);
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .variant-picker__value span:hover {
+    border-color: var(--color-text-soft);
+  }
+
+  .variant-picker__value input:checked + span {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-accent);
+  }
+
+  .variant-picker__value input:focus-visible + span {
+    outline: 2px solid var(--color-deep);
+    outline-offset: 3px;
+  }
+
+  .main-product__buy {
+    display: flex;
+    gap: 12px;
+  }
+
+  .quantity {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: #fff;
+  }
+
+  .quantity input {
+    width: 44px;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font: 600 16px var(--font-body);
+    text-align: center;
+    -moz-appearance: textfield;
+  }
+
+  .quantity input::-webkit-inner-spin-button,
+  .quantity input::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+  }
+
+  .quantity__button {
+    width: 40px;
+    height: 46px;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .main-product__add {
+    flex: 1;
+  }
+
+  .add-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 52px;
+    transition: background-color 0.3s, box-shadow 0.15s;
+  }
+
+  .add-button__label,
+  .add-button__done {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: opacity 0.25s;
+  }
+
+  .add-button__bag {
+    display: inline-block;
+    flex: none;
+    width: 0;
+    height: 20px;
+    overflow: hidden;
+    opacity: 0;
+    transition: width 0.3s cubic-bezier(0.3, 0, 0.2, 1), opacity 0.25s;
+  }
+
+  .add-button__bag svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .add-button:not(:disabled, .is-loading, .is-done):hover,
+  .add-button:not(:disabled, .is-loading, .is-done):focus-visible {
+    background: color-mix(in srgb, var(--color-button) 72%, var(--color-deep));
+  }
+
+  .add-button:not(:disabled):hover .add-button__bag,
+  .add-button:not(:disabled):focus-visible .add-button__bag {
+    width: 20px;
+    opacity: 1;
+  }
+
+  .add-button:not(:disabled):active {
+    background: var(--color-deep);
+    box-shadow: inset 0 3px 0 rgb(0 0 0 / 0.18);
+  }
+
+  .add-button__done {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  .add-button__check {
+    width: 22px;
+    height: 22px;
+  }
+
+  .add-button__check path {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+  }
+
+  .add-button.is-loading .add-button__label {
+    opacity: 0.35;
+  }
+
+  .add-button.is-loading,
+  .add-button.is-done {
+    background: var(--color-deep);
+  }
+
+  .add-button.is-done .add-button__label {
+    opacity: 0;
+  }
+
+  .add-button.is-done .add-button__done {
+    opacity: 1;
+  }
+
+  .add-button.is-done .add-button__check path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.45s 0.1s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .add-button__ripple {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.35);
+    transform: scale(0);
+    animation: add-ripple 0.7s cubic-bezier(0.2, 0.6, 0.3, 1) forwards;
+    pointer-events: none;
+  }
+
+  @keyframes add-ripple {
+    to {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+
+  .main-product__add:disabled {
+    background: var(--color-border);
+    color: var(--color-text-soft);
+    cursor: not-allowed;
+  }
+
+  .main-product__error {
+    margin-top: -8px;
+    font-size: 14px;
+    color: #9b2c1f;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .add-button__ripple {
+      display: none;
+    }
+  }
+
+  .main-product__description {
+    margin-top: 32px;
+    font-size: 16px;
+  }
+
+  .main-product__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 16px;
+    margin: 32px 0 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .main-product__facts dt {
+    font-size: 13px;
+    color: var(--color-text-soft);
+  }
+
+  .main-product__facts dd {
+    margin: 4px 0 0;
+    font: 400 26px/1.1 var(--font-display);
+    color: var(--color-deep);
+  }
+
+  .allergens {
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .allergens__title {
+    margin-bottom: 14px;
+    font: 600 12px/1.4 var(--font-body);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-deep);
+  }
+
+  .allergens__list {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .allergens__item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .allergens__badge {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--color-soft);
+    color: var(--color-deep);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-deep) 18%, transparent);
+  }
+
+  .allergen-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .allergens__text {
+    display: grid;
+    gap: 2px;
+    line-height: 1.35;
+  }
+
+  .allergens__name {
+    font-weight: 600;
+  }
+
+  .allergens__source {
+    font-size: 14px;
+    color: var(--color-text-soft);
+  }
+
+  .allergens__none {
+    font-weight: 500;
+  }
+
+  .allergens__note {
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--color-text-soft);
+  }
+
+  .allergens__traces {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--color-soft) 45%, transparent);
+  }
+
+  .allergens__traces-title {
+    margin: 0 0 10px;
+    font: 600 13px/1.4 var(--font-body);
+    color: var(--color-text);
+  }
+
+  .allergens__trace-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .allergens__trace {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .allergens__trace-badge {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: var(--color-text-soft);
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+
+  .allergens__trace-badge .allergen-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .allergens__traces-text {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--color-text-soft);
+  }
+
+  .main-product__accordions {
+    margin-top: 28px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .main-product__accordions details {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .main-product__accordions summary {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .main-product__accordions summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .main-product__accordions summary::after {
+    content: '+';
+    font-weight: 400;
+  }
+
+  .main-product__accordions details[open] summary::after {
+    content: '−';
+  }
+
+  .main-product__accordions .rte {
+    padding-bottom: 18px;
+    color: var(--color-text-soft);
+  }
+
+  @media (max-width: 860px) {
+    .main-product__grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .main-product__gallery {
+      position: static;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  document.addEventListener('change', (event) => {
+    const radio = event.target.closest('[data-product-form] input[name="id"][type="radio"]');
+    if (!radio) return;
+    const form = radio.form;
+    const section = form.closest('.main-product');
+    const price = section.querySelector('[data-product-price]');
+    const button = form.querySelector('[data-add-button]');
+    const available = radio.dataset.available === 'true';
+
+    price.innerHTML = '';
+    const current = document.createElement('span');
+    current.textContent = radio.dataset.price;
+    price.append(current);
+    if (radio.dataset.compare) {
+      const compare = document.createElement('s');
+      compare.textContent = radio.dataset.compare;
+      price.append(compare);
+    }
+
+    button.disabled = !available;
+    button.querySelector('[data-add-text]').textContent = available ? button.dataset.labelAdd : button.dataset.labelSoldOut;
+
+    const url = new URL(window.location.href);
+    url.searchParams.set('variant', radio.value);
+    history.replaceState(null, '', url);
+  });
+
+  let lastPointer = null;
+  document.addEventListener('pointerdown', (event) => {
+    if (event.target.closest('[data-add-button]')) lastPointer = { x: event.clientX, y: event.clientY };
+  });
+
+  function addRipple(button) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = button.getBoundingClientRect();
+    const size = Math.hypot(box.width, box.height) * 2;
+    const point = lastPointer || { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+    const ripple = document.createElement('span');
+    ripple.className = 'add-button__ripple';
+    ripple.style.width = ripple.style.height = `${size}px`;
+    ripple.style.left = `${point.x - box.left - size / 2}px`;
+    ripple.style.top = `${point.y - box.top - size / 2}px`;
+    button.append(ripple);
+    setTimeout(() => ripple.remove(), 750);
+    lastPointer = null;
+  }
+
+  function updateCartCount(count) {
+    const badge = document.querySelector('[data-cart-count]');
+    if (badge) {
+      badge.textContent = count;
+      badge.classList.remove('is-bumping');
+      void badge.offsetWidth;
+      badge.classList.add('is-bumping');
+    }
+    const label = document.querySelector('[data-cart-count-label]');
+    if (label) label.textContent = (count === 1 ? label.dataset.one : label.dataset.other).replace('[count]', count);
+  }
+
+  document.addEventListener('submit', async (event) => {
+    const form = event.target.closest('[data-product-form]');
+    if (!form || !window.fetch) return;
+    const button = form.querySelector('[data-add-button]');
+    if (!button || button.disabled || button.classList.contains('is-loading')) {
+      event.preventDefault();
+      return;
+    }
+    event.preventDefault();
+    const status = form.querySelector('[data-add-status]');
+    const error = form.querySelector('[data-add-error]');
+    error.hidden = true;
+    addRipple(button);
+    button.classList.add('is-loading');
+    button.setAttribute('aria-busy', 'true');
+    const root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+    try {
+      const response = await fetch(`${root}cart/add.js`, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.description || result.message || '');
+      const cart = await fetch(`${root}cart.js`, { headers: { Accept: 'application/json' } }).then((r) => r.json());
+      button.classList.remove('is-loading');
+      button.classList.add('is-done');
+      updateCartCount(cart.item_count);
+      status.textContent = status.dataset.added;
+      setTimeout(() => {
+        button.classList.remove('is-done');
+        status.textContent = '';
+      }, 2200);
+    } catch (problem) {
+      button.classList.remove('is-loading');
+      error.textContent = problem.message || error.dataset.message;
+      error.hidden = false;
+    } finally {
+      button.removeAttribute('aria-busy');
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('.quantity__button');
+    if (!button) return;
+    const input = button.parentElement.querySelector('input');
+    const next = Math.min(99, Math.max(1, (parseInt(input.value, 10) || 1) + Number(button.dataset.quantity)));
+    input.value = next;
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:names.main_product",
+  "class": "main-product-section"
+}
+{% endschema %}

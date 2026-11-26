@@ -16,7 +16,8 @@
     "subscription": "Subscription banner",
     "main_page": "Page",
     "main_404": "Page not found",
-    "main_collection": "Collection"
+    "main_collection": "Collection",
+    "main_product": "Product"
   },
   "labels": {
     "logo": "Logo image",
@@ -43,6 +44,7 @@
     "collection": "Collection",
     "products_to_show": "Products to show",
     "link_label": "Link label",
+    "link_url": "Link",
     "title": "Title",
     "detail": "Detail",
     "highlight": "Highlight",
@@ -56,6 +58,7 @@
     "show_sort": "Show sorting"
   },
   "info": {
+    "link_url": "Empty: the whole shop. Avoid linking to the collection shown, it would be redundant.",
     "logo": "Without an image, the shop name is shown in the heading font.",
     "button_color": "Background of buttons, the announcement bar and the subscription banner. Keep it dark enough for white text.",
     "heading_em": "Words in italics are shown in deep green."
