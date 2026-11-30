@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-box-builder",
+      "settings": {
+        "collection": "bonbons",
+        "eyebrow": "Coffret à composer",
+        "intro": "Choisissez chaque pièce parmi nos douze bonbons. Nous les rangeons dans un coffret en kraft, fermé d'un ruban.",
+        "discount_note": "Remise appliquée au panier : 5 % pour 9 pièces, 10 % pour 16."
+      }
+    }
+  },
+  "order": ["main"]
+}

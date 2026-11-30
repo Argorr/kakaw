@@ -109,5 +109,22 @@
   },
   "footer": {
     "copyright": "© {{ year }} {{ shop }}"
+  },
+  "box": {
+    "step_size": "Size",
+    "step_choose": "Your chocolates",
+    "pieces": "pieces",
+    "fill_random": "Fill at random",
+    "clear": "Empty the box",
+    "composition": "Contents",
+    "total": "Total",
+    "missing": "[count] left to choose",
+    "add": "Add the box to cart",
+    "added": "Box added",
+    "see_cart": "View cart",
+    "see_box": "View my box",
+    "add_one": "Add one {{ title }}",
+    "remove_one": "Remove one {{ title }}",
+    "no_bonbons": "Pick the chocolates collection in the theme editor."
   }
 }

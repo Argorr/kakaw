@@ -118,6 +118,7 @@
         {
           "handle": "coffret-a-composer",
           "titre": "Coffret à composer",
+          "modele": "coffret",
           "variantes": [
             {
               "option": "9 pièces",

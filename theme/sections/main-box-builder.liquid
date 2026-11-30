@@ -1,0 +1,745 @@
+{%- comment -%}
+  Coffret à composer (template product.coffret). Le produit porte une variante par taille, dont le titre commence
+  par le nombre de pièces (« 9 pièces », « 16 pièces »). Le coffret part au panier sur une seule ligne, avec sa
+  composition en propriété de ligne.
+{%- endcomment -%}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign bonbons = section.settings.collection
+-%}
+
+<section class="box-builder section" data-box-builder>
+  <div class="container">
+    <header class="box-builder__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1>{{ product.title | escape }}</h1>
+      {%- if section.settings.intro != blank -%}
+        <p class="lead">{{ section.settings.intro | escape }}</p>
+      {%- endif -%}
+    </header>
+
+    <div class="box-builder__grid">
+      <div class="box-builder__picker">
+        <h2 class="box-builder__step">{{ 'box.step_choose' | t }}</h2>
+        <ul class="box-builder__bonbons" role="list">
+          {%- for bonbon in bonbons.products -%}
+            <li
+              class="bonbon-pick"
+              data-bonbon="{{ bonbon.id }}"
+              data-title="{{ bonbon.title | escape }}"
+              data-image="{{ bonbon.featured_image | image_url: width: 400 }}"
+            >
+              <div class="bonbon-pick__media media">
+                {%- if bonbon.featured_image -%}
+                  {{
+                    bonbon.featured_image
+                    | image_url: width: 400
+                    | image_tag: widths: '200, 300, 400', sizes: '(min-width: 861px) 200px, 45vw', loading: 'lazy', alt: ''
+                  }}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+                {%- endif -%}
+                <span class="bonbon-pick__count" data-count hidden>0</span>
+              </div>
+              <p class="bonbon-pick__title">{{ bonbon.title | escape }}</p>
+              {%- if bonbon.metafields.custom.subtitle != blank -%}
+                <p class="bonbon-pick__subtitle">{{ bonbon.metafields.custom.subtitle | escape }}</p>
+              {%- endif -%}
+              <div class="bonbon-pick__controls">
+                <button type="button" class="bonbon-pick__button" data-remove aria-label="{{ 'box.remove_one' | t: title: bonbon.title }}" disabled>−</button>
+                <button type="button" class="bonbon-pick__button bonbon-pick__button--add" data-add aria-label="{{ 'box.add_one' | t: title: bonbon.title }}">+</button>
+              </div>
+            </li>
+          {%- else -%}
+            <li class="box-builder__empty">{{ 'box.no_bonbons' | t }}</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <aside class="box-builder__summary" id="BoxSummary-{{ section.id }}">
+        <h2 class="box-builder__step">{{ 'box.step_size' | t }}</h2>
+        <fieldset class="box-builder__sizes">
+          <legend class="visually-hidden">{{ 'products.box_size' | t }}</legend>
+          {%- for variant in product.variants -%}
+            {%- assign slots = variant.title | split: ' ' | first | plus: 0 -%}
+            <label class="box-size">
+              <input
+                type="radio"
+                class="visually-hidden"
+                name="BoxBuilderSize-{{ section.id }}"
+                value="{{ variant.id }}"
+                data-slots="{{ slots }}"
+                data-price="{{ variant.price | money }}"
+                {% if variant == current_variant %}checked{% endif %}
+                {% unless variant.available %}disabled{% endunless %}
+              >
+              <span class="box-size__title">{{ variant.title | escape }}</span>
+              <span class="box-size__price">{{ variant.price | money }}</span>
+            </label>
+          {%- endfor -%}
+        </fieldset>
+
+        {%- assign current_slots = current_variant.title | split: ' ' | first | plus: 0 -%}
+        <div class="box-tray" data-tray style="--cols: {% if current_slots > 9 %}4{% else %}3{% endif %}">
+          {%- for i in (1..current_slots) -%}
+            <span class="box-tray__slot"></span>
+          {%- endfor -%}
+        </div>
+
+        <p class="box-builder__progress">
+          <strong data-filled>0</strong> / <span data-slots-total>{{ current_slots }}</span> {{ 'box.pieces' | t }}
+        </p>
+        <div class="box-builder__meter" aria-hidden="true"><span data-meter></span></div>
+
+        <div class="box-builder__tools">
+          <button type="button" class="text-link" data-fill>{{ 'box.fill_random' | t }}</button>
+          <button type="button" class="text-link" data-clear>{{ 'box.clear' | t }}</button>
+        </div>
+
+        {%- form 'product', product, class: 'box-builder__form', data-box-form: '' -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-input>
+          <input type="hidden" name="quantity" value="1">
+          <input type="hidden" name="properties[{{ 'box.composition' | t }}]" value="" data-composition>
+          <div class="box-builder__total">
+            <span>{{ 'box.total' | t }}</span>
+            <strong data-price>{{ current_variant.price | money }}</strong>
+          </div>
+          {%- if section.settings.discount_note != blank -%}
+            <p class="box-builder__note">{{ section.settings.discount_note | escape }}</p>
+          {%- endif -%}
+          <button
+            type="submit"
+            class="btn btn--primary box-builder__submit"
+            data-submit
+            data-label-missing="{{ 'box.missing' | t }}"
+            data-label-ready="{{ 'box.add' | t }}"
+            data-label-added="{{ 'box.added' | t }}"
+            disabled
+          >
+            {{- 'box.missing' | t | replace: '[count]', current_slots -}}
+          </button>
+          <p class="box-builder__error" role="alert" data-error data-message="{{ 'products.add_error' | t }}" hidden></p>
+          <a class="text-link box-builder__cart-link" href="{{ routes.cart_url }}" data-cart-link hidden>{{ 'box.see_cart' | t }}</a>
+        {%- endform -%}
+
+        <p class="visually-hidden" role="status" data-status></p>
+      </aside>
+    </div>
+  </div>
+
+  <a class="box-builder__jump" href="#BoxSummary-{{ section.id }}" data-jump>
+    <span><strong data-filled>0</strong> / <span data-slots-total>{{ current_slots }}</span></span>
+    {{ 'box.see_box' | t }}
+  </a>
+</section>
+
+{% stylesheet %}
+  .box-builder__head {
+    max-width: 640px;
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+
+  .box-builder__head .lead {
+    margin-top: 14px;
+  }
+
+  .box-builder__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: clamp(32px, 4vw, 64px);
+    align-items: start;
+  }
+
+  .box-builder__step {
+    margin-bottom: 18px;
+    font: 600 12px/1.4 var(--font-body);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-deep);
+  }
+
+  .box-builder__bonbons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 28px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bonbon-pick {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .bonbon-pick__media {
+    aspect-ratio: 1;
+    margin-bottom: 6px;
+    box-shadow: inset 0 0 0 0 var(--color-accent);
+    transition: box-shadow 0.2s;
+  }
+
+  .bonbon-pick__media {
+    cursor: pointer;
+  }
+
+  .bonbon-pick__media:hover {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent) 55%, transparent);
+  }
+
+  .bonbon-pick.is-picked .bonbon-pick__media {
+    box-shadow: 0 0 0 2px var(--color-accent);
+  }
+
+  [data-box-builder].is-full .bonbon-pick__media {
+    cursor: not-allowed;
+  }
+
+  [data-box-builder].is-full .bonbon-pick:not(.is-picked) .bonbon-pick__media:hover {
+    box-shadow: none;
+  }
+
+  .bonbon-pick__count {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    min-width: 30px;
+    height: 30px;
+    padding-inline: 8px;
+    border-radius: 999px;
+    background: var(--color-button);
+    color: var(--color-button-text);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .bonbon-pick__count[hidden] {
+    display: none;
+  }
+
+  .bonbon-pick__title {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .bonbon-pick__subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text-soft);
+  }
+
+  .bonbon-pick__controls {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .bonbon-pick__button {
+    flex: 1;
+    min-height: 40px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .bonbon-pick__button:hover:not(:disabled) {
+    border-color: var(--color-accent);
+  }
+
+  .bonbon-pick__button--add {
+    border-color: var(--color-button);
+    background: var(--color-button);
+    color: var(--color-button-text);
+  }
+
+  .bonbon-pick__button--add:hover:not(:disabled) {
+    background: var(--color-deep);
+    border-color: var(--color-deep);
+  }
+
+  .bonbon-pick__button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .box-builder__summary {
+    position: sticky;
+    top: 96px;
+    display: grid;
+    gap: 16px;
+    padding: 26px;
+    border-radius: var(--radius);
+    background: var(--color-soft);
+  }
+
+  .box-builder__summary .box-builder__step {
+    margin-bottom: 0;
+  }
+
+  .box-builder__sizes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .box-size {
+    display: grid;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-bg);
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .box-size:hover {
+    border-color: var(--color-accent);
+  }
+
+  .box-size:has(input:checked) {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-accent);
+  }
+
+  .box-size:has(input:focus-visible) {
+    outline: 2px solid var(--color-deep);
+    outline-offset: 3px;
+  }
+
+  .box-size__title {
+    font: 400 19px/1.2 var(--font-display);
+  }
+
+  .box-size__price {
+    font-size: 13px;
+    color: var(--color-text-soft);
+  }
+
+  /* La boîte : un plateau aux alvéoles rondes, qui se remplit dans l'ordre des choix. */
+  .box-tray {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), 1fr);
+    gap: 10px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #242424;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+  }
+
+  .box-tray__slot {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #343434, #1c1c1c 70%);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6);
+  }
+
+  .box-tray__slot button {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    overflow: hidden;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+  }
+
+  .box-tray__slot button.is-new {
+    animation: box-slot-in 0.28s ease-out;
+  }
+
+  .box-tray__slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Les photos montrent le bonbon au centre d'une assiette : on zoome sur lui. */
+    transform: scale(2.1);
+    transition: opacity 0.2s;
+  }
+
+  .box-tray__slot button:hover img,
+  .box-tray__slot button:focus-visible img {
+    opacity: 0.55;
+  }
+
+  .box-tray__slot button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @keyframes box-slot-in {
+    from {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+  }
+
+  .box-builder__progress {
+    margin: 0;
+    font-size: 15px;
+    color: var(--color-text-soft);
+  }
+
+  .box-builder__progress strong {
+    font: 400 22px/1 var(--font-display);
+    color: var(--color-text);
+  }
+
+  .box-builder__meter {
+    height: 4px;
+    margin-top: -8px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--color-text) 10%, transparent);
+    overflow: hidden;
+  }
+
+  .box-builder__meter span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--color-accent);
+    transition: width 0.25s;
+  }
+
+  .box-builder__tools {
+    display: flex;
+    gap: 20px;
+  }
+
+  .box-builder__tools .text-link {
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    font: 500 14px/1.4 var(--font-body);
+    cursor: pointer;
+  }
+
+  .box-builder__form {
+    display: grid;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .box-builder__total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 15px;
+  }
+
+  .box-builder__total strong {
+    font-size: 22px;
+  }
+
+  .box-builder__note {
+    margin: -4px 0 4px;
+    font-size: 13px;
+    color: var(--color-text-soft);
+  }
+
+  .box-builder__submit {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .box-builder__submit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .box-builder__error {
+    margin: 0;
+    color: #9b2c1f;
+    font-weight: 500;
+  }
+
+  .box-builder__cart-link {
+    justify-self: center;
+  }
+
+  .box-builder__cart-link[hidden] {
+    display: none;
+  }
+
+  .box-builder__jump {
+    display: none;
+  }
+
+  @media (max-width: 960px) {
+    .box-builder__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .box-builder__summary {
+      position: static;
+    }
+
+    .box-builder__jump {
+      position: sticky;
+      bottom: 12px;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      width: calc(100% - 2 * var(--gutter));
+      margin: 24px auto 0;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: var(--color-text);
+      color: var(--color-bg);
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .box-builder__jump strong {
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .box-builder__bonbons {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px 12px;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  class BoxBuilder {
+    constructor(root) {
+      this.root = root;
+      this.picks = [];
+      this.cards = [...root.querySelectorAll('[data-bonbon]')];
+      this.tray = root.querySelector('[data-tray]');
+      this.form = root.querySelector('[data-box-form]');
+      this.submit = root.querySelector('[data-submit]');
+      this.status = root.querySelector('[data-status]');
+      this.size = root.querySelector('.box-builder__sizes input:checked');
+
+      root.addEventListener('click', (event) => this.onClick(event));
+      root.addEventListener('change', (event) => {
+        if (event.target.matches('.box-builder__sizes input')) this.setSize(event.target);
+      });
+      this.form.addEventListener('submit', (event) => this.addToCart(event));
+      this.render();
+    }
+
+    get slots() {
+      return Number(this.size.dataset.slots) || 0;
+    }
+
+    card(id) {
+      return this.cards.find((c) => c.dataset.bonbon === id);
+    }
+
+    announce(text) {
+      this.status.textContent = '';
+      setTimeout(() => (this.status.textContent = text), 30);
+    }
+
+    onClick(event) {
+      const card = event.target.closest('[data-bonbon]');
+      if (card && event.target.closest('[data-add], .bonbon-pick__media')) return this.add(card.dataset.bonbon);
+      if (card && event.target.closest('[data-remove]')) return this.removeLast(card.dataset.bonbon);
+      const slot = event.target.closest('[data-slot-index]');
+      if (slot) return this.removeAt(Number(slot.dataset.slotIndex));
+      if (event.target.closest('[data-fill]')) return this.fillRandom();
+      if (event.target.closest('[data-clear]')) {
+        this.picks = [];
+        this.render();
+      }
+    }
+
+    add(id) {
+      if (this.picks.length >= this.slots) return;
+      this.picks.push(id);
+      this.justAdded = this.picks.length - 1;
+      this.render();
+      this.announce(`${this.card(id).dataset.title} · ${this.picks.length} / ${this.slots}`);
+    }
+
+    removeLast(id) {
+      const index = this.picks.lastIndexOf(id);
+      if (index !== -1) this.removeAt(index);
+    }
+
+    removeAt(index) {
+      const [id] = this.picks.splice(index, 1);
+      this.render();
+      if (id) this.announce(`${this.card(id).dataset.title} · ${this.picks.length} / ${this.slots}`);
+    }
+
+    fillRandom() {
+      while (this.picks.length < this.slots) {
+        const card = this.cards[Math.floor(Math.random() * this.cards.length)];
+        this.picks.push(card.dataset.bonbon);
+      }
+      this.render();
+    }
+
+    setSize(input) {
+      this.size = input;
+      this.picks = this.picks.slice(0, this.slots);
+      this.root.querySelector('[data-variant-input]').value = input.value;
+      this.root.querySelector('[data-price]').textContent = input.dataset.price;
+      this.render();
+    }
+
+    composition() {
+      const counts = new Map();
+      for (const id of this.picks) counts.set(id, (counts.get(id) || 0) + 1);
+      return [...counts].map(([id, n]) => `${n} × ${this.card(id).dataset.title}`).join(', ');
+    }
+
+    // Mise à jour sur place : on ne touche qu'aux cases qui changent, sans jamais détacher les autres du DOM
+    // (les réinsérer relancerait leur animation d'entrée). Seule la pièce qui vient d'être ajoutée s'anime.
+    renderTray() {
+      const slots = this.slots;
+      this.tray.style.setProperty('--cols', slots > 9 ? 4 : 3);
+      while (this.tray.children.length > slots) this.tray.lastElementChild.remove();
+      while (this.tray.children.length < slots) {
+        const slot = document.createElement('span');
+        slot.className = 'box-tray__slot';
+        slot.dataset.id = '';
+        this.tray.append(slot);
+      }
+
+      [...this.tray.children].forEach((slot, i) => {
+        const id = this.picks[i] || '';
+        if (slot.dataset.id === id) return;
+        slot.dataset.id = id;
+        slot.replaceChildren();
+        if (!id) return;
+        const card = this.card(id);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.slotIndex = i;
+        button.setAttribute('aria-label', `${card.dataset.title} : retirer`);
+        if (i === this.justAdded) button.classList.add('is-new');
+        const img = document.createElement('img');
+        img.src = card.dataset.image;
+        img.alt = '';
+        button.append(img);
+        slot.append(button);
+      });
+      this.justAdded = null;
+    }
+
+    render() {
+      const filled = this.picks.length;
+      const slots = this.slots;
+      const full = filled === slots;
+      this.root.classList.toggle('is-full', full);
+      this.renderTray();
+
+      for (const card of this.cards) {
+        const n = this.picks.filter((id) => id === card.dataset.bonbon).length;
+        const count = card.querySelector('[data-count]');
+        count.textContent = n;
+        count.hidden = n === 0;
+        card.classList.toggle('is-picked', n > 0);
+        card.querySelector('[data-remove]').disabled = n === 0;
+        card.querySelector('[data-add]').disabled = full;
+      }
+
+      this.root.querySelectorAll('[data-filled]').forEach((el) => (el.textContent = filled));
+      this.root.querySelectorAll('[data-slots-total]').forEach((el) => (el.textContent = slots));
+      this.root.querySelector('[data-meter]').style.width = `${(filled / slots) * 100}%`;
+      this.root.querySelector('[data-composition]').value = this.composition();
+
+      if (!this.submit.classList.contains('is-added')) {
+        this.submit.disabled = !full;
+        this.submit.textContent = full
+          ? this.submit.dataset.labelReady
+          : this.submit.dataset.labelMissing.replace('[count]', slots - filled);
+      }
+    }
+
+    async addToCart(event) {
+      event.preventDefault();
+      if (this.picks.length !== this.slots || this.submit.disabled) return;
+      const error = this.root.querySelector('[data-error]');
+      error.hidden = true;
+      this.submit.disabled = true;
+      this.submit.setAttribute('aria-busy', 'true');
+      const root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+      try {
+        const response = await fetch(`${root}cart/add.js`, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(this.form),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.description || result.message || '');
+        const cart = await fetch(`${root}cart.js`, { headers: { Accept: 'application/json' } }).then((r) => r.json());
+        document.dispatchEvent(new CustomEvent('cart:updated', { detail: { itemCount: cart.item_count } }));
+        this.submit.classList.add('is-added');
+        this.submit.textContent = this.submit.dataset.labelAdded;
+        this.root.querySelector('[data-cart-link]').hidden = false;
+        this.announce(this.submit.dataset.labelAdded);
+        setTimeout(() => {
+          this.submit.classList.remove('is-added');
+          this.picks = [];
+          this.render();
+        }, 2400);
+      } catch (problem) {
+        error.textContent = problem.message || error.dataset.message;
+        error.hidden = false;
+        this.submit.disabled = false;
+      } finally {
+        this.submit.removeAttribute('aria-busy');
+      }
+    }
+  }
+
+  const startBoxBuilders = () => document.querySelectorAll('[data-box-builder]').forEach((root) => new BoxBuilder(root));
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startBoxBuilders);
+  else startBoxBuilders();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:names.main_box_builder",
+  "class": "main-box-builder-section",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "t:labels.box_bonbons" },
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow", "default": "Coffret à composer" },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "t:labels.text",
+      "default": "Choisissez chaque pièce parmi nos douze bonbons. Nous les rangeons dans un coffret en kraft, fermé d'un ruban."
+    },
+    {
+      "type": "text",
+      "id": "discount_note",
+      "label": "t:labels.box_discount_note",
+      "default": "Remise appliquée au panier : 5 % pour 9 pièces, 10 % pour 16."
+    }
+  ]
+}
+{% endschema %}

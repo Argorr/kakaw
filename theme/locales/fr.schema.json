@@ -20,7 +20,8 @@
     "main_product": "Produit",
     "main_cart": "Panier",
     "limited_editions": "Éditions éphémères",
-    "main_editions": "Éditions éphémères (page)"
+    "main_editions": "Éditions éphémères (page)",
+    "main_box_builder": "Coffret à composer"
   },
   "labels": {
     "fact_1": "Point fort 1",
@@ -66,7 +67,9 @@
     "show_sort": "Afficher le tri",
     "end_date": "Date de fin",
     "empty_text": "Texte sans édition en cours",
-    "box_product": "Produit coffret"
+    "box_product": "Produit coffret",
+    "box_bonbons": "Collection des bonbons",
+    "box_discount_note": "Note sur la remise"
   },
   "info": {
     "link_url": "Vide : toute la boutique. Ne pointez pas vers la collection affichée, ce serait redondant.",

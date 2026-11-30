@@ -109,5 +109,22 @@
   },
   "footer": {
     "copyright": "© {{ year }} {{ shop }}"
+  },
+  "box": {
+    "step_size": "La taille",
+    "step_choose": "Vos bonbons",
+    "pieces": "pièces",
+    "fill_random": "Compléter au hasard",
+    "clear": "Vider le coffret",
+    "composition": "Composition",
+    "total": "Total",
+    "missing": "Encore [count] à choisir",
+    "add": "Ajouter le coffret au panier",
+    "added": "Coffret ajouté",
+    "see_cart": "Voir le panier",
+    "see_box": "Voir mon coffret",
+    "add_one": "Ajouter un bonbon {{ title }}",
+    "remove_one": "Retirer un bonbon {{ title }}",
+    "no_bonbons": "Choisissez la collection des bonbons dans l’éditeur de thème."
   }
 }

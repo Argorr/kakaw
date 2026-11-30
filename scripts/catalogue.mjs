@@ -220,6 +220,7 @@ async function upsertProduct(p, collectionIds, collectionHandle, location, onlin
     vendor: "Kakaw",
     productType: catalogue.collections.find((c) => c.handle === collectionHandle).titre,
     status: "ACTIVE",
+    ...(p.modele && { templateSuffix: p.modele }),
     ...(contenu.produits[p.handle]?.description ? { descriptionHtml: toHtml(contenu.produits[p.handle].description) } : {}),
     collections: collectionIds,
     metafields: metafields(p, collectionHandle),
