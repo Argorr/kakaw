@@ -150,7 +150,7 @@
   .limited-editions__eyebrow { grid-area: eyebrow; }
   .limited-editions h2 { grid-area: title; }
   .limited-editions__text { grid-area: text; }
-  .countdown { grid-area: countdown; }
+  .limited-editions .countdown { grid-area: countdown; }
 
   .limited-editions__eyebrow {
     display: flex;
@@ -189,17 +189,17 @@
     color: var(--le-soft);
   }
 
-  .countdown {
+  .limited-editions .countdown {
     display: grid;
     justify-items: end;
     gap: 10px;
   }
 
-  .countdown[hidden] {
+  .limited-editions .countdown[hidden] {
     display: none;
   }
 
-  .countdown__label {
+  .limited-editions .countdown__label {
     margin: 0;
     font-size: 11px;
     font-weight: 600;
@@ -208,14 +208,14 @@
     color: var(--le-soft);
   }
 
-  .countdown__units {
+  .limited-editions .countdown__units {
     display: flex;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .countdown__units li {
+  .limited-editions .countdown__units li {
     display: grid;
     justify-items: center;
     gap: 2px;
@@ -227,11 +227,11 @@
     color: var(--le-soft);
   }
 
-  .countdown__units li + li {
+  .limited-editions .countdown__units li + li {
     border-left: 1px solid var(--le-line);
   }
 
-  .countdown__units span {
+  .limited-editions .countdown__units span {
     font: 400 32px/1.1 var(--font-display);
     letter-spacing: 0;
     font-variant-numeric: tabular-nums;
@@ -415,12 +415,16 @@
       grid-template-areas: "eyebrow" "title" "text" "countdown";
     }
 
-    .countdown {
+    .limited-editions .countdown {
       justify-items: start;
       margin-top: 24px;
     }
 
-    .countdown__units li:first-child {
+    .edition__media {
+      aspect-ratio: 4 / 5;
+    }
+
+    .limited-editions .countdown__units li:first-child {
       padding-left: 0;
     }
 
