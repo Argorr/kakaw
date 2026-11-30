@@ -13,7 +13,18 @@ api_version = "2027-01"
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "write_discounts"
+# write_orders : nécessaire pour déclarer la définition du metafield de commande message_cadeau.
+scopes = "write_discounts,write_orders"
 
 [auth]
 redirect_urls = [ "https://shopify.dev/apps/default-app-home/api/auth" ]
+
+# Message cadeau saisi au checkout (extension message-cadeau) : recopié du panier vers la commande.
+[order.metafields.app.message_cadeau]
+name = "Message cadeau"
+description = "Message à écrire sur la carte glissée dans le colis"
+type = "multi_line_text_field"
+capabilities.cart_to_order_copyable = true
+
+  [order.metafields.app.message_cadeau.access]
+  admin = "merchant_read"

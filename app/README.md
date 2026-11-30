@@ -4,6 +4,10 @@ App sans serveur de la boutique Kakaw : elle ne contient que des extensions.
 
 - `extensions/remise-coffret` : Shopify Function de remise (Discount API). Applique 5 % au coffret à composer de
   9 pièces et 10 % à celui de 16 pièces. Les paliers sont lus dans le metafield `$app:configuration` de la remise.
+- `extensions/message-cadeau` : extension de checkout, sous l'adresse de livraison. Case « C'est un cadeau » et
+  message de 200 caractères, enregistré dans le metafield de panier `$app.message_cadeau` puis recopié sur la commande
+  (définition déclarée dans `shopify.app.toml`, capacité `cart_to_order_copyable`). Sur une vraie boutique, les
+  extensions des étapes du checkout demandent Shopify Plus ; une boutique de développement peut les tester.
 
 ## Commandes
 

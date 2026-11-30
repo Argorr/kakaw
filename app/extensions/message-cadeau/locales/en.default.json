@@ -1,0 +1,6 @@
+{
+  "isGift": "This is a gift",
+  "messageLabel": "Your message",
+  "messageHelp": "Handwritten on a card slipped into the box. {{count}} characters left.",
+  "saveError": "The message couldn't be saved. Please try again."
+}
