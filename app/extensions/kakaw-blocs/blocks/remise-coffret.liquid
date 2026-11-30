@@ -1,0 +1,83 @@
+{%- comment -%}
+  Annonce la remise du coffret à composer, appliquée au panier par la Function remise-coffret de l'app.
+  Les couleurs reprennent celles du thème quand il expose les variables Kakaw, sinon des valeurs neutres.
+{%- endcomment -%}
+<div class="kakaw-remise" {{ block.shopify_attributes }}>
+  {%- if block.settings.heading != blank -%}
+    <p class="kakaw-remise__heading">{{ block.settings.heading | escape }}</p>
+  {%- endif -%}
+  <ul class="kakaw-remise__tiers" role="list">
+    {%- if block.settings.tier_1_label != blank -%}
+      <li><strong>{{ block.settings.tier_1_value | escape }}</strong> <span>{{ block.settings.tier_1_label | escape }}</span></li>
+    {%- endif -%}
+    {%- if block.settings.tier_2_label != blank -%}
+      <li><strong>{{ block.settings.tier_2_value | escape }}</strong> <span>{{ block.settings.tier_2_label | escape }}</span></li>
+    {%- endif -%}
+  </ul>
+  {%- if block.settings.note != blank -%}
+    <p class="kakaw-remise__note">{{ block.settings.note | escape }}</p>
+  {%- endif -%}
+</div>
+
+<style>
+  .kakaw-remise {
+    display: grid;
+    gap: 10px;
+    margin-block: 16px;
+    padding: 16px 18px;
+    border: 1.5px dashed var(--color-accent, #5f8a32);
+    border-radius: var(--radius, 10px);
+    background: var(--color-bg, #fff);
+    color: var(--color-text, #222);
+  }
+
+  .kakaw-remise__heading {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-deep, currentColor);
+  }
+
+  .kakaw-remise__tiers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kakaw-remise__tiers li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .kakaw-remise__tiers strong {
+    font: 400 26px/1 var(--font-display, inherit);
+    color: var(--color-deep, currentColor);
+  }
+
+  .kakaw-remise__note {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text-soft, #666);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Remise coffret",
+  "target": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Plus le coffret est grand, moins il coûte" },
+    { "type": "text", "id": "tier_1_value", "label": "Palier 1 : remise", "default": "−5 %" },
+    { "type": "text", "id": "tier_1_label", "label": "Palier 1 : condition", "default": "pour 9 pièces" },
+    { "type": "text", "id": "tier_2_value", "label": "Palier 2 : remise", "default": "−10 %" },
+    { "type": "text", "id": "tier_2_label", "label": "Palier 2 : condition", "default": "pour 16 pièces" },
+    { "type": "text", "id": "note", "label": "Précision", "default": "Appliquée automatiquement au panier, sans code." }
+  ]
+}
+{% endschema %}

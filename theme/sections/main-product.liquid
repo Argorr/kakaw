@@ -211,6 +211,13 @@
         {{ form.errors | default_errors }}
       {%- endform -%}
 
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+        {%- endcase -%}
+      {%- endfor -%}
+
       {%- if product.description != blank -%}
         <div class="main-product__description rte">{{ product.description }}</div>
       {%- endif -%}
@@ -1116,6 +1123,7 @@
 {% schema %}
 {
   "name": "t:names.main_product",
-  "class": "main-product-section"
+  "class": "main-product-section",
+  "blocks": [{ "type": "@app" }]
 }
 {% endschema %}

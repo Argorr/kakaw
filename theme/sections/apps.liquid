@@ -1,0 +1,21 @@
+{%- comment -%}
+  Enveloppe des blocs d'app ajoutés « dans une nouvelle section » depuis l'éditeur de thème.
+{%- endcomment -%}
+<div class="apps-section{% if section.settings.include_margins %} container section{% endif %}">
+  {%- for block in section.blocks -%}
+    {% render block %}
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:names.apps",
+  "tag": "section",
+  "class": "apps-section-wrapper",
+  "settings": [
+    { "type": "checkbox", "id": "include_margins", "label": "t:labels.apps_margins", "default": true }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "t:names.apps" }]
+}
+{% endschema %}

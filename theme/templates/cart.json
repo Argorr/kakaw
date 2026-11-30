@@ -2,6 +2,13 @@
   "sections": {
     "main": {
       "type": "main-cart",
+      "blocks": {
+        "kakaw_message_cadeau": {
+          "type": "shopify://apps/kakaw/blocks/message-cadeau/01a22dd5-f2af-76de-9f42-cf5577239b53",
+          "settings": {}
+        }
+      },
+      "block_order": ["kakaw_message_cadeau"],
       "settings": {
         "empty_collection": "best-sellers",
         "empty_heading": "Nos best-sellers"

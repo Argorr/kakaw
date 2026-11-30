@@ -110,6 +110,12 @@
                 {{ 'cart.taxes_excluded' | t }}
               {%- endif -%}
             </p>
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when '@app' -%}
+                  {% render block %}
+              {%- endcase -%}
+            {%- endfor -%}
             <button type="submit" name="checkout" class="btn btn--primary cart-summary__checkout">
               {{ 'cart.checkout' | t }}
             </button>
@@ -522,6 +528,7 @@
 {
   "name": "t:names.main_cart",
   "class": "main-cart-section",
+  "blocks": [{ "type": "@app" }],
   "settings": [
     { "type": "collection", "id": "empty_collection", "label": "t:labels.empty_collection" },
     { "type": "text", "id": "empty_heading", "label": "t:labels.empty_heading", "default": "Nos best-sellers" }

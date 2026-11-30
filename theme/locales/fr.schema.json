@@ -21,7 +21,8 @@
     "main_cart": "Panier",
     "limited_editions": "Éditions éphémères",
     "main_editions": "Éditions éphémères (page)",
-    "main_box_builder": "Coffret à composer"
+    "main_box_builder": "Coffret à composer",
+    "apps": "Applications"
   },
   "labels": {
     "fact_1": "Point fort 1",
@@ -69,7 +70,8 @@
     "empty_text": "Texte sans édition en cours",
     "box_product": "Produit coffret",
     "box_bonbons": "Collection des bonbons",
-    "box_discount_note": "Note sur la remise"
+    "box_discount_note": "Note sur la remise",
+    "apps_margins": "Marges du thème"
   },
   "info": {
     "link_url": "Vide : toute la boutique. Ne pointez pas vers la collection affichée, ce serait redondant.",

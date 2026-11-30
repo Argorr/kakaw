@@ -1,7 +1,32 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "main-box-builder",
+      "blocks": {
+        "kakaw_remise_coffret_ciAqhT": {
+          "type": "shopify://apps/kakaw/blocks/remise-coffret/01a22dd5-f2af-76de-9f42-cf5577239b53",
+          "settings": {
+            "heading": "Plus le coffret est grand, moins il coûte",
+            "tier_1_value": "−5 %",
+            "tier_1_label": "pour 9 pièces",
+            "tier_2_value": "−10 %",
+            "tier_2_label": "pour 16 pièces",
+            "note": "Appliquée automatiquement au panier, sans code."
+          }
+        }
+      },
+      "block_order": [
+        "kakaw_remise_coffret_ciAqhT"
+      ],
       "settings": {
         "collection": "bonbons",
         "eyebrow": "Coffret à composer",
@@ -10,5 +35,7 @@
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }

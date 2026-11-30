@@ -125,6 +125,13 @@
           <a class="text-link box-builder__cart-link" href="{{ routes.cart_url }}" data-cart-link hidden>{{ 'box.see_cart' | t }}</a>
         {%- endform -%}
 
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+          {%- endcase -%}
+        {%- endfor -%}
+
         <p class="visually-hidden" role="status" data-status></p>
       </aside>
     </div>
@@ -725,6 +732,7 @@
 {
   "name": "t:names.main_box_builder",
   "class": "main-box-builder-section",
+  "blocks": [{ "type": "@app" }],
   "settings": [
     { "type": "collection", "id": "collection", "label": "t:labels.box_bonbons" },
     { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow", "default": "Coffret à composer" },
