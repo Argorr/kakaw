@@ -26,7 +26,9 @@
     "allergens_traces": "Our workshop also handles these ingredients: traces may remain despite our precautions.",
     "storage": "Storage",
     "added": "Added to basket",
-    "add_error": "We couldn't add this product just now. Please try again or reload the page."
+    "add_error": "We couldn't add this product just now. Please try again or reload the page.",
+    "one_per_order": "One copy per order.",
+    "in_cart": "Already in your cart"
   },
   "allergens": {
     "lait": "Milk",
@@ -59,7 +61,8 @@
     "update_error": "We couldn't update your basket just now. Try again or reload the page.",
     "empty_title": "Your basket is empty",
     "empty_text": "Bonbons, truffles, bars: there is bound to be a chocolate waiting for you.",
-    "empty_button": "Explore the shop"
+    "empty_button": "Explore the shop",
+    "one_copy": "1 copy"
   },
   "editions": {
     "your_copy": "Your copy",

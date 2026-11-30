@@ -7,6 +7,21 @@
   assign main_collection = product.collections | reject: 'handle', 'best-sellers' | first
   assign info = product.metafields.custom
   assign ambiance = info.ambiance.value
+
+  comment
+    Éditions numérotées (metafield tirage) : un seul exemplaire par commande.
+  endcomment
+  assign one_per_order = false
+  assign in_cart = false
+  if info.tirage != blank
+    assign one_per_order = true
+    for item in cart.items
+      if item.product_id == product.id
+        assign in_cart = true
+        break
+      endif
+    endfor
+  endif
 -%}
 
 <section class="main-product section{% if ambiance != blank %} main-product--ambiance{% endif %}">
@@ -145,19 +160,24 @@
         {%- endif -%}
 
         <div class="main-product__buy">
+          {%- if one_per_order -%}
+            <input type="hidden" name="quantity" value="1">
+          {%- else -%}
           <div class="quantity">
             <label class="visually-hidden" for="Quantity-{{ section.id }}">{{ 'products.quantity' | t }}</label>
             <button type="button" class="quantity__button" data-quantity="-1" aria-label="{{ 'products.decrease' | t }}">−</button>
             <input id="Quantity-{{ section.id }}" type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric">
             <button type="button" class="quantity__button" data-quantity="1" aria-label="{{ 'products.increase' | t }}">+</button>
           </div>
+          {%- endif -%}
           <button
             type="submit"
             class="btn btn--primary main-product__add add-button"
             data-add-button
             data-label-add="{{ 'products.add_to_cart' | t }}"
             data-label-sold-out="{{ 'products.sold_out' | t }}"
-            {% unless current_variant.available %}disabled{% endunless %}
+            {% if one_per_order %}data-one-per-order data-label-in-cart="{{ 'products.in_cart' | t }}"{% endif %}
+            {% if current_variant.available == false or in_cart %}disabled{% endif %}
           >
             <span class="add-button__label">
               <span class="add-button__bag" aria-hidden="true">
@@ -166,7 +186,9 @@
                 </svg>
               </span>
               <span data-add-text>
-                {%- if current_variant.available -%}
+                {%- if in_cart -%}
+                  {{ 'products.in_cart' | t }}
+                {%- elsif current_variant.available -%}
                   {{ 'products.add_to_cart' | t }}
                 {%- else -%}
                   {{ 'products.sold_out' | t }}
@@ -181,6 +203,9 @@
             </span>
           </button>
         </div>
+        {%- if one_per_order -%}
+          <p class="main-product__limit">{{ 'products.one_per_order' | t }}</p>
+        {%- endif -%}
         <p class="main-product__status visually-hidden" role="status" data-add-status data-added="{{ 'products.added' | t }}"></p>
         <p class="main-product__error" role="alert" data-add-error data-message="{{ 'products.add_error' | t }}" hidden></p>
         {{ form.errors | default_errors }}
@@ -579,6 +604,12 @@
   .main-product__buy {
     display: flex;
     gap: 12px;
+  }
+
+  .main-product__limit {
+    margin: -12px 0 0;
+    font-size: 13px;
+    color: var(--color-text-soft);
   }
 
   .quantity {
@@ -1059,6 +1090,10 @@
       setTimeout(() => {
         button.classList.remove('is-done');
         status.textContent = '';
+        if (button.hasAttribute('data-one-per-order')) {
+          button.disabled = true;
+          button.querySelector('[data-add-text]').textContent = button.dataset.labelInCart;
+        }
       }, 2200);
     } catch (problem) {
       button.classList.remove('is-loading');

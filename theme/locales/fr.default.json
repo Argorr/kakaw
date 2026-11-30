@@ -26,7 +26,9 @@
     "allergens_traces": "Notre atelier travaille aussi ces ingrédients : des traces peuvent subsister malgré nos précautions.",
     "storage": "Conservation",
     "added": "Ajouté au panier",
-    "add_error": "Impossible d'ajouter ce produit pour le moment. Réessayez ou rechargez la page."
+    "add_error": "Impossible d'ajouter ce produit pour le moment. Réessayez ou rechargez la page.",
+    "one_per_order": "Un exemplaire par commande.",
+    "in_cart": "Déjà dans votre panier"
   },
   "allergens": {
     "lait": "Lait",
@@ -59,7 +61,8 @@
     "update_error": "Impossible de modifier le panier pour le moment. Réessayez ou rechargez la page.",
     "empty_title": "Votre panier est vide",
     "empty_text": "Bonbons, truffes, tablettes : il y a forcément un chocolat qui vous attend.",
-    "empty_button": "Découvrir la boutique"
+    "empty_button": "Découvrir la boutique",
+    "one_copy": "1 exemplaire"
   },
   "editions": {
     "your_copy": "Votre exemplaire",
