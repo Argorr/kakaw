@@ -1,0 +1,19 @@
+query CartInput {
+  cart {
+    lines {
+      id
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+        }
+      }
+    }
+  }
+  discount {
+    discountClasses
+    metafield(namespace: "$app", key: "configuration") {
+      jsonValue
+    }
+  }
+}

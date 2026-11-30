@@ -1,0 +1,23 @@
+{
+  "discount": {
+    "title": "Coffret à composer",
+    "functionHandle": "remise-coffret",
+    "discountClasses": [
+      "PRODUCT"
+    ],
+    "startsAt": "2026-11-30T00:00:00Z",
+    "combinesWith": {
+      "orderDiscounts": true,
+      "productDiscounts": false,
+      "shippingDiscounts": true
+    },
+    "metafields": [
+      {
+        "namespace": "$app",
+        "key": "configuration",
+        "type": "json",
+        "value": "{\"paliers\":[{\"variantId\":\"gid://shopify/ProductVariant/56106144170313\",\"pourcentage\":5,\"message\":\"Coffret 9 pièces : −5 %\"},{\"variantId\":\"gid://shopify/ProductVariant/56106144203081\",\"pourcentage\":10,\"message\":\"Coffret 16 pièces : −10 %\"}]}"
+      }
+    ]
+  }
+}

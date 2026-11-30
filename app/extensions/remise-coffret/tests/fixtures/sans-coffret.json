@@ -1,0 +1,43 @@
+{
+  "payload": {
+    "export": "cart-lines-discounts-generate-run",
+    "target": "cart.lines.discounts.generate.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid://shopify/ProductVariant/777"
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT"
+        ],
+        "metafield": {
+          "jsonValue": {
+            "paliers": [
+              {
+                "variantId": "gid://shopify/ProductVariant/9",
+                "pourcentage": 5,
+                "message": "Coffret 9 pièces : −5 %"
+              },
+              {
+                "variantId": "gid://shopify/ProductVariant/16",
+                "pourcentage": 10,
+                "message": "Coffret 16 pièces : −10 %"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "output": {
+      "operations": []
+    }
+  }
+}

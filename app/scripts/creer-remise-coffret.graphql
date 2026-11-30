@@ -1,0 +1,14 @@
+mutation CreerRemiseCoffret($discount: DiscountAutomaticAppInput!) {
+  discountAutomaticAppCreate(automaticAppDiscount: $discount) {
+    automaticAppDiscount {
+      discountId
+      title
+      status
+      discountClasses
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
