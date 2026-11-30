@@ -1,0 +1,51 @@
+{% doc %}
+  Compte à rebours jusqu'à la fin d'un jour donné (23:59:59, heure du visiteur). Masqué tant que le script ne l'a
+  pas rempli, et une fois la date passée.
+
+  @param {string} end_date - Date de fin au format AAAA-MM-JJ
+  @param {string} [modifier] - Classe de variante, par exemple 'inline'
+
+  @example
+  {% render 'countdown', end_date: section.settings.end_date, modifier: 'inline' %}
+{% enddoc %}
+
+{%- if end_date != blank -%}
+  <div class="countdown{% if modifier != blank %} countdown--{{ modifier }}{% endif %}" data-countdown="{{ end_date | escape }}" hidden>
+    <p class="countdown__label">{{ 'editions.ends_in' | t }}</p>
+    <ol class="countdown__units" role="list">
+      <li><span data-unit="days">00</span>{{ 'editions.days' | t }}</li>
+      <li><span data-unit="hours">00</span>{{ 'editions.hours' | t }}</li>
+      <li><span data-unit="minutes">00</span>{{ 'editions.minutes' | t }}</li>
+    </ol>
+  </div>
+{%- endif -%}
+
+{% javascript %}
+  class EditionCountdown {
+    constructor(root) {
+      this.root = root;
+      this.end = new Date(`${root.dataset.countdown}T23:59:59`);
+      if (Number.isNaN(this.end.getTime())) return;
+      this.units = Object.fromEntries([...root.querySelectorAll('[data-unit]')].map((el) => [el.dataset.unit, el]));
+      this.tick();
+      this.timer = setInterval(() => this.tick(), 30000);
+    }
+
+    tick() {
+      const left = this.end - Date.now();
+      if (left <= 0) {
+        this.root.hidden = true;
+        clearInterval(this.timer);
+        return;
+      }
+      const minutes = Math.floor(left / 60000);
+      const values = { days: Math.floor(minutes / 1440), hours: Math.floor(minutes / 60) % 24, minutes: minutes % 60 };
+      for (const [unit, el] of Object.entries(this.units)) el.textContent = String(values[unit]).padStart(2, '0');
+      this.root.hidden = false;
+    }
+  }
+
+  const startCountdowns = () => document.querySelectorAll('[data-countdown]').forEach((el) => new EditionCountdown(el));
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startCountdowns);
+  else startCountdowns();
+{% endjavascript %}

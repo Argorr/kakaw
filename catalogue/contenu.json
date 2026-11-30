@@ -294,8 +294,8 @@
         "fruits-a-coque": "Dans certains bonbons selon la saison : la carte jointe précise lesquels"
       }
     },
-    "edition-nexus-noir-proteine": {
-      "description": "Une tablette à 80 % de cacao du Pérou, enrichie en protéines de lait, aux carrés hexagonaux marqués du logo Nexus en relief.\nÉdition numérotée, tirée à 300 exemplaires et disponible 11 jours seulement.",
+    "edition-noir-alveoles": {
+      "description": "Une tablette à 80 % de cacao du Pérou, enrichie en protéines de lait, moulée en alvéoles plutôt qu'en carrés. L'alvéole centrale porte un emblème en relief : ceux qui le connaissent le reconnaîtront.\nÉdition numérotée, tirée à 300 exemplaires et disponible 11 jours seulement.",
       "origine": "Pérou · Piura",
       "allergenes": [
         "lait"
@@ -305,7 +305,7 @@
         "lait": "Protéines de lait ajoutées"
       }
     },
-    "edition-saqr-plume-de-cacao": {
+    "edition-plume-de-cacao": {
       "description": "Six plumes de chocolat noir de Madagascar, fines comme du papier, au bord rehaussé d'une poudre cuivrée alimentaire.\nPrésentées dans un écrin numéroté, tiré à 150 exemplaires et disponible 11 jours seulement.",
       "origine": "Madagascar · Sambirano",
       "allergenes": [],

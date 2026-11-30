@@ -43,14 +43,64 @@
         --color-text-soft: {{ settings.color_text_soft }};
         --color-border: {{ settings.color_border }};
         --logo-width: {{ settings.logo_width }}px;
+        --color-button-text: #fff;
+        --color-surface: #fff;
       }
     </style>
+    {%- liquid
+      assign ambiance = blank
+      if template.name == 'product'
+        assign ambiance = product.metafields.custom.ambiance.value
+      elsif template.name == 'collection' and template.suffix == 'editions'
+        assign ambiance = 'editions'
+      endif
+    -%}
+    {%- case ambiance -%}
+      {%- when 'alveole' -%}
+        {{ 'archivo-latin-800.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+        <style>
+          @font-face {
+            font-family: 'Archivo';
+            src: url('{{ 'archivo-latin-800.woff2' | asset_url }}') format('woff2');
+            font-weight: 800;
+            font-display: swap;
+          }
+          @font-face {
+            font-family: 'Inter';
+            src: url('{{ 'inter-latin.woff2' | asset_url }}') format('woff2');
+            font-weight: 100 900;
+            font-display: swap;
+          }
+        </style>
+      {%- when 'plume' -%}
+        {{ 'unbounded-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+        <style>
+          @font-face {
+            font-family: 'Unbounded';
+            src: url('{{ 'unbounded-latin.woff2' | asset_url }}') format('woff2');
+            font-weight: 200 900;
+            font-display: swap;
+          }
+          @font-face {
+            font-family: 'Manrope';
+            src: url('{{ 'manrope-latin.woff2' | asset_url }}') format('woff2');
+            font-weight: 200 800;
+            font-display: swap;
+          }
+          @font-face {
+            font-family: 'Instrument Serif';
+            src: url('{{ 'instrument-serif-latin-italic.woff2' | asset_url }}') format('woff2');
+            font-style: italic;
+            font-display: swap;
+          }
+        </style>
+    {%- endcase -%}
     {{ 'base.css' | asset_url | stylesheet_tag }}
 
     {{ content_for_header }}
   </head>
 
-  <body>
+  <body{% if ambiance != blank %} data-ambiance="{{ ambiance | escape }}"{% endif %}>
     <a class="skip-link" href="#main">{{ 'general.skip_to_content' | t }}</a>
     {% sections 'header-group' %}
     <main id="main" tabindex="-1">

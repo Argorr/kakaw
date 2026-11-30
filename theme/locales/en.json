@@ -37,6 +37,47 @@
     "oeufs": "Eggs",
     "sesame": "Sesame"
   },
+  "cart": {
+    "title": "Your basket",
+    "item_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
+    "unit_price": "{{ price }} each",
+    "remove": "Remove",
+    "remove_label": "Remove {{ title }} from your basket",
+    "quantity_label": "Quantity of {{ title }}",
+    "summary": "Summary",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "taxes_included": "VAT included. Delivery and discount codes at the next step.",
+    "taxes_excluded": "Taxes and delivery calculated at the next step.",
+    "checkout": "Check out",
+    "update": "Update basket",
+    "continue": "Continue shopping",
+    "updated": "Basket updated",
+    "update_error": "We couldn't update your basket just now. Try again or reload the page.",
+    "empty_title": "Your basket is empty",
+    "empty_text": "Bonbons, truffles, bars: there is bound to be a chocolate waiting for you.",
+    "empty_button": "Explore the shop"
+  },
+  "editions": {
+    "your_copy": "Your copy",
+    "remaining": {
+      "one": "Only {{ count }} copy left",
+      "other": "{{ count }} copies left"
+    },
+    "remaining_of": {
+      "one": "Only {{ count }} of {{ total }} left",
+      "other": "{{ count }} of {{ total }} left"
+    },
+    "ends_in": "Editions end in",
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "edition_index": "Edition {{ number }}",
+    "discover": "Discover"
+  },
   "collections": {
     "product_count": {
       "one": "{{ count }} product",

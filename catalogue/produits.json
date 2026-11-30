@@ -269,6 +269,7 @@
     {
       "handle": "editions-ephemeres",
       "titre": "Éditions éphémères",
+      "modele": "editions",
       "regles": {
         "duree_jours": 11,
         "date_debut": null,
@@ -278,24 +279,24 @@
       },
       "produits": [
         {
-          "handle": "edition-nexus-noir-proteine",
-          "titre": "Nexus · Noir protéiné 80 %",
-          "description_courte": "Tablette à carrés hexagonaux, logo Nexus en relief",
+          "handle": "edition-noir-alveoles",
+          "titre": "Noir protéiné 80 %",
+          "description_courte": "Tablette à alvéoles, emblème en relief",
           "poids_g": 100,
           "prix": 19,
           "stock": 300,
-          "clin_d_oeil": "Nexus",
-          "photo": "photos/editions-ia/edition-nexus-noir-proteine.jpg"
+          "ambiance": "alveole",
+          "photo": "photos/editions-ia/edition-noir-alveoles.jpg"
         },
         {
-          "handle": "edition-saqr-plume-de-cacao",
-          "titre": "Saqr · Plume de cacao",
+          "handle": "edition-plume-de-cacao",
+          "titre": "Plume de cacao",
           "description_courte": "Écrin de 6 plumes de chocolat au bord cuivré",
           "pieces": 6,
           "prix": 34,
           "stock": 150,
-          "clin_d_oeil": "Saqr",
-          "photo": "photos/editions-ia/edition-saqr-plume-sombre.jpg"
+          "ambiance": "plume",
+          "photo": "photos/editions-ia/edition-plume-sombre.jpg"
         }
       ]
     }

@@ -28,14 +28,25 @@
       "blocks": {
         "size_9": {
           "type": "size",
-          "settings": { "title": "9 pièces", "detail": "19,80 € · −5 % au panier", "highlight": false }
+          "settings": {
+            "title": "9 pièces",
+            "detail": "19,80 € · −5 % au panier",
+            "highlight": false
+          }
         },
         "size_16": {
           "type": "size",
-          "settings": { "title": "16 pièces", "detail": "35,20 € · −10 % au panier", "highlight": true }
+          "settings": {
+            "title": "16 pièces",
+            "detail": "35,20 € · −10 % au panier",
+            "highlight": true
+          }
         }
       },
-      "block_order": ["size_9", "size_16"],
+      "block_order": [
+        "size_9",
+        "size_16"
+      ],
       "settings": {
         "image": "shopify://shop_images/063-pralines-en-boite-et-carte-pexels_8e211ec0-edee-4076-8f4f-0b3ee11cb895.jpg",
         "eyebrow": "Coffret à composer",
@@ -47,11 +58,33 @@
     "story": {
       "type": "story",
       "blocks": {
-        "fact_1": { "type": "fact", "settings": { "value": "3", "label": "coopératives partenaires" } },
-        "fact_2": { "type": "fact", "settings": { "value": "72 h", "label": "de conchage" } },
-        "fact_3": { "type": "fact", "settings": { "value": "0", "label": "arôme ajouté" } }
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "value": "3",
+            "label": "coopératives partenaires"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "value": "72 h",
+            "label": "de conchage"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "value": "0",
+            "label": "arôme ajouté"
+          }
+        }
       },
-      "block_order": ["fact_1", "fact_2", "fact_3"],
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ],
       "settings": {
         "image": "shopify://shop_images/111-cabosse-jaune-sur-tronc-moussu-unsplash.jpg",
         "image_1": "shopify://shop_images/109-feves-sechees-dans-la-main-unsplash.jpg",
@@ -70,7 +103,28 @@
         "button_label": "S'abonner · 24 € / mois",
         "button_link": "shopify://products/boite-du-mois"
       }
+    },
+    "editions": {
+      "type": "limited-editions",
+      "settings": {
+        "collection": "editions-ephemeres",
+        "eyebrow": "Éditions éphémères",
+        "heading": "Deux créations, <em>onze jours</em> seulement.",
+        "text": "Deux créations nées de rencontres hors du monde du chocolat : à vous de deviner lesquelles. Tirées en petite série, elles ne reviendront pas.",
+        "fact_1": "Exemplaires numérotés à la main",
+        "fact_2": "Disponibles 11 jours seulement",
+        "fact_3": "Jamais rééditées",
+        "button_label": "Voir les éditions",
+        "end_date": "2026-12-11"
+      }
     }
   },
-  "order": ["hero", "best_sellers", "box", "story", "subscription"]
+  "order": [
+    "hero",
+    "editions",
+    "best_sellers",
+    "box",
+    "story",
+    "subscription"
+  ]
 }

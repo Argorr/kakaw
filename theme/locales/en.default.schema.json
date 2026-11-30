@@ -17,9 +17,17 @@
     "main_page": "Page",
     "main_404": "Page not found",
     "main_collection": "Collection",
-    "main_product": "Product"
+    "main_product": "Product",
+    "main_cart": "Cart",
+    "limited_editions": "Limited editions",
+    "main_editions": "Limited editions (page)"
   },
   "labels": {
+    "fact_1": "Highlight 1",
+    "fact_2": "Highlight 2",
+    "fact_3": "Highlight 3",
+    "empty_collection": "Suggestions when the cart is empty",
+    "empty_heading": "Suggestions heading",
     "logo": "Logo image",
     "logo_width": "Logo width",
     "favicon": "Favicon",
@@ -55,12 +63,16 @@
     "small_image_3": "Small image 3",
     "products_per_page": "Products per page",
     "show_filters": "Show filters",
-    "show_sort": "Show sorting"
+    "show_sort": "Show sorting",
+    "end_date": "End date",
+    "empty_text": "Text when no edition is live"
   },
   "info": {
     "link_url": "Empty: the whole shop. Avoid linking to the collection shown, it would be redundant.",
     "logo": "Without an image, the shop name is shown in the heading font.",
     "button_color": "Background of buttons, the announcement bar and the subscription banner. Keep it dark enough for white text.",
-    "heading_em": "Words in italics are shown in deep green."
+    "heading_em": "Words in italics are shown in deep green.",
+    "end_date": "Format YYYY-MM-DD. Shows a countdown to the end of that day. Empty: no countdown.",
+    "editions_intro": "Empty: the collection description."
   }
 }

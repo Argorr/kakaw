@@ -1,0 +1,448 @@
+{%- comment -%}
+  Page collection des éditions éphémères (template collection.editions).
+{%- endcomment -%}
+
+<section class="main-editions">
+  <header class="main-editions__hero container">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="main-editions__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    <h1>{{ collection.title | escape }}</h1>
+    {%- if section.settings.intro != blank -%}
+      <p class="main-editions__intro">{{ section.settings.intro | escape }}</p>
+    {%- elsif collection.description != blank -%}
+      <p class="main-editions__intro">{{ collection.description | strip_html | escape }}</p>
+    {%- endif -%}
+
+    <div class="main-editions__band">
+      {% render 'countdown', end_date: section.settings.end_date, modifier: 'inline' %}
+      <ul class="main-editions__facts" role="list">
+        {%- for i in (1..3) -%}
+          {%- assign fact_key = 'fact_' | append: i -%}
+          {%- if section.settings[fact_key] != blank -%}
+            <li>{{ section.settings[fact_key] | escape }}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </header>
+
+  <ol class="main-editions__list container" role="list">
+    {%- for product in collection.products -%}
+      {%- liquid
+        assign variant = product.selected_or_first_available_variant
+        assign ambiance = product.metafields.custom.ambiance.value
+        assign tirage = product.metafields.custom.tirage.value
+        assign remaining = variant.inventory_quantity | at_least: 0
+        assign tracked = false
+        if tirage != blank and variant.inventory_management == 'shopify'
+          assign tracked = true
+          assign next_copy = tirage | minus: remaining | plus: 1 | at_least: 1 | at_most: tirage
+          assign serial = next_copy | prepend: '00' | slice: -3, 3
+          assign gauge = remaining | times: 100 | divided_by: tirage
+        endif
+        assign index = forloop.index | prepend: '0' | slice: -2, 2
+      -%}
+      <li class="edition-row" data-ambiance="{{ ambiance | escape }}">
+        <a class="edition-row__visual" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+          <zoom-media class="edition-row__media media">
+            {%- if product.featured_image -%}
+              {{
+                product.featured_image
+                | image_url: width: 1400
+                | image_tag: widths: '500, 700, 1000, 1400', sizes: '(min-width: 861px) 600px, 100vw', loading: 'lazy', alt: ''
+              }}
+            {%- else -%}
+              {{ 'product-2' | placeholder_svg_tag: 'placeholder' }}
+            {%- endif -%}
+          </zoom-media>
+          <span class="edition-row__frame"></span>
+        </a>
+
+        <div class="edition-row__content">
+          <p class="edition-row__index">{{ 'editions.edition_index' | t: number: index }}</p>
+          <h2 class="edition-row__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h2>
+          {%- if product.metafields.custom.subtitle != blank -%}
+            <p class="edition-row__subtitle">{{ product.metafields.custom.subtitle | escape }}</p>
+          {%- endif -%}
+          {%- if product.description != blank -%}
+            <p class="edition-row__text">{{ product.description | replace: '</p>', '</p> ' | strip_html | truncatewords: 42 }}</p>
+          {%- endif -%}
+
+          {%- if tracked -%}
+            <div class="edition-row__tirage">
+              <p class="edition-row__serial">
+                <span>{{ 'editions.your_copy' | t }}</span>
+                <strong>N° {{ serial }}<small> / {{ tirage }}</small></strong>
+              </p>
+              <div class="edition-row__gauge" aria-hidden="true"><span style="width: {{ gauge }}%"></span></div>
+              <p class="edition-row__left">
+                {%- if product.available -%}
+                  {{ 'editions.remaining_of' | t: count: remaining, total: tirage }}
+                {%- else -%}
+                  {{ 'products.sold_out' | t }}
+                {%- endif -%}
+              </p>
+            </div>
+          {%- endif -%}
+
+          <div class="edition-row__buy">
+            <p class="edition-row__price">{{ product.price | money }}</p>
+            <a class="edition-row__button" href="{{ product.url }}">{{ 'editions.discover' | t }}</a>
+          </div>
+        </div>
+      </li>
+    {%- else -%}
+      <li class="main-editions__empty">
+        <p>{{ section.settings.empty_text | escape }}</p>
+      </li>
+    {%- endfor -%}
+  </ol>
+</section>
+
+{% stylesheet %}
+  .main-editions {
+    --accent: var(--color-accent);
+    padding-bottom: clamp(64px, 8vw, 112px);
+  }
+
+  .main-editions__hero {
+    display: grid;
+    justify-items: center;
+    padding-block: clamp(56px, 7vw, 96px) clamp(40px, 5vw, 64px);
+    text-align: center;
+  }
+
+  .main-editions__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .main-editions__eyebrow::before,
+  .main-editions__eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--color-line);
+  }
+
+  .main-editions__hero h1 {
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 1;
+  }
+
+  .main-editions__intro {
+    max-width: 54ch;
+    margin: 22px 0 0;
+    font-size: 17px;
+    color: var(--color-text-soft);
+  }
+
+  .main-editions__band {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px 48px;
+    width: 100%;
+    margin-top: 44px;
+    padding-block: 22px;
+    border-block: 1px solid var(--color-line);
+  }
+
+  .countdown--inline {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .countdown--inline[hidden] {
+    display: none;
+  }
+
+  .countdown--inline .countdown__label {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-text-soft);
+  }
+
+  .countdown--inline .countdown__units {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .countdown--inline .countdown__units li {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding-inline: 14px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-soft);
+  }
+
+  .countdown--inline .countdown__units li + li {
+    border-left: 1px solid var(--color-line);
+  }
+
+  .countdown--inline .countdown__units span {
+    font: 400 26px/1 var(--font-display);
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text);
+  }
+
+  .main-editions__facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .main-editions__facts li {
+    padding: 2px 18px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-soft);
+  }
+
+  .main-editions__facts li + li {
+    border-left: 1px solid var(--color-line);
+  }
+
+  .main-editions__list {
+    display: grid;
+    gap: clamp(56px, 8vw, 112px);
+    margin-block: clamp(24px, 4vw, 48px) 0;
+    padding-block: 0;
+    list-style: none;
+  }
+
+  .edition-row {
+    --accent: var(--color-accent);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+  }
+
+  .edition-row[data-ambiance='alveole'] {
+    --accent: #ffe000;
+  }
+
+  .edition-row[data-ambiance='plume'] {
+    --accent: #e2763a;
+  }
+
+  .edition-row:nth-child(even) .edition-row__visual {
+    order: 2;
+  }
+
+  .edition-row__visual {
+    position: relative;
+    display: block;
+    box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.95);
+  }
+
+  .edition-row__media {
+    display: block;
+    aspect-ratio: 4 / 5;
+    border-radius: 4px;
+  }
+
+  .edition-row__frame {
+    position: absolute;
+    inset: 16px;
+    z-index: 2;
+    border: 1px solid var(--color-line);
+    border-radius: 2px;
+    pointer-events: none;
+    transition: border-color 0.3s;
+  }
+
+  .edition-row:hover .edition-row__frame {
+    border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+
+  .edition-row__content {
+    display: grid;
+    justify-items: start;
+    max-width: 480px;
+  }
+
+  .edition-row__index {
+    margin: 0 0 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .edition-row__title {
+    font-size: clamp(32px, 3.6vw, 48px);
+    line-height: 1.05;
+  }
+
+  .edition-row__title a {
+    text-decoration: none;
+  }
+
+  .edition-row__subtitle {
+    margin: 10px 0 0;
+    font-size: 17px;
+    color: var(--color-text-soft);
+  }
+
+  .edition-row__text {
+    margin: 22px 0 0;
+    color: var(--color-text-soft);
+  }
+
+  .edition-row__tirage {
+    width: 100%;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .edition-row__serial {
+    display: grid;
+    margin: 0;
+    font: 400 34px/1.1 var(--font-display);
+    color: var(--accent);
+  }
+
+  .edition-row__serial span {
+    margin-bottom: 6px;
+    font: 600 11px/1.4 var(--font-body);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-text-soft);
+  }
+
+  .edition-row__serial strong {
+    font-weight: 400;
+  }
+
+  .edition-row__serial small {
+    font-size: 18px;
+    color: var(--color-text-soft);
+  }
+
+  .edition-row__gauge {
+    height: 2px;
+    margin-top: 16px;
+    background: color-mix(in srgb, var(--color-text) 14%, transparent);
+  }
+
+  .edition-row__gauge span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+  }
+
+  .edition-row__left {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: var(--color-text-soft);
+  }
+
+  .edition-row__buy {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 32px;
+  }
+
+  .edition-row__price {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .edition-row__button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 12px 28px;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.25s, color 0.25s;
+  }
+
+  .edition-row__button:hover {
+    background: var(--accent);
+    color: var(--color-bg);
+  }
+
+  .main-editions__empty {
+    padding-block: 48px;
+    text-align: center;
+    color: var(--color-text-soft);
+  }
+
+  @media (max-width: 860px) {
+    .edition-row {
+      grid-template-columns: 1fr;
+    }
+
+    .edition-row:nth-child(even) .edition-row__visual {
+      order: 0;
+    }
+
+    .main-editions__band {
+      flex-direction: column;
+    }
+
+    .countdown--inline {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.main_editions",
+  "class": "main-editions-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow", "default": "Tirage limité" },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "t:labels.text",
+      "info": "t:info.editions_intro",
+      "default": "Deux créations nées de rencontres hors du monde du chocolat : à vous de deviner lesquelles. Tirées en petite série, elles ne reviendront pas."
+    },
+    { "type": "text", "id": "end_date", "label": "t:labels.end_date", "info": "t:info.end_date" },
+    { "type": "text", "id": "fact_1", "label": "t:labels.fact_1", "default": "Numérotées à la main" },
+    { "type": "text", "id": "fact_2", "label": "t:labels.fact_2", "default": "11 jours seulement" },
+    { "type": "text", "id": "fact_3", "label": "t:labels.fact_3", "default": "Jamais rééditées" },
+    { "type": "text", "id": "empty_text", "label": "t:labels.empty_text", "default": "Aucune édition en cours. La prochaine arrive bientôt." }
+  ]
+}
+{% endschema %}

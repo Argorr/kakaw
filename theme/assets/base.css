@@ -120,7 +120,7 @@ main:focus {
 
 .btn--primary {
   background: var(--color-button);
-  color: #fff;
+  color: var(--color-button-text);
 }
 
 .btn--primary:hover {
@@ -216,4 +216,67 @@ main:focus {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Ambiances des éditions éphémères : la page entière change de palette et de polices. */
+body[data-ambiance='alveole'] {
+  --color-bg: #0a0a0a;
+  --color-soft: #1c1c1c;
+  --color-surface: #141414;
+  --color-text: #ffffff;
+  --color-text-soft: #a6a6a6;
+  --color-border: #2b2b2b;
+  --color-accent: #ffe000;
+  --color-button: #ffe000;
+  --color-button-text: #0a0a0a;
+  --color-deep: #f2c800;
+  --font-display: 'Archivo', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --radius: 4px;
+  --radius-small: 2px;
+}
+
+body[data-ambiance='alveole'] h1,
+body[data-ambiance='alveole'] h2 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+body[data-ambiance='plume'] {
+  --color-bg: #0b0b0c;
+  --color-soft: #1e1e21;
+  --color-surface: #141416;
+  --color-text: #ece3d2;
+  --color-text-soft: #a9a294;
+  --color-border: #2c2c30;
+  --color-accent: #e2763a;
+  --color-button: #e2763a;
+  --color-button-text: #0b0b0c;
+  --color-deep: #f08a4b;
+  --font-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --radius: 14px;
+  --radius-small: 999px;
+}
+
+body[data-ambiance='plume'] h1,
+body[data-ambiance='plume'] h2 {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+/* Page collection des éditions (template collection.editions) : noir neutre et cuivre, polices de la marque. */
+body[data-ambiance='editions'] {
+  --color-bg: #0b0b0c;
+  --color-soft: #18181a;
+  --color-surface: #131315;
+  --color-text: #f3ece0;
+  --color-text-soft: #9d9a95;
+  --color-border: #2a2a2d;
+  --color-line: rgba(201, 150, 99, 0.3);
+  --color-accent: #c99663;
+  --color-button: #c99663;
+  --color-button-text: #0b0b0c;
+  --color-deep: #ddb183;
 }

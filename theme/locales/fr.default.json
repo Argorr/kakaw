@@ -37,6 +37,47 @@
     "oeufs": "Œufs",
     "sesame": "Sésame"
   },
+  "cart": {
+    "title": "Votre panier",
+    "item_count": {
+      "one": "{{ count }} article",
+      "other": "{{ count }} articles"
+    },
+    "unit_price": "{{ price }} l'unité",
+    "remove": "Retirer",
+    "remove_label": "Retirer {{ title }} du panier",
+    "quantity_label": "Quantité de {{ title }}",
+    "summary": "Récapitulatif",
+    "subtotal": "Sous-total",
+    "total": "Total",
+    "taxes_included": "TVA incluse. Livraison et codes promo à l'étape suivante.",
+    "taxes_excluded": "Taxes et livraison calculées à l'étape suivante.",
+    "checkout": "Passer commande",
+    "update": "Mettre à jour le panier",
+    "continue": "Continuer mes achats",
+    "updated": "Panier mis à jour",
+    "update_error": "Impossible de modifier le panier pour le moment. Réessayez ou rechargez la page.",
+    "empty_title": "Votre panier est vide",
+    "empty_text": "Bonbons, truffes, tablettes : il y a forcément un chocolat qui vous attend.",
+    "empty_button": "Découvrir la boutique"
+  },
+  "editions": {
+    "your_copy": "Votre exemplaire",
+    "remaining": {
+      "one": "Plus que {{ count }} exemplaire",
+      "other": "Encore {{ count }} exemplaires"
+    },
+    "remaining_of": {
+      "one": "Plus que {{ count }} exemplaire sur {{ total }}",
+      "other": "Encore {{ count }} exemplaires sur {{ total }}"
+    },
+    "ends_in": "Fin des éditions dans",
+    "days": "jours",
+    "hours": "heures",
+    "minutes": "minutes",
+    "edition_index": "Édition {{ number }}",
+    "discover": "Découvrir"
+  },
   "collections": {
     "product_count": {
       "one": "{{ count }} produit",

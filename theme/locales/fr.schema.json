@@ -17,9 +17,17 @@
     "main_page": "Page",
     "main_404": "Page introuvable",
     "main_collection": "Collection",
-    "main_product": "Produit"
+    "main_product": "Produit",
+    "main_cart": "Panier",
+    "limited_editions": "Éditions éphémères",
+    "main_editions": "Éditions éphémères (page)"
   },
   "labels": {
+    "fact_1": "Point fort 1",
+    "fact_2": "Point fort 2",
+    "fact_3": "Point fort 3",
+    "empty_collection": "Suggestions quand le panier est vide",
+    "empty_heading": "Titre des suggestions",
     "logo": "Image du logo",
     "logo_width": "Largeur du logo",
     "favicon": "Icône d'onglet",
@@ -55,12 +63,16 @@
     "small_image_3": "Petite image 3",
     "products_per_page": "Produits par page",
     "show_filters": "Afficher les filtres",
-    "show_sort": "Afficher le tri"
+    "show_sort": "Afficher le tri",
+    "end_date": "Date de fin",
+    "empty_text": "Texte sans édition en cours"
   },
   "info": {
     "link_url": "Vide : toute la boutique. Ne pointez pas vers la collection affichée, ce serait redondant.",
     "logo": "Sans image, le nom de la boutique s'affiche dans la police des titres.",
     "button_color": "Fond des boutons, de la barre d'annonce et du bandeau abonnement. Gardez-le assez foncé pour le texte blanc.",
-    "heading_em": "Les mots en italique s'affichent en vert profond."
+    "heading_em": "Les mots en italique s'affichent en vert profond.",
+    "end_date": "Format AAAA-MM-JJ. Affiche un compte à rebours jusqu’à la fin de ce jour-là. Vide : pas de compte à rebours.",
+    "editions_intro": "Vide : la description de la collection."
   }
 }

@@ -1,0 +1,515 @@
+<section class="main-cart section" data-cart data-section-id="{{ section.id }}">
+  <div class="container">
+    <p class="visually-hidden" role="status" data-cart-status data-updated="{{ 'cart.updated' | t }}"></p>
+    <p class="main-cart__error" role="alert" data-cart-error data-message="{{ 'cart.update_error' | t }}" hidden></p>
+
+    <div data-cart-content>
+      {%- if cart.item_count > 0 -%}
+        <div class="main-cart__head">
+          <h1 tabindex="-1" data-cart-heading>{{ 'cart.title' | t }}</h1>
+          <p class="main-cart__count">{{ 'cart.item_count' | t: count: cart.item_count }}</p>
+        </div>
+
+        <form action="{{ routes.cart_url }}" method="post" class="main-cart__grid" id="CartForm" novalidate>
+          <ul class="cart-lines" role="list">
+            {%- for item in cart.items -%}
+              <li class="cart-line" data-line-key="{{ item.key }}">
+                <a class="cart-line__media media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                  {%- if item.image -%}
+                    {{ item.image | image_url: width: 300 | image_tag: widths: '120, 200, 300', sizes: '(min-width: 861px) 112px, 88px', loading: 'lazy', alt: '' }}
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+                  {%- endif -%}
+                </a>
+
+                <div class="cart-line__info">
+                  <a class="cart-line__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <p class="cart-line__meta">{{ item.variant.title | escape }}</p>
+                  {%- endunless -%}
+                  {%- if item.selling_plan_allocation -%}
+                    <p class="cart-line__meta">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+                  {%- endif -%}
+                  {%- for property in item.properties -%}
+                    {%- assign first_char = property.first | slice: 0 -%}
+                    {%- if property.last != blank and first_char != '_' -%}
+                      <p class="cart-line__meta">{{ property.first | escape }} : {{ property.last | escape }}</p>
+                    {%- endif -%}
+                  {%- endfor -%}
+                  <p class="cart-line__unit">
+                    {%- if item.original_price > item.final_price -%}
+                      <s>{{ item.original_price | money }}</s>
+                    {%- endif -%}
+                    {%- assign unit_price = item.final_price | money -%}
+                    {{ 'cart.unit_price' | t: price: unit_price }}
+                  </p>
+                  {%- for allocation in item.line_level_discount_allocations -%}
+                    <p class="cart-line__discount">{{ allocation.discount_application.title | escape }} (−{{ allocation.amount | money }})</p>
+                  {%- endfor -%}
+                  <a class="cart-line__remove" href="{{ item.url_to_remove }}" data-cart-remove aria-label="{{ 'cart.remove_label' | t: title: item.product.title }}">
+                    {{- 'cart.remove' | t -}}
+                  </a>
+                </div>
+
+                <div class="cart-line__quantity">
+                  <div class="cart-quantity">
+                    <label class="visually-hidden" for="Quantity-{{ item.key | handle }}">{{ 'cart.quantity_label' | t: title: item.product.title }}</label>
+                    <button type="button" class="cart-quantity__button" data-cart-step="-1" aria-label="{{ 'products.decrease' | t }}">−</button>
+                    <input
+                      id="Quantity-{{ item.key | handle }}"
+                      type="number"
+                      name="updates[]"
+                      value="{{ item.quantity }}"
+                      min="0"
+                      max="99"
+                      inputmode="numeric"
+                      data-cart-quantity
+                    >
+                    <button type="button" class="cart-quantity__button" data-cart-step="1" aria-label="{{ 'products.increase' | t }}">+</button>
+                  </div>
+                </div>
+
+                <p class="cart-line__total">
+                  {%- if item.original_line_price > item.final_line_price -%}
+                    <s>{{ item.original_line_price | money }}</s>
+                  {%- endif -%}
+                  <span>{{ item.final_line_price | money }}</span>
+                </p>
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          <aside class="cart-summary" aria-labelledby="CartSummaryTitle">
+            <h2 id="CartSummaryTitle" class="cart-summary__title">{{ 'cart.summary' | t }}</h2>
+            <dl class="cart-summary__rows">
+              <div>
+                <dt>{{ 'cart.subtotal' | t }}</dt>
+                <dd>{{ cart.items_subtotal_price | money }}</dd>
+              </div>
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <div class="cart-summary__discount">
+                  <dt>{{ discount.title | escape }}</dt>
+                  <dd>−{{ discount.total_allocated_amount | money }}</dd>
+                </div>
+              {%- endfor -%}
+              <div class="cart-summary__total">
+                <dt>{{ 'cart.total' | t }}</dt>
+                <dd>{{ cart.total_price | money_with_currency }}</dd>
+              </div>
+            </dl>
+            <p class="cart-summary__note">
+              {%- if cart.taxes_included -%}
+                {{ 'cart.taxes_included' | t }}
+              {%- else -%}
+                {{ 'cart.taxes_excluded' | t }}
+              {%- endif -%}
+            </p>
+            <button type="submit" name="checkout" class="btn btn--primary cart-summary__checkout">
+              {{ 'cart.checkout' | t }}
+            </button>
+            <noscript>
+              <button type="submit" name="update" class="btn btn--ghost cart-summary__update">{{ 'cart.update' | t }}</button>
+            </noscript>
+            <a class="text-link cart-summary__continue" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+          </aside>
+        </form>
+      {%- else -%}
+        <div class="main-cart__empty">
+          <h1 tabindex="-1" data-cart-heading>{{ 'cart.empty_title' | t }}</h1>
+          <p class="lead">{{ 'cart.empty_text' | t }}</p>
+          <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.empty_button' | t }}</a>
+        </div>
+
+        {%- assign suggestions = section.settings.empty_collection -%}
+        {%- if suggestions != blank and suggestions.products_count > 0 -%}
+          <div class="main-cart__suggestions">
+            <h2>{{ section.settings.empty_heading | escape }}</h2>
+            <ul class="main-cart__suggestion-grid" role="list">
+              {%- for product in suggestions.products limit: 4 -%}
+                <li>{% render 'product-card', product: product %}</li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .main-cart__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 18px;
+    margin-bottom: 32px;
+  }
+
+  .main-cart__head h1:focus,
+  .main-cart__empty h1:focus {
+    outline: none;
+  }
+
+  .main-cart__count {
+    color: var(--color-text-soft);
+  }
+
+  .main-cart__error {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border-radius: var(--radius-small);
+    background: #fbeae6;
+    color: #9b2c1f;
+    font-weight: 500;
+  }
+
+  .main-cart__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .cart-lines {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .cart-line {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr) auto 96px;
+    gap: 20px;
+    align-items: start;
+    padding-block: 22px;
+    border-bottom: 1px solid var(--color-border);
+    transition: opacity 0.2s;
+  }
+
+  .cart-line.is-updating {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .cart-line__media {
+    aspect-ratio: 1;
+  }
+
+  .cart-line__info {
+    display: grid;
+    gap: 4px;
+    justify-items: start;
+  }
+
+  .cart-line__title {
+    font: 400 20px/1.2 var(--font-display);
+    text-decoration: none;
+  }
+
+  .cart-line__title:hover {
+    color: var(--color-deep);
+  }
+
+  .cart-line__meta,
+  .cart-line__unit {
+    font-size: 14px;
+    color: var(--color-text-soft);
+  }
+
+  .cart-line__unit s,
+  .cart-line__total s {
+    margin-right: 6px;
+    color: var(--color-text-soft);
+  }
+
+  .cart-line__discount {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-deep);
+  }
+
+  .cart-line__remove {
+    margin-top: 6px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    color: var(--color-text-soft);
+    font: 500 13px/1.4 var(--font-body);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .cart-line__remove:hover {
+    color: var(--color-text);
+  }
+
+  .cart-quantity {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+  }
+
+  .cart-quantity input {
+    width: 40px;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font: 600 15px var(--font-body);
+    text-align: center;
+    -moz-appearance: textfield;
+  }
+
+  .cart-quantity input::-webkit-inner-spin-button,
+  .cart-quantity input::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+  }
+
+  .cart-quantity__button {
+    width: 36px;
+    height: 42px;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font-size: 17px;
+    cursor: pointer;
+  }
+
+  .cart-line__total {
+    display: grid;
+    justify-items: end;
+    font-weight: 600;
+    padding-top: 10px;
+  }
+
+  .cart-summary {
+    position: sticky;
+    top: 96px;
+    display: grid;
+    gap: 16px;
+    padding: 26px;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+
+  .cart-summary__title {
+    font-size: 24px;
+  }
+
+  .cart-summary__rows {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .cart-summary__rows div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .cart-summary__rows dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .cart-summary__discount {
+    color: var(--color-deep);
+  }
+
+  .cart-summary__total {
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+    font-size: 18px;
+  }
+
+  .cart-summary__note {
+    font-size: 13px;
+    color: var(--color-text-soft);
+  }
+
+  .cart-summary__checkout,
+  .cart-summary__update {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .cart-summary__checkout:hover {
+    background: color-mix(in srgb, var(--color-button) 72%, var(--color-deep));
+  }
+
+  .cart-summary__checkout:active {
+    background: var(--color-deep);
+  }
+
+  .cart-summary__continue {
+    justify-self: center;
+  }
+
+  .main-cart__empty {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    padding-block: 24px 8px;
+    text-align: center;
+  }
+
+  .main-cart__empty .lead {
+    max-width: 46ch;
+  }
+
+  .main-cart__suggestions {
+    margin-top: var(--section-space);
+  }
+
+  .main-cart__suggestions h2 {
+    margin-bottom: 24px;
+  }
+
+  .main-cart__suggestion-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 960px) {
+    .main-cart__grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .cart-summary {
+      position: static;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .cart-line {
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 12px 16px;
+    }
+
+    .cart-line__quantity {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: start;
+    }
+
+    .cart-line__total {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: end;
+      align-self: center;
+      padding-top: 0;
+    }
+
+    .main-cart__suggestion-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px 14px;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  const cartRoot = () => (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+  const quantityTimers = new WeakMap();
+
+  async function changeCartLine(section, line, quantity) {
+    const status = section.querySelector('[data-cart-status]');
+    const error = section.querySelector('[data-cart-error]');
+    const key = line.dataset.lineKey;
+    const focusedStep = document.activeElement && document.activeElement.closest('[data-cart-step]');
+    const focusTarget = focusedStep ? `[data-cart-step="${focusedStep.dataset.cartStep}"]` : '[data-cart-quantity]';
+    error.hidden = true;
+    line.classList.add('is-updating');
+    try {
+      const response = await fetch(`${cartRoot()}cart/change.js`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ id: key, quantity, sections: [section.dataset.sectionId] }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.description || result.message || '');
+
+      const html = new DOMParser().parseFromString(result.sections[section.dataset.sectionId], 'text/html');
+      const fresh = html.querySelector('[data-cart-content]');
+      if (fresh) section.querySelector('[data-cart-content]').replaceWith(fresh);
+
+      document.dispatchEvent(new CustomEvent('cart:updated', { detail: { itemCount: result.item_count } }));
+      status.textContent = '';
+      setTimeout(() => (status.textContent = status.dataset.updated), 50);
+
+      const sameLine = quantity > 0 && section.querySelector(`[data-line-key="${CSS.escape(key)}"]`);
+      const target = sameLine ? sameLine.querySelector(focusTarget) : section.querySelector('[data-cart-heading]');
+      if (target && (focusedStep || quantity === 0)) target.focus();
+    } catch (problem) {
+      line.classList.remove('is-updating');
+      error.textContent = problem.message || error.dataset.message;
+      error.hidden = false;
+      const input = line.querySelector('[data-cart-quantity]');
+      if (input) input.value = input.defaultValue;
+    }
+  }
+
+  function scheduleChange(line, delay) {
+    const section = line.closest('[data-cart]');
+    const input = line.querySelector('[data-cart-quantity]');
+    clearTimeout(quantityTimers.get(line));
+    quantityTimers.set(
+      line,
+      setTimeout(() => {
+        const quantity = Math.min(99, Math.max(0, parseInt(input.value, 10) || 0));
+        if (String(quantity) === input.defaultValue) return;
+        changeCartLine(section, line, quantity);
+      }, delay)
+    );
+  }
+
+  document.addEventListener('click', (event) => {
+    const step = event.target.closest('[data-cart-step]');
+    const remove = event.target.closest('[data-cart-remove]');
+    const line = (step || remove) && (step || remove).closest('[data-line-key]');
+    if (!line || !window.fetch) return;
+    const input = line.querySelector('[data-cart-quantity]');
+    if (remove) {
+      event.preventDefault();
+      input.value = 0;
+      scheduleChange(line, 0);
+      return;
+    }
+    input.value = Math.min(99, Math.max(0, (parseInt(input.value, 10) || 0) + Number(step.dataset.cartStep)));
+    scheduleChange(line, 450);
+  });
+
+  document.addEventListener('change', (event) => {
+    const input = event.target.closest('[data-cart-quantity]');
+    if (input && window.fetch) scheduleChange(input.closest('[data-line-key]'), 0);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const input = event.target.closest('[data-cart-quantity]');
+    if (input && event.key === 'Enter') {
+      event.preventDefault();
+      if (window.fetch) scheduleChange(input.closest('[data-line-key]'), 0);
+    }
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:names.main_cart",
+  "class": "main-cart-section",
+  "settings": [
+    { "type": "collection", "id": "empty_collection", "label": "t:labels.empty_collection" },
+    { "type": "text", "id": "empty_heading", "label": "t:labels.empty_heading", "default": "Nos best-sellers" }
+  ]
+}
+{% endschema %}

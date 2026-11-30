@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "empty_collection": "best-sellers",
+        "empty_heading": "Nos best-sellers"
+      }
+    }
+  },
+  "order": ["main"]
+}

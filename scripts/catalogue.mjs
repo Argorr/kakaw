@@ -110,7 +110,6 @@ const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace
 const toHtml = (text) => text.split("\n").filter(Boolean).map((line) => `<p>${escapeHtml(line)}</p>`).join("");
 const CHOCOLAT = { lait: "Chocolat au lait", noir: "Chocolat noir", blanc: "Chocolat blanc" };
 const BEST_SELLERS = ["truffes-cacao-pur", "coffret-signature", "tablette-lait-45-grue", "coffret-decouverte"];
-const DRAFT_COLLECTIONS = ["editions-ephemeres"];
 const HOME_IMAGES = {
   hero: "photos/coffrets/046-deux-truffes-dans-une-petite-boite-unsplash.jpg",
   box: "photos/coffrets/063-pralines-en-boite-et-carte-pexels.jpg",
@@ -144,6 +143,8 @@ function metafields(p, collectionHandle) {
   const pct = p.titre.match(/(\d+)\s?%/);
   if (pct) m.push({ namespace: "custom", key: "cacao_pct", type: "number_integer", value: pct[1] });
   if (collectionHandle === "editions-ephemeres") m.push({ namespace: "custom", key: "badge", type: "single_line_text_field", value: "Édition limitée" });
+  if (p.ambiance) m.push({ namespace: "custom", key: "ambiance", type: "single_line_text_field", value: p.ambiance });
+  if (p.stock) m.push({ namespace: "custom", key: "tirage", type: "number_integer", value: String(p.stock) });
   const c = contenu.produits[p.handle];
   if (c) {
     if (c.origine) m.push({ namespace: "custom", key: "origine", type: "single_line_text_field", value: c.origine });
@@ -180,6 +181,8 @@ function defineMetafields() {
     ["origine", "Origine", "single_line_text_field"],
     ["allergenes", "Allergènes", "list.single_line_text_field"],
     ["allergenes_detail", "Allergènes : ingrédients", "json"],
+    ["ambiance", "Ambiance de la fiche (éditions)", "single_line_text_field"],
+    ["tirage", "Tirage (exemplaires)", "number_integer"],
     ["allergenes_note", "Allergènes : précision", "single_line_text_field"],
     ["conservation", "Conservation", "multi_line_text_field"],
   ];
@@ -196,19 +199,18 @@ function defineMetafields() {
   }
 }
 
-function ensureCollection(handle, title, onlineStore) {
+function ensureCollection(handle, title, onlineStore, templateSuffix) {
   let id = gql(Q_COLLECTION, { handle }).collectionByIdentifier?.id;
   if (!id) {
-    id = check(gql(M_COLLECTION, { input: { handle, title } }, { mutation: true }).collectionCreate, `collection ${handle}`).collection.id;
+    id = check(gql(M_COLLECTION, { input: { handle, title, ...(templateSuffix && { templateSuffix }) } }, { mutation: true }).collectionCreate, `collection ${handle}`).collection.id;
     log(`  collection ${handle} créée`);
   } else log(`  collection ${handle} (existe déjà)`);
-  if (onlineStore && !DRAFT_COLLECTIONS.includes(handle)) check(gql(M_PUBLISH, { id, input: [{ publicationId: onlineStore }] }, { mutation: true }).publishablePublish, `publication ${handle}`);
+  if (onlineStore) check(gql(M_PUBLISH, { id, input: [{ publicationId: onlineStore }] }, { mutation: true }).publishablePublish, `publication ${handle}`);
   return id;
 }
 
 async function upsertProduct(p, collectionIds, collectionHandle, location, onlineStore) {
   const existing = gql(Q_PRODUCT, { handle: p.handle }).productByIdentifier;
-  const isEdition = collectionHandle === "editions-ephemeres";
   const optionName = p.variantes ? "Taille" : "Title";
   const values = p.variantes ? p.variantes.map((v) => ({ name: v.option, price: v.prix })) : [{ name: "Default Title", price: p.prix }];
 
@@ -217,7 +219,7 @@ async function upsertProduct(p, collectionIds, collectionHandle, location, onlin
     title: p.titre,
     vendor: "Kakaw",
     productType: catalogue.collections.find((c) => c.handle === collectionHandle).titre,
-    status: isEdition ? "DRAFT" : "ACTIVE",
+    status: "ACTIVE",
     ...(contenu.produits[p.handle]?.description ? { descriptionHtml: toHtml(contenu.produits[p.handle].description) } : {}),
     collections: collectionIds,
     metafields: metafields(p, collectionHandle),
@@ -235,10 +237,10 @@ async function upsertProduct(p, collectionIds, collectionHandle, location, onlin
     input.files = [{ originalSource: await uploadImage(p.photo), contentType: "IMAGE", alt: p.titre }];
   }
   const product = check(gql(M_PRODUCT_SET, { input, identifier: { handle: p.handle } }, { mutation: true }).productSet, `produit ${p.handle}`).product;
-  if (onlineStore && !isEdition) check(gql(M_PUBLISH, { id: product.id, input: [{ publicationId: onlineStore }] }, { mutation: true }).publishablePublish, `publication ${p.handle}`);
+  if (onlineStore) check(gql(M_PUBLISH, { id: product.id, input: [{ publicationId: onlineStore }] }, { mutation: true }).publishablePublish, `publication ${p.handle}`);
   state.photos[p.handle] = p.photo;
   saveState();
-  log(`  ${existing ? "mis à jour" : "créé"} : ${p.titre}${isEdition ? " (brouillon)" : ""}${photoChanged ? ", photo remplacée" : ""}`);
+  log(`  ${existing ? "mis à jour" : "créé"} : ${p.titre}${photoChanged ? ", photo remplacée" : ""}`);
   return product.id;
 }
 
@@ -275,7 +277,7 @@ function updateMenus(collectionIds) {
       gql(M_MENU, {
         id: main.id,
         title: main.title,
-        items: [{ title: "Boutique", type: "CATALOG" }, item("Bonbons", "bonbons"), item("Coffrets", "coffrets"), item("Truffes", "truffes"), item("Tablettes", "tablettes"), item("Épicerie", "epicerie"), item("Abonnement", "abonnement")],
+        items: [{ title: "Boutique", type: "CATALOG" }, item("Éditions limitées", "editions-ephemeres"), item("Bonbons", "bonbons"), item("Coffrets", "coffrets"), item("Truffes", "truffes"), item("Tablettes", "tablettes"), item("Épicerie", "epicerie"), item("Abonnement", "abonnement")],
       }, { mutation: true }).menuUpdate,
       "menu principal",
     );
@@ -316,7 +318,7 @@ try {
 
   log("Collections");
   const collectionIds = {};
-  for (const c of catalogue.collections) collectionIds[c.handle] = ensureCollection(c.handle, c.titre, onlineStore);
+  for (const c of catalogue.collections) collectionIds[c.handle] = ensureCollection(c.handle, c.titre, onlineStore, c.modele);
   collectionIds["best-sellers"] = ensureCollection("best-sellers", "Best-sellers", onlineStore);
 
   log("Produits");

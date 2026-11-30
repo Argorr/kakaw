@@ -130,7 +130,7 @@
     padding-inline: 6px;
     border-radius: 11px;
     background: var(--color-button);
-    color: #fff;
+    color: var(--color-button-text);
     font-size: 12px;
     font-weight: 600;
   }
@@ -201,6 +201,21 @@
     }
   }
 {% endstylesheet %}
+
+{% javascript %}
+  document.addEventListener('cart:updated', (event) => {
+    const count = event.detail.itemCount;
+    const badge = document.querySelector('[data-cart-count]');
+    if (badge) {
+      badge.textContent = count;
+      badge.classList.remove('is-bumping');
+      void badge.offsetWidth;
+      badge.classList.add('is-bumping');
+    }
+    const label = document.querySelector('[data-cart-count-label]');
+    if (label) label.textContent = (count === 1 ? label.dataset.one : label.dataset.other).replace('[count]', count);
+  });
+{% endjavascript %}
 
 {% schema %}
 {
