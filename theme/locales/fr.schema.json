@@ -65,7 +65,8 @@
     "show_filters": "Afficher les filtres",
     "show_sort": "Afficher le tri",
     "end_date": "Date de fin",
-    "empty_text": "Texte sans édition en cours"
+    "empty_text": "Texte sans édition en cours",
+    "box_product": "Produit coffret"
   },
   "info": {
     "link_url": "Vide : toute la boutique. Ne pointez pas vers la collection affichée, ce serait redondant.",
@@ -73,6 +74,7 @@
     "button_color": "Fond des boutons, de la barre d'annonce et du bandeau abonnement. Gardez-le assez foncé pour le texte blanc.",
     "heading_em": "Les mots en italique s'affichent en vert profond.",
     "end_date": "Format AAAA-MM-JJ. Affiche un compte à rebours jusqu’à la fin de ce jour-là. Vide : pas de compte à rebours.",
-    "editions_intro": "Vide : la description de la collection."
+    "editions_intro": "Vide : la description de la collection.",
+    "box_product": "Chaque taille mène à la variante du même nom. Sans produit : le lien du bouton."
   }
 }

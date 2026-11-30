@@ -52,7 +52,8 @@
         "eyebrow": "Coffret à composer",
         "heading": "Choisissez chaque pièce, on s'occupe du ruban.",
         "button_label": "Commencer mon coffret",
-        "button_link": "shopify://products/coffret-a-composer"
+        "button_link": "shopify://products/coffret-a-composer",
+        "product": "coffret-a-composer"
       }
     },
     "story": {

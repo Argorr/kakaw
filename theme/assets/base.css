@@ -144,7 +144,11 @@ main:focus {
 }
 
 .btn--inverse:hover {
-  background: var(--color-bg);
+  background: var(--color-soft);
+}
+
+.btn--inverse:active {
+  background: color-mix(in srgb, var(--color-soft) 80%, var(--color-accent));
 }
 
 .button-row {

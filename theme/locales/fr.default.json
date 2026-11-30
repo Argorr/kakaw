@@ -28,7 +28,8 @@
     "added": "Ajouté au panier",
     "add_error": "Impossible d'ajouter ce produit pour le moment. Réessayez ou rechargez la page.",
     "one_per_order": "Un exemplaire par commande.",
-    "in_cart": "Déjà dans votre panier"
+    "in_cart": "Déjà dans votre panier",
+    "box_size": "Taille du coffret"
   },
   "allergens": {
     "lait": "Lait",

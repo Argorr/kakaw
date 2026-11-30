@@ -28,7 +28,8 @@
     "added": "Added to basket",
     "add_error": "We couldn't add this product just now. Please try again or reload the page.",
     "one_per_order": "One copy per order.",
-    "in_cart": "Already in your cart"
+    "in_cart": "Already in your cart",
+    "box_size": "Box size"
   },
   "allergens": {
     "lait": "Milk",
