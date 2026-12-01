@@ -33,7 +33,15 @@
       <span class="hero__rule" aria-hidden="true"></span>
     {%- endif -%}
     {%- if section.settings.heading != blank -%}
-      <h1 class="hero__heading">{{ section.settings.heading }}</h1>
+      {%- comment -%}
+        Chaque groupe entre virgules dans un span : sur mobile, un groupe par ligne (coupures au rythme de la phrase).
+      {%- endcomment -%}
+      {%- assign phrases = section.settings.heading | split: ', ' -%}
+      <h1 class="hero__heading">
+        {%- for phrase in phrases -%}
+          <span class="hero__phrase">{{ phrase }}{% unless forloop.last %}, {% endunless %}</span>
+        {%- endfor -%}
+      </h1>
     {%- endif -%}
     {%- if section.settings.text != blank -%}
       <p class="hero__text">{{ section.settings.text | escape }}</p>
@@ -192,6 +200,15 @@
     .hero--cover {
       min-height: 88svh;
       padding-block: 112px 64px;
+    }
+
+    /* Un groupe de la phrase par ligne ; taille calée pour que le plus long tienne sur un écran de 360 px. */
+    .hero__heading {
+      font-size: clamp(26px, 8vw, 40px);
+    }
+
+    .hero__phrase {
+      display: block;
     }
 
     .hero__text {

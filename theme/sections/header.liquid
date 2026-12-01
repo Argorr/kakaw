@@ -181,11 +181,10 @@
     font-size: 17px;
   }
 
-  @media (max-width: 860px) {
+  /* Menu à trois traits dès que les 8 entrées ne tiennent plus sur une ligne (elles passaient à la ligne vers 900 px). */
+  @media (max-width: 1023px) {
     .site-header__inner {
       position: relative;
-      gap: 12px;
-      min-height: 64px;
     }
 
     .site-nav {
@@ -194,6 +193,13 @@
 
     .mobile-nav {
       display: block;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .site-header__inner {
+      gap: 12px;
+      min-height: 64px;
     }
 
     .site-header__logo {
