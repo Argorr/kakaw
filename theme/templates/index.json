@@ -4,9 +4,10 @@
       "type": "hero",
       "settings": {
         "eyebrow": "Chocolatier · Paris",
-        "heading": "Le cacao, de la cabosse <em>à la boîte</em>.",
-        "text": "Truffes, bonbons et tablettes travaillés en petites séries, à partir de fèves dont on connaît la plantation.",
-        "image": "shopify://shop_images/046-deux-truffes-dans-une-petite-boite-unsplash_b90d88fd-a88a-4be5-9026-78e51c0f1161.jpg",
+        "heading": "Chaque bonbon commence par une fève.",
+        "text": "Ganaches fondantes, pralinés croquants, tablettes d'origine : chaque pièce est façonnée à la main, en petites séries, en quête de l'exquis.",
+        "image": "shopify://shop_images/accueil-a-large.jpg",
+        "image_mobile": "shopify://shop_images/accueil-a-mobile.jpg",
         "button_label": "Composer mon coffret",
         "button_link": "shopify://products/coffret-a-composer",
         "button_2_label": "Voir les bonbons",

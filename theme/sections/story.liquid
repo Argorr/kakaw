@@ -107,8 +107,13 @@
       gap: 28px;
     }
 
+    /* Portrait sur mobile aussi : en 4:3, la cabosse (bas de la photo) était coupée. */
     .story__media {
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 4 / 5;
+    }
+
+    .story__media img {
+      object-position: 50% 70%;
     }
   }
 {% endstylesheet %}

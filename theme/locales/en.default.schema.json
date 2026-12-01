@@ -47,6 +47,7 @@
     "eyebrow": "Eyebrow",
     "heading": "Heading",
     "image": "Image",
+    "image_mobile": "Mobile image",
     "button_label": "Button label",
     "button_link": "Button link",
     "button_2_label": "Second button label",
@@ -78,6 +79,8 @@
     "logo": "Without an image, the shop name is shown in the heading font.",
     "button_color": "Background of buttons, the announcement bar and the subscription banner. Keep it dark enough for white text.",
     "heading_em": "Words in italics are shown in deep green.",
+    "hero_image": "Full-screen photo, 16:9 landscape, at least 2,400 px wide.",
+    "hero_image_mobile": "4:5 portrait. If empty, the main image is cropped.",
     "end_date": "Format YYYY-MM-DD. Shows a countdown to the end of that day. Empty: no countdown.",
     "editions_intro": "Empty: the collection description.",
     "box_product": "Each size links to the variant with the same name. Without a product: the button link."

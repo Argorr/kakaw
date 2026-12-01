@@ -111,7 +111,10 @@ const toHtml = (text) => text.split("\n").filter(Boolean).map((line) => `<p>${es
 const CHOCOLAT = { lait: "Chocolat au lait", noir: "Chocolat noir", blanc: "Chocolat blanc" };
 const BEST_SELLERS = ["truffes-cacao-pur", "coffret-signature", "tablette-lait-45-grue", "coffret-decouverte"];
 const HOME_IMAGES = {
-  hero: "photos/coffrets/046-deux-truffes-dans-une-petite-boite-unsplash.jpg",
+  // Ouverture de l'accueil (image IA, piste A « l'écrin ouvert », choisie le 01/12/2026). L'ancienne clé « hero »
+  // (photo 046) reste dans etat-boutique.json mais n'est plus utilisée.
+  hero_ecrin: "photos/accueil-ia/accueil-a-large.jpg",
+  hero_ecrin_mobile: "photos/accueil-ia/accueil-a-mobile.jpg",
   box: "photos/coffrets/063-pralines-en-boite-et-carte-pexels.jpg",
   story: "photos/cacao/111-cabosse-jaune-sur-tronc-moussu-unsplash.jpg",
   story_1: "photos/cacao/109-feves-sechees-dans-la-main-unsplash.jpg",
@@ -119,7 +122,8 @@ const HOME_IMAGES = {
   story_3: "photos/textures/176-chocolat-fondu-qui-coule-d-une-spatule-unsplash.jpg",
 };
 const ALT = {
-  hero: "Deux truffes dans une petite boîte en carton kraft",
+  hero_ecrin: "Écrin ouvert rempli de bonbons de chocolat noir, au lait et blanc, feuille d'or et éclats de pistache",
+  hero_ecrin_mobile: "Écrin ouvert rempli de bonbons de chocolat noir, au lait et blanc, feuille d'or et éclats de pistache",
   box: "Pralines dans une boîte avec une carte",
   story: "Cabosse jaune sur un tronc moussu",
   story_1: "Fèves de cacao séchées dans une main",
@@ -305,6 +309,18 @@ if (DRY) {
   for (const c of catalogue.collections) log(`- ${c.titre} : ${c.produits.map((p) => p.handle).join(", ")}`);
   log(`- Best-sellers : ${BEST_SELLERS.join(", ")}`);
   rmSync(TMP, { recursive: true, force: true });
+  process.exit(0);
+}
+
+// --accueil : envoie seulement les images de la page d'accueil (ne touche ni aux produits ni au stock des éditions).
+if (args.includes("--accueil")) {
+  try {
+    log("Images de la page d'accueil");
+    await uploadHomeImages();
+    log("Terminé.");
+  } finally {
+    rmSync(TMP, { recursive: true, force: true });
+  }
   process.exit(0);
 }
 

@@ -47,6 +47,7 @@
     "eyebrow": "Surtitre",
     "heading": "Titre",
     "image": "Image",
+    "image_mobile": "Image sur mobile",
     "button_label": "Texte du bouton",
     "button_link": "Lien du bouton",
     "button_2_label": "Texte du second bouton",
@@ -78,6 +79,8 @@
     "logo": "Sans image, le nom de la boutique s'affiche dans la police des titres.",
     "button_color": "Fond des boutons, de la barre d'annonce et du bandeau abonnement. Gardez-le assez foncé pour le texte blanc.",
     "heading_em": "Les mots en italique s'affichent en vert profond.",
+    "hero_image": "Photo plein écran, format paysage 16:9, au moins 2 400 px de large.",
+    "hero_image_mobile": "Format portrait 4:5. Si vide, l'image principale est recadrée.",
     "end_date": "Format AAAA-MM-JJ. Affiche un compte à rebours jusqu’à la fin de ce jour-là. Vide : pas de compte à rebours.",
     "editions_intro": "Vide : la description de la collection.",
     "box_product": "Chaque taille mène à la variante du même nom. Sans produit : le lien du bouton."
