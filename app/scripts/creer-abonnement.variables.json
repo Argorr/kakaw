@@ -1,0 +1,41 @@
+{
+  "input": {
+    "name": "Abonnement",
+    "merchantCode": "boite-du-mois-mensuel",
+    "description": "Une boîte livrée chaque mois, 10 % de remise, sans engagement.",
+    "options": ["Fréquence"],
+    "position": 1,
+    "sellingPlansToCreate": [
+      {
+        "name": "Chaque mois",
+        "description": "Une boîte livrée chaque mois, sans engagement.",
+        "options": ["Chaque mois"],
+        "position": 1,
+        "category": "SUBSCRIPTION",
+        "billingPolicy": {
+          "recurring": { "interval": "MONTH", "intervalCount": 1 }
+        },
+        "deliveryPolicy": {
+          "recurring": {
+            "interval": "MONTH",
+            "intervalCount": 1,
+            "preAnchorBehavior": "ASAP",
+            "cutoff": 0,
+            "intent": "FULFILLMENT_BEGIN"
+          }
+        },
+        "pricingPolicies": [
+          {
+            "fixed": {
+              "adjustmentType": "PERCENTAGE",
+              "adjustmentValue": { "percentage": 10.0 }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "resources": {
+    "productIds": ["gid://shopify/Product/10558902534473"]
+  }
+}

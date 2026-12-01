@@ -1,0 +1,24 @@
+# Crée le plan d'abonnement mensuel de « La boîte du mois » (une boîte par mois, -10 %, sans engagement).
+# À lancer une seule fois, par l'app Kakaw (le plan lui appartient) :
+#   shopify app execute --store kakaw-n9vbjmv2.myshopify.com \
+#     --query-file scripts/creer-abonnement.graphql \
+#     --variable-file scripts/creer-abonnement.variables.json
+mutation CreerAbonnement($input: SellingPlanGroupInput!, $resources: SellingPlanGroupResourceInput) {
+  sellingPlanGroupCreate(input: $input, resources: $resources) {
+    sellingPlanGroup {
+      id
+      name
+      sellingPlans(first: 5) {
+        nodes {
+          id
+          name
+        }
+      }
+    }
+    userErrors {
+      field
+      message
+      code
+    }
+  }
+}

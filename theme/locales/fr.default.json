@@ -29,7 +29,12 @@
     "add_error": "Impossible d'ajouter ce produit pour le moment. Réessayez ou rechargez la page.",
     "one_per_order": "Un exemplaire par commande.",
     "in_cart": "Déjà dans votre panier",
-    "box_size": "Taille du coffret"
+    "box_size": "Taille du coffret",
+    "purchase_option": "Mode d'achat",
+    "one_time": "Achat unique",
+    "one_time_note": "Une boîte, sans abonnement.",
+    "per_month": "/ mois",
+    "save_percent": "−{{ percent }} %"
   },
   "allergens": {
     "lait": "Lait",

@@ -29,7 +29,12 @@
     "add_error": "We couldn't add this product just now. Please try again or reload the page.",
     "one_per_order": "One copy per order.",
     "in_cart": "Already in your cart",
-    "box_size": "Box size"
+    "box_size": "Box size",
+    "purchase_option": "Purchase option",
+    "one_time": "One-off purchase",
+    "one_time_note": "A single box, no subscription.",
+    "per_month": "/ month",
+    "save_percent": "Save {{ percent }}%"
   },
   "allergens": {
     "lait": "Milk",

@@ -9,6 +9,23 @@
   assign ambiance = info.ambiance.value
 
   comment
+    Abonnement (selling plans) : le premier plan est choisi par défaut, sauf si l'adresse en désigne un.
+  endcomment
+  assign selected_plan = product.selected_selling_plan
+  if selected_plan == blank and product.selling_plan_groups.size > 0
+    assign selected_plan = product.selling_plan_groups.first.selling_plans.first
+  endif
+  assign selected_allocation = nil
+  if selected_plan
+    for allocation in current_variant.selling_plan_allocations
+      if allocation.selling_plan.id == selected_plan.id
+        assign selected_allocation = allocation
+        break
+      endif
+    endfor
+  endif
+
+  comment
     Éditions numérotées (metafield tirage) : un seul exemplaire par commande.
   endcomment
   assign one_per_order = false
@@ -99,8 +116,15 @@
         <p class="main-product__subtitle">{{ info.subtitle | escape }}</p>
       {%- endif -%}
 
-      <div class="main-product__price" data-product-price>
-        {%- render 'product-price', variant: current_variant -%}
+      <div class="main-product__price" data-product-price data-per-month="{{ 'products.per_month' | t | escape }}">
+        {%- if selected_allocation -%}
+          <span>{{ selected_allocation.price | money }} <small>{{ 'products.per_month' | t }}</small></span>
+          {%- if selected_allocation.compare_at_price > selected_allocation.price -%}
+            <s>{{ selected_allocation.compare_at_price | money }}</s>
+          {%- endif -%}
+        {%- else -%}
+          {%- render 'product-price', variant: current_variant -%}
+        {%- endif -%}
       </div>
       {%- if shop.taxes_included -%}
         <p class="main-product__tax">{{ 'products.taxes_included' | t }}</p>
@@ -156,7 +180,78 @@
             </fieldset>
           {%- endfor -%}
         {%- else -%}
-          <input type="hidden" name="id" value="{{ current_variant.id }}">
+          <input
+            type="hidden"
+            name="id"
+            value="{{ current_variant.id }}"
+            data-price="{{ current_variant.price | money | escape }}"
+            data-compare="{% if current_variant.compare_at_price > current_variant.price %}{{ current_variant.compare_at_price | money | escape }}{% endif %}"
+          >
+        {%- endif -%}
+
+        {%- if product.selling_plan_groups.size > 0 -%}
+          <fieldset class="purchase-options" data-purchase-options>
+            <legend>{{ 'products.purchase_option' | t }}</legend>
+            {%- unless product.requires_selling_plan -%}
+              <label class="purchase-option">
+                <input type="radio" name="selling_plan" value="" {% unless selected_plan %}checked{% endunless %}>
+                <span class="purchase-option__box">
+                  <span class="purchase-option__head">
+                    <span class="purchase-option__name">{{ 'products.one_time' | t }}</span>
+                    <span class="purchase-option__price" data-option-price>{{ current_variant.price | money }}</span>
+                  </span>
+                  <span class="purchase-option__note">{{ 'products.one_time_note' | t }}</span>
+                </span>
+              </label>
+            {%- endunless -%}
+            {%- for group in product.selling_plan_groups -%}
+              {%- for plan in group.selling_plans -%}
+                {%- liquid
+                  assign plan_allocation = nil
+                  for allocation in current_variant.selling_plan_allocations
+                    if allocation.selling_plan.id == plan.id
+                      assign plan_allocation = allocation
+                      break
+                    endif
+                  endfor
+                  assign adjustment = plan.price_adjustments.first
+                -%}
+                <label class="purchase-option">
+                  <input type="radio" name="selling_plan" value="{{ plan.id }}" {% if plan.id == selected_plan.id %}checked{% endif %}>
+                  <span class="purchase-option__box">
+                    <span class="purchase-option__head">
+                      <span class="purchase-option__name">
+                        {{- plan.name | escape -}}
+                        {%- if adjustment.value_type == 'percentage' and adjustment.value > 0 -%}
+                          <span class="purchase-option__badge">{{ 'products.save_percent' | t: percent: adjustment.value }}</span>
+                        {%- endif -%}
+                      </span>
+                      <span class="purchase-option__price">
+                        <span data-option-price>{{ plan_allocation.price | default: current_variant.price | money }}</span>
+                        <small>{{ 'products.per_month' | t }}</small>
+                      </span>
+                    </span>
+                    {%- if plan.description != blank -%}
+                      <span class="purchase-option__note">{{ plan.description | escape }}</span>
+                    {%- endif -%}
+                  </span>
+                </label>
+              {%- endfor -%}
+            {%- endfor -%}
+            <script type="application/json" data-plan-prices>
+              {
+                {%- for variant in product.variants -%}
+                  "{{ variant.id }}": {
+                    {%- for allocation in variant.selling_plan_allocations -%}
+                      "{{ allocation.selling_plan.id }}": {{ allocation.price | money | json }}
+                      {%- unless forloop.last %},{% endunless -%}
+                    {%- endfor -%}
+                  }
+                  {%- unless forloop.last %},{% endunless -%}
+                {%- endfor -%}
+              }
+            </script>
+          </fieldset>
         {%- endif -%}
 
         <div class="main-product__buy">
@@ -608,6 +703,130 @@
     outline-offset: 3px;
   }
 
+  .main-product__price small {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text-soft);
+  }
+
+  .purchase-options {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .purchase-options legend {
+    margin-bottom: 10px;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-deep);
+  }
+
+  .purchase-option {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+
+  .purchase-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .purchase-option__box {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    padding: 14px 18px 14px 48px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  }
+
+  /* Pastille ronde à gauche, remplie quand l'option est choisie. */
+  .purchase-option__box::before {
+    content: '';
+    position: absolute;
+    top: 17px;
+    left: 18px;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--color-text-soft);
+    border-radius: 50%;
+    background: var(--color-surface);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .purchase-option:hover .purchase-option__box {
+    border-color: var(--color-text-soft);
+  }
+
+  .purchase-option input:checked + .purchase-option__box {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-accent);
+    background: color-mix(in srgb, var(--color-soft) 45%, var(--color-surface));
+  }
+
+  .purchase-option input:checked + .purchase-option__box::before {
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 4px var(--color-surface), inset 0 0 0 9px var(--color-accent);
+  }
+
+  .purchase-option input:focus-visible + .purchase-option__box {
+    outline: 2px solid var(--color-deep);
+    outline-offset: 3px;
+  }
+
+  .purchase-option__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+  }
+
+  .purchase-option__name {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+
+  .purchase-option__badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--color-deep);
+    color: var(--color-button-text);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .purchase-option__price {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .purchase-option__price small {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-soft);
+  }
+
+  .purchase-option__note {
+    font-size: 14px;
+    color: var(--color-text-soft);
+  }
+
   .main-product__buy {
     display: flex;
     gap: 12px;
@@ -973,24 +1192,60 @@
 {% endstylesheet %}
 
 {% javascript %}
+  function renderProductPrice(form) {
+    const section = form.closest('.main-product');
+    const price = section.querySelector('[data-product-price]');
+    const variant = form.querySelector('input[name="id"]:checked, input[name="id"][type="hidden"]');
+    if (!price || !variant) return;
+
+    // Prix de chaque option d'achat pour la variante choisie (abonnement : prix remisé par mois).
+    const options = form.querySelector('[data-purchase-options]');
+    const plan = form.querySelector('input[name="selling_plan"]:checked');
+    let planPrices = {};
+    if (options) {
+      try {
+        planPrices = JSON.parse(options.querySelector('[data-plan-prices]').textContent)[variant.value] || {};
+      } catch (error) {
+        planPrices = {};
+      }
+      options.querySelectorAll('input[name="selling_plan"]').forEach((input) => {
+        const label = input.closest('.purchase-option').querySelector('[data-option-price]');
+        label.textContent = input.value ? planPrices[input.value] || variant.dataset.price : variant.dataset.price;
+      });
+    }
+
+    const subscribed = plan && plan.value && planPrices[plan.value];
+    price.innerHTML = '';
+    const current = document.createElement('span');
+    current.textContent = subscribed ? planPrices[plan.value] : variant.dataset.price;
+    if (subscribed) {
+      const unit = document.createElement('small');
+      unit.textContent = price.dataset.perMonth;
+      current.append(' ', unit);
+    }
+    price.append(current);
+    const compareText = subscribed ? variant.dataset.compare || variant.dataset.price : variant.dataset.compare;
+    if (compareText) {
+      const compare = document.createElement('s');
+      compare.textContent = compareText;
+      price.append(compare);
+    }
+  }
+
   document.addEventListener('change', (event) => {
+    const plan = event.target.closest('[data-product-form] input[name="selling_plan"]');
+    if (plan) {
+      renderProductPrice(plan.form);
+      return;
+    }
+
     const radio = event.target.closest('[data-product-form] input[name="id"][type="radio"]');
     if (!radio) return;
     const form = radio.form;
-    const section = form.closest('.main-product');
-    const price = section.querySelector('[data-product-price]');
     const button = form.querySelector('[data-add-button]');
     const available = radio.dataset.available === 'true';
 
-    price.innerHTML = '';
-    const current = document.createElement('span');
-    current.textContent = radio.dataset.price;
-    price.append(current);
-    if (radio.dataset.compare) {
-      const compare = document.createElement('s');
-      compare.textContent = radio.dataset.compare;
-      price.append(compare);
-    }
+    renderProductPrice(form);
 
     button.disabled = !available;
     button.querySelector('[data-add-text]').textContent = available ? button.dataset.labelAdd : button.dataset.labelSoldOut;
@@ -1081,11 +1336,13 @@
     button.classList.add('is-loading');
     button.setAttribute('aria-busy', 'true');
     const root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+    const data = new FormData(form);
+    if (!data.get('selling_plan')) data.delete('selling_plan');
     try {
       const response = await fetch(`${root}cart/add.js`, {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        body: new FormData(form),
+        body: data,
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.description || result.message || '');

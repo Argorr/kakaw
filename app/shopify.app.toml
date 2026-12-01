@@ -14,7 +14,10 @@ api_version = "2027-01"
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
 # write_orders : nécessaire pour déclarer la définition du metafield de commande message_cadeau.
-scopes = "write_discounts,write_orders"
+# write_products + write_purchase_options : créer le plan d'abonnement de « La boîte du mois »
+# (sellingPlanGroupCreate, script scripts/creer-abonnement.graphql). Les scopes *_own_subscription_contracts
+# sont protégés : refusés au déploiement le 01/12/2026 sans demande d'accès approuvée par Shopify.
+scopes = "write_discounts,write_orders,write_products,write_purchase_options"
 
 [auth]
 redirect_urls = [ "https://shopify.dev/apps/default-app-home/api/auth" ]
