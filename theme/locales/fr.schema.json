@@ -72,7 +72,9 @@
     "box_product": "Produit coffret",
     "box_bonbons": "Collection des bonbons",
     "box_discount_note": "Note sur la remise",
-    "apps_margins": "Marges du thème"
+    "apps_margins": "Marges du thème",
+    "dark_background": "Fond vert mousse sombre",
+    "blur_background": "Fond : la photo floutée sur toute la largeur"
   },
   "info": {
     "link_url": "Vide : toute la boutique. Ne pointez pas vers la collection affichée, ce serait redondant.",

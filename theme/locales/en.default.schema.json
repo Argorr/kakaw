@@ -72,7 +72,9 @@
     "box_product": "Box product",
     "box_bonbons": "Chocolates collection",
     "box_discount_note": "Discount note",
-    "apps_margins": "Theme margins"
+    "apps_margins": "Theme margins",
+    "dark_background": "Dark moss green background",
+    "blur_background": "Background: the photo blurred across the full width"
   },
   "info": {
     "link_url": "Empty: the whole shop. Avoid linking to the collection shown, it would be redundant.",

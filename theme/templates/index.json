@@ -89,6 +89,8 @@
       ],
       "settings": {
         "image": "shopify://shop_images/111-cabosse-jaune-sur-tronc-moussu-unsplash.jpg",
+        "dark": true,
+        "blur_background": true,
         "image_1": "shopify://shop_images/109-feves-sechees-dans-la-main-unsplash.jpg",
         "image_2": "shopify://shop_images/117-fruits-du-cacaoyer-unsplash.jpg",
         "image_3": "shopify://shop_images/176-chocolat-fondu-qui-coule-d-une-spatule-unsplash.jpg",
@@ -100,8 +102,10 @@
     "subscription": {
       "type": "subscription-banner",
       "settings": {
+        "eyebrow": "Abonnement",
         "heading": "Une boîte surprise chaque mois",
-        "text": "12 bonbons de saison, livrés chez vous. Sans engagement.",
+        "text": "Douze bonbons de saison, composés à l'atelier et livrés chez vous.",
+        "details": "Au moins deux créations que vous ne trouverez pas en boutique\nUne carte qui présente chaque pièce\nSans engagement : vous suspendez ou arrêtez quand vous voulez",
         "button_label": "S'abonner · 24 € / mois",
         "button_link": "shopify://products/boite-du-mois"
       }

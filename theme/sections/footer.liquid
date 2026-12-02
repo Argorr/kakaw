@@ -27,11 +27,17 @@
 </footer>
 
 {% stylesheet %}
+  /* Pied de page sombre : il ferme la page comme l'ouverture l'a ouverte. */
   .site-footer {
     margin-top: var(--section-space);
-    border-top: 1px solid var(--color-border);
-    color: var(--color-text-soft);
+    background: #1f2b18;
+    color: rgba(251, 248, 241, 0.7);
     font-size: 14px;
+  }
+
+  /* Après un bandeau plein (abonnement), pas de marge : sinon une bande claire reste entre les deux blocs. */
+  body:has(main > .shopify-section:last-child .subscription-banner) .site-footer {
+    margin-top: 0;
   }
 
   .site-footer__inner {
@@ -39,7 +45,7 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 32px;
-    padding-block: 40px 28px;
+    padding-block: 64px 44px;
   }
 
   .site-footer__brand {
@@ -48,8 +54,8 @@
 
   .site-footer__name {
     margin-bottom: 10px;
-    font: 400 26px/1 var(--font-display);
-    color: var(--color-text);
+    font: 400 34px/1 var(--font-display);
+    color: #fbf8f1;
   }
 
   .site-footer__nav ul {
@@ -61,17 +67,18 @@
   }
 
   .site-footer__nav a {
-    color: var(--color-text);
+    color: #fbf8f1;
     text-decoration: none;
   }
 
   .site-footer__nav a:hover {
+    color: var(--color-soft);
     text-decoration: underline;
   }
 
   .site-footer__bottom {
     padding-block: 18px 28px;
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid rgba(251, 248, 241, 0.14);
     font-size: 13px;
   }
 {% endstylesheet %}
