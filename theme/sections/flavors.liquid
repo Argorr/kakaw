@@ -1,0 +1,302 @@
+{%- comment -%}
+  Les saveurs : bandeau des bonbons d'une collection (photo, nom, chocolat) qui défile tout seul en boucle, comme un
+  bandeau d'annonce. Il s'arrête au survol ; on le fait glisser à la souris (cliquer-déplacer) ou au doigt.
+  La liste est rendue trois fois pour que la boucle ne montre jamais de vide ; les copies sont masquées aux lecteurs
+  d'écran et sorties de l'ordre de tabulation.
+{%- endcomment -%}
+{%- assign collection = section.settings.collection -%}
+
+{%- capture items -%}
+  {%- if collection.products_count > 0 -%}
+    {%- for product in collection.products limit: 12 -%}
+      <li class="flavors__item">
+        <a class="flavors__link" href="{{ product.url }}" draggable="false">
+          <zoom-media class="flavors__media media">
+            {%- if product.featured_image -%}
+              {{
+                product.featured_image
+                | image_url: width: 600
+                | image_tag: widths: '300, 450, 600', sizes: '(min-width: 861px) 260px, 62vw', loading: 'lazy', draggable: 'false'
+              }}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+            {%- endif -%}
+          </zoom-media>
+          <h3 class="flavors__title">{{ product.title | escape }}</h3>
+          {%- if product.metafields.custom.subtitle != blank -%}
+            <p class="flavors__subtitle">{{ product.metafields.custom.subtitle | escape }}</p>
+          {%- endif -%}
+        </a>
+      </li>
+    {%- endfor -%}
+  {%- else -%}
+    {%- for i in (1..6) -%}
+      <li class="flavors__item">
+        <div class="flavors__media media">{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}</div>
+        <p class="flavors__title">{{ 'products.placeholder_title' | t }}</p>
+      </li>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign hidden_items = items | replace: 'class="flavors__link"', 'class="flavors__link" tabindex="-1"' -%}
+
+<section class="flavors section">
+  <div class="container flavors__head" data-flavors-head>
+    <div>
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="flavors__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.link_label != blank -%}
+      <a class="text-link" href="{{ section.settings.link_url | default: collection.url | default: routes.all_products_collection_url }}">
+        {{- section.settings.link_label | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+
+  <flavors-strip class="flavors__viewport">
+    <div class="flavors__track" data-flavors-track>
+      <ul class="flavors__set" role="list" aria-hidden="true">{{ hidden_items }}</ul>
+      <ul class="flavors__set" role="list">{{ items }}</ul>
+      <ul class="flavors__set" role="list" aria-hidden="true">{{ hidden_items }}</ul>
+    </div>
+  </flavors-strip>
+</section>
+
+{% javascript %}
+  /*
+    Bandeau des saveurs. Le décalage est tenu en JavaScript (nombre à virgule, appliqué en translate3d) :
+    défilement continu, arrêt au survol et au focus, glisser à la souris ou au doigt, boucle sans couture sur la copie
+    du milieu. Pas de défilement automatique si l'utilisateur a demandé moins d'animations.
+  */
+  class FlavorsStrip extends HTMLElement {
+    connectedCallback() {
+      this.track = this.querySelector('[data-flavors-track]');
+      this.sets = this.track ? this.track.querySelectorAll('.flavors__set') : [];
+      if (this.sets.length < 3) return;
+
+      this.speed = 34;
+      this.x = 0;
+      this.hovered = false;
+      this.focused = false;
+      this.visible = true;
+      this.drag = null;
+      this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      this.measure();
+      this.x = this.setWidth - this.inset();
+      this.apply();
+
+      this.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') this.hovered = true; });
+      this.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') this.hovered = false; });
+      // Pause au focus seulement pour la navigation au clavier : un clic de souris donne aussi le focus au lien,
+      // et le bandeau resterait arrêté jusqu'au prochain clic ailleurs.
+      this.addEventListener('focusin', (e) => { this.focused = e.target.matches(':focus-visible'); });
+      this.addEventListener('focusout', () => { this.focused = false; });
+      this.addEventListener('pointerdown', (e) => this.onDown(e));
+      this.addEventListener('pointermove', (e) => this.onMove(e));
+      this.addEventListener('pointerup', (e) => this.onUp(e));
+      this.addEventListener('pointercancel', (e) => this.onUp(e));
+      this.addEventListener('dragstart', (e) => e.preventDefault());
+      // Un glisser ne doit pas ouvrir la fiche du bonbon sur lequel on a lâché.
+      this.addEventListener('click', (e) => {
+        if (this.suppressClick) {
+          e.preventDefault();
+          e.stopPropagation();
+          this.suppressClick = false;
+        }
+      }, true);
+
+      new ResizeObserver(() => {
+        const ratio = this.setWidth ? this.x / this.setWidth : 1;
+        this.measure();
+        this.x = ratio * this.setWidth;
+        this.apply();
+      }).observe(this);
+
+      new IntersectionObserver((entries) => {
+        this.visible = entries[0].isIntersecting;
+      }).observe(this);
+
+      this.last = performance.now();
+      const tick = (now) => {
+        const dt = Math.min((now - this.last) / 1000, 0.1);
+        this.last = now;
+        const paused = this.hovered || this.focused || this.drag || !this.visible || document.hidden || this.reduce.matches;
+        if (!paused) {
+          this.x += this.speed * dt;
+          this.apply();
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    // Marge gauche du contenu de la page, pour que le premier bonbon s'aligne sur le titre au chargement.
+    inset() {
+      const head = this.closest('.flavors')?.querySelector('[data-flavors-head]');
+      if (!head) return 0;
+      return head.getBoundingClientRect().left + parseFloat(getComputedStyle(head).paddingLeft) - this.getBoundingClientRect().left;
+    }
+
+    measure() {
+      this.setWidth = this.sets[1].offsetWidth;
+    }
+
+    apply() {
+      const w = this.setWidth;
+      if (!w) return;
+      while (this.x >= w * 1.5) this.x -= w;
+      while (this.x < w * 0.5) this.x += w;
+      this.track.style.transform = `translate3d(${-this.x}px, 0, 0)`;
+    }
+
+    onDown(e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      this.drag = { id: e.pointerId, startX: e.clientX, startOffset: this.x, moved: false };
+    }
+
+    onMove(e) {
+      if (!this.drag || e.pointerId !== this.drag.id) return;
+      const dx = e.clientX - this.drag.startX;
+      if (!this.drag.moved && Math.abs(dx) > 5) {
+        this.drag.moved = true;
+        this.setPointerCapture(e.pointerId);
+        this.classList.add('is-dragging');
+      }
+      if (this.drag.moved) {
+        this.x = this.drag.startOffset - dx;
+        this.apply();
+      }
+    }
+
+    onUp(e) {
+      if (!this.drag || e.pointerId !== this.drag.id) return;
+      if (this.drag.moved) this.suppressClick = e.type === 'pointerup';
+      if (this.hasPointerCapture(e.pointerId)) this.releasePointerCapture(e.pointerId);
+      // Lâché hors du bandeau : le défilement reprend tout de suite.
+      if (e.pointerType === 'mouse') {
+        const r = this.getBoundingClientRect();
+        this.hovered = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      }
+      this.classList.remove('is-dragging');
+      this.drag = null;
+    }
+  }
+
+  if (!customElements.get('flavors-strip')) customElements.define('flavors-strip', FlavorsStrip);
+{% endjavascript %}
+
+{% stylesheet %}
+  .flavors {
+    background: var(--color-soft);
+    overflow: hidden;
+  }
+
+  .flavors__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px 32px;
+    margin-bottom: 32px;
+  }
+
+  .flavors__heading {
+    max-width: 18ch;
+    font-size: clamp(32px, 3.6vw, 52px);
+    line-height: 1.08;
+  }
+
+  /* Le bandeau occupe toute la largeur de l'écran ; on le saisit pour le faire glisser. */
+  .flavors__viewport {
+    display: block;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .flavors__viewport.is-dragging {
+    cursor: grabbing;
+  }
+
+  .flavors__viewport.is-dragging .flavors__link {
+    pointer-events: none;
+  }
+
+  .flavors__track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .flavors__set {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flavors__item {
+    flex: 0 0 260px;
+    margin-right: 20px;
+  }
+
+  .flavors__link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: inherit;
+  }
+
+  .flavors__media {
+    aspect-ratio: 1;
+  }
+
+  .flavors__media img {
+    -webkit-user-drag: none;
+  }
+
+  .flavors__title {
+    margin: 14px 0 0;
+    font: 400 19px/1.25 var(--font-display);
+  }
+
+  .flavors__link:hover .flavors__title {
+    color: var(--color-deep);
+  }
+
+  .flavors__subtitle {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--color-text-soft);
+  }
+
+  @media (max-width: 860px) {
+    .flavors__item {
+      flex-basis: 62vw;
+      margin-right: 14px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.flavors",
+  "class": "flavors-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "t:labels.collection" },
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow", "default": "Les saveurs" },
+    { "type": "inline_richtext", "id": "heading", "label": "t:labels.heading", "default": "Douze bonbons, douze caractères." },
+    { "type": "text", "id": "link_label", "label": "t:labels.link_label", "default": "Tous les bonbons" },
+    { "type": "url", "id": "link_url", "label": "t:labels.link_url" }
+  ],
+  "presets": [{ "name": "t:names.flavors" }]
+}
+{% endschema %}

@@ -112,6 +112,16 @@
         "button_link": "shopify://products/boite-du-mois"
       }
     },
+    "flavors": {
+      "type": "flavors",
+      "settings": {
+        "collection": "bonbons",
+        "eyebrow": "Les saveurs",
+        "heading": "Douze bonbons, douze caractères.",
+        "link_label": "Tous les bonbons",
+        "link_url": "shopify://collections/bonbons"
+      }
+    },
     "editions": {
       "type": "limited-editions",
       "settings": {
@@ -130,6 +140,7 @@
   "order": [
     "hero",
     "editions",
+    "flavors",
     "best_sellers",
     "box",
     "story",
