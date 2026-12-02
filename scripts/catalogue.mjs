@@ -5,6 +5,9 @@
 //
 // Prérequis : shopify store auth --store <boutique> --scopes write_products,write_files,write_publications,write_inventory,read_locations,write_online_store_navigation
 // Usage : node scripts/catalogue.mjs [--store kakaw-n9vbjmv2.myshopify.com] [--dry-run]
+//         node scripts/catalogue.mjs --photos    (photos des produits seulement)
+//         node scripts/catalogue.mjs --accueil   (images de l'accueil seulement)
+//         node scripts/catalogue.mjs --textes    (descriptions des produits seulement)
 
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync, statSync, mkdtempSync, rmSync } from "node:fs";
@@ -84,6 +87,18 @@ const Q_PRODUCT = `query ProductByHandle($handle: String!) {
 const M_STAGE = `mutation StageUploads($input: [StagedUploadInput!]!) {
   stagedUploadsCreate(input: $input) { stagedTargets { url resourceUrl parameters { name value } } userErrors { field message } }
 }`;
+const Q_PRODUCT_MEDIA = `query ProductMedia($handle: String!) {
+  productByIdentifier(identifier: { handle: $handle }) { id media(first: 10) { nodes { id mediaContentType } } }
+}`;
+const M_FILE_UPDATE = `mutation ReplaceImage($files: [FileUpdateInput!]!) {
+  fileUpdate(files: $files) { files { id fileStatus } userErrors { field message code } }
+}`;
+const Q_PRODUCT_TEXT = `query ProductText($handle: String!) {
+  productByIdentifier(identifier: { handle: $handle }) { id descriptionHtml }
+}`;
+const M_PRODUCT_DESCRIPTION = `mutation UpdateDescription($product: ProductUpdateInput!) {
+  productUpdate(product: $product) { product { id } userErrors { field message } }
+}`;
 const M_PRODUCT_SET = `mutation ProductSet($input: ProductSetInput!, $identifier: ProductSetIdentifiers) {
   productSet(input: $input, identifier: $identifier, synchronous: true) { product { id handle } userErrors { field message code } }
 }`;
@@ -115,7 +130,9 @@ const HOME_IMAGES = {
   // (photo 046) reste dans etat-boutique.json mais n'est plus utilisée.
   hero_ecrin: "photos/accueil-ia/accueil-a-large.jpg",
   hero_ecrin_mobile: "photos/accueil-ia/accueil-a-mobile.jpg",
-  box: "photos/coffrets/063-pralines-en-boite-et-carte-pexels.jpg",
+  // Section « Coffret à composer » : photo IA depuis le 02/12/2026 (l'ancienne clé « box », photo 063 avec une
+  // carte « Thank you », reste dans etat-boutique.json mais n'est plus utilisée).
+  box_ia: "photos/produits-ia/coffret-a-composer.jpg",
   story: "photos/cacao/111-cabosse-jaune-sur-tronc-moussu-unsplash.jpg",
   story_1: "photos/cacao/109-feves-sechees-dans-la-main-unsplash.jpg",
   story_2: "photos/cacao/117-fruits-du-cacaoyer-unsplash.jpg",
@@ -124,7 +141,7 @@ const HOME_IMAGES = {
 const ALT = {
   hero_ecrin: "Écrin ouvert rempli de bonbons de chocolat noir, au lait et blanc, feuille d'or et éclats de pistache",
   hero_ecrin_mobile: "Écrin ouvert rempli de bonbons de chocolat noir, au lait et blanc, feuille d'or et éclats de pistache",
-  box: "Pralines dans une boîte avec une carte",
+  box_ia: "Coffret brun cacao ouvert, bonbons de chocolat rangés dans des caissettes, deux places encore vides",
   story: "Cabosse jaune sur un tronc moussu",
   story_1: "Fèves de cacao séchées dans une main",
   story_2: "Fruits du cacaoyer",
@@ -317,6 +334,55 @@ if (args.includes("--accueil")) {
   try {
     log("Images de la page d'accueil");
     await uploadHomeImages();
+    log("Terminé.");
+  } finally {
+    rmSync(TMP, { recursive: true, force: true });
+  }
+  process.exit(0);
+}
+
+// --photos : remplace seulement la photo des produits dont le chemin a changé dans produits.json depuis le dernier
+// envoi (contenu du fichier remplacé sur place, même média). Ne touche ni aux textes, ni aux prix, ni au stock.
+if (args.includes("--photos")) {
+  try {
+    log("Photos des produits");
+    for (const c of catalogue.collections) {
+      for (const p of c.produits) {
+        if (state.photos[p.handle] === p.photo) continue;
+        const product = gql(Q_PRODUCT_MEDIA, { handle: p.handle }).productByIdentifier;
+        const image = product?.media.nodes.find((m) => m.mediaContentType === "IMAGE");
+        if (!image) {
+          log(`  ${p.handle} : pas de photo dans la boutique, à envoyer avec le script complet`);
+          continue;
+        }
+        const source = await uploadImage(p.photo);
+        check(gql(M_FILE_UPDATE, { files: [{ id: image.id, originalSource: source, alt: p.titre }] }, { mutation: true }).fileUpdate, `photo ${p.handle}`);
+        state.photos[p.handle] = p.photo;
+        saveState();
+        log(`  ${p.titre} : photo remplacée`);
+      }
+    }
+    log("Terminé.");
+  } finally {
+    rmSync(TMP, { recursive: true, force: true });
+  }
+  process.exit(0);
+}
+
+// --textes : met à jour seulement les descriptions qui diffèrent de catalogue/contenu.json.
+if (args.includes("--textes")) {
+  try {
+    log("Descriptions des produits");
+    for (const c of catalogue.collections) {
+      for (const p of c.produits) {
+        const text = contenu.produits[p.handle]?.description;
+        if (!text) continue;
+        const product = gql(Q_PRODUCT_TEXT, { handle: p.handle }).productByIdentifier;
+        if (!product || product.descriptionHtml === toHtml(text)) continue;
+        check(gql(M_PRODUCT_DESCRIPTION, { product: { id: product.id, descriptionHtml: toHtml(text) } }, { mutation: true }).productUpdate, `description ${p.handle}`);
+        log(`  ${p.titre} : description mise à jour`);
+      }
+    }
     log("Terminé.");
   } finally {
     rmSync(TMP, { recursive: true, force: true });

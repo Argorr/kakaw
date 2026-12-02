@@ -149,7 +149,7 @@
       }
     },
     "coffret-a-composer": {
-      "description": "Choisissez vous-même chaque pièce parmi nos douze bonbons : nous les rangeons dans un coffret en kraft, fermé d'un ruban.\nRemise appliquée automatiquement au panier : 5 % pour 9 pièces, 10 % pour 16 pièces.",
+      "description": "Choisissez vous-même chaque pièce parmi nos douze bonbons : nous les rangeons dans un coffret brun cacao, fermé d'un ruban.\nRemise appliquée automatiquement au panier : 5 % pour 9 pièces, 10 % pour 16 pièces.",
       "origine": "Pérou, Équateur et Madagascar",
       "allergenes": [
         "lait",
@@ -188,7 +188,7 @@
       }
     },
     "duo-de-truffes": {
-      "description": "Deux truffes cacao pur dans une petite boîte en kraft, à glisser avec un mot ou à poser à côté du café.\nLe petit cadeau qui fait toujours plaisir.",
+      "description": "Deux truffes cacao pur dans une petite boîte brun cacao, à glisser avec un mot ou à poser à côté du café.\nLe petit cadeau qui fait toujours plaisir.",
       "origine": "Pérou · Piura",
       "allergenes": [
         "lait"
@@ -257,14 +257,14 @@
       }
     },
     "tablette-duo-noir-blanc": {
-      "description": "Une moitié de noir 70 % du Pérou, une moitié de blanc à la vanille, coulées ensemble dans le même moule.\nÀ partager, ou à déguster en alternant les carrés.",
+      "description": "Noir 70 % du Pérou et blanc à la vanille, marbrés ensemble dans le même moule : chaque carré a son propre dessin.\nUn peu d'amertume, un peu de douceur, dans chaque bouchée.",
       "origine": "Pérou et Équateur",
       "allergenes": [
         "lait"
       ],
       "conservation": "tablettes",
       "allergenes_detail": {
-        "lait": "Lait en poudre de la moitié chocolat blanc"
+        "lait": "Lait en poudre du chocolat blanc"
       }
     },
     "chocolat-chaud-ancienne": {

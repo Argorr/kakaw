@@ -130,28 +130,28 @@
             }
           ],
           "note": "Prix avant remise ; la Function applique -5 % / -10 %.",
-          "photo": "photos/coffrets/063-pralines-en-boite-et-carte-pexels.jpg"
+          "photo": "photos/produits-ia/coffret-a-composer.jpg"
         },
         {
           "handle": "coffret-signature",
           "titre": "Coffret Signature",
           "description_courte": "16 pièces choisies par la maison",
           "prix": 32,
-          "photo": "photos/coffrets/057-coffret-de-truffes-assorties-pexels.jpg"
+          "photo": "photos/produits-ia/coffret-signature.jpg"
         },
         {
           "handle": "coffret-decouverte",
           "titre": "Coffret Découverte",
           "description_courte": "9 pièces",
           "prix": 19,
-          "photo": "photos/bonbons/025-chocolats-marbres-sur-plateau-en-bois-pexels.jpg"
+          "photo": "photos/produits-ia/coffret-decouverte.jpg"
         },
         {
           "handle": "duo-de-truffes",
           "titre": "Duo de truffes",
           "description_courte": "Petit cadeau",
           "prix": 6.5,
-          "photo": "photos/coffrets/046-deux-truffes-dans-une-petite-boite-unsplash.jpg"
+          "photo": "photos/produits-ia/duo-de-truffes.jpg"
         }
       ]
     },
@@ -172,7 +172,7 @@
               "prix": 32
             }
           ],
-          "photo": "photos/bonbons/015-truffes-roulees-dans-le-cacao-unsplash.jpg"
+          "photo": "photos/produits-ia/truffes-cacao-pur.jpg"
         },
         {
           "handle": "truffes-enrobees-noir",
@@ -187,7 +187,7 @@
               "prix": 34
             }
           ],
-          "photo": "photos/bonbons/013-boules-de-chocolat-unsplash.jpg"
+          "photo": "photos/produits-ia/truffes-enrobees-noir.jpg"
         }
       ]
     },
@@ -200,35 +200,35 @@
           "titre": "Noir 70 % Pérou",
           "poids_g": 80,
           "prix": 7.9,
-          "photo": "photos/tablettes/082-tablette-sur-table-noire-unsplash.jpg"
+          "photo": "photos/produits-ia/tablette-noir-70-perou.jpg"
         },
         {
           "handle": "tablette-noir-85-equateur",
           "titre": "Noir 85 % Équateur",
           "poids_g": 80,
           "prix": 8.5,
-          "photo": "photos/tablettes/079-tablettes-noires-et-blanches-unsplash.jpg"
+          "photo": "photos/produits-ia/tablette-noir-85-equateur.jpg"
         },
         {
           "handle": "tablette-lait-45-grue",
           "titre": "Lait 45 % et grué de cacao",
           "poids_g": 80,
           "prix": 7.9,
-          "photo": "photos/tablettes/068-tablette-sur-table-blanche-unsplash.jpg"
+          "photo": "photos/produits-ia/tablette-lait-45-grue.jpg"
         },
         {
           "handle": "tablette-blanc-vanille",
           "titre": "Blanc vanille de Madagascar",
           "poids_g": 80,
           "prix": 7.5,
-          "photo": "photos/tablettes/198-tablette-de-chocolat-blanc-sur-assiette-pexels.jpg"
+          "photo": "photos/produits-ia/tablette-blanc-vanille.jpg"
         },
         {
           "handle": "tablette-duo-noir-blanc",
           "titre": "Duo noir et blanc",
           "poids_g": 80,
           "prix": 8.5,
-          "photo": "photos/tablettes/078-chocolat-noir-et-blanc-unsplash.jpg"
+          "photo": "photos/produits-ia/tablette-duo-noir-blanc.jpg"
         }
       ]
     },
@@ -242,14 +242,14 @@
           "description_courte": "Pépites à fondre",
           "poids_g": 250,
           "prix": 12.5,
-          "photo": "photos/boissons/186-tasse-de-chocolat-chaud-unsplash.jpg"
+          "photo": "photos/produits-ia/chocolat-chaud-ancienne.jpg"
         },
         {
           "handle": "grue-de-cacao",
           "titre": "Grué de cacao torréfié",
           "poids_g": 150,
           "prix": 9,
-          "photo": "photos/cacao/127-feves-en-vrac-unsplash.jpg"
+          "photo": "photos/produits-ia/grue-de-cacao.jpg"
         }
       ]
     },
@@ -263,7 +263,7 @@
           "description_courte": "12 bonbons de saison, sans engagement",
           "prix": 24,
           "selling_plan": "mensuel",
-          "photo": "photos/bonbons/020-bonbons-faits-main-demi-coques-pexels.jpg"
+          "photo": "photos/produits-ia/boite-du-mois.jpg"
         }
       ]
     },
