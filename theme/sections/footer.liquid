@@ -35,8 +35,11 @@
     font-size: 14px;
   }
 
-  /* Après un bandeau plein (abonnement), pas de marge : sinon une bande claire reste entre les deux blocs. */
-  body:has(main > .shopify-section:last-child .subscription-banner) .site-footer {
+  /*
+    Pas de marge quand la page finit par la section abonnement : après le bandeau plein, une bande claire resterait
+    entre les deux blocs ; après la version éditoriale, l'espace s'ajouterait à celui de la section.
+  */
+  body:has(main > .shopify-section:last-child :is(.subscription-banner, .subscription-editorial)) .site-footer {
     margin-top: 0;
   }
 

@@ -133,6 +133,9 @@ const HOME_IMAGES = {
   // Section « Coffret à composer » : photo IA depuis le 02/12/2026 (l'ancienne clé « box », photo 063 avec une
   // carte « Thank you », reste dans etat-boutique.json mais n'est plus utilisée).
   box_ia: "photos/produits-ia/coffret-a-composer.jpg",
+  // Abonnement en mise en page éditoriale (idée 2, 02/12/2026) : piste C « la coupe » de l'ouverture.
+  abonnement: "photos/accueil-ia/accueil-c-large.jpg",
+  abonnement_mobile: "photos/accueil-ia/accueil-c-mobile.jpg",
   story: "photos/cacao/111-cabosse-jaune-sur-tronc-moussu-unsplash.jpg",
   story_1: "photos/cacao/109-feves-sechees-dans-la-main-unsplash.jpg",
   story_2: "photos/cacao/117-fruits-du-cacaoyer-unsplash.jpg",
@@ -142,6 +145,8 @@ const ALT = {
   hero_ecrin: "Écrin ouvert rempli de bonbons de chocolat noir, au lait et blanc, feuille d'or et éclats de pistache",
   hero_ecrin_mobile: "Écrin ouvert rempli de bonbons de chocolat noir, au lait et blanc, feuille d'or et éclats de pistache",
   box_ia: "Coffret brun cacao ouvert, bonbons de chocolat rangés dans des caissettes, deux places encore vides",
+  abonnement: "Rangée de bonbons de chocolat, certains coupés en deux : ganache, caramel, pistache, framboise",
+  abonnement_mobile: "Rangée de bonbons de chocolat, certains coupés en deux : ganache, caramel, pistache, framboise",
   story: "Cabosse jaune sur un tronc moussu",
   story_1: "Fèves de cacao séchées dans une main",
   story_2: "Fruits du cacaoyer",

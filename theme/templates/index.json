@@ -102,6 +102,8 @@
     "subscription": {
       "type": "subscription-banner",
       "settings": {
+        "image": "shopify://shop_images/accueil-c-large.jpg",
+        "image_mobile": "shopify://shop_images/accueil-c-mobile.jpg",
         "eyebrow": "Abonnement",
         "heading": "Une boîte surprise chaque mois",
         "text": "Douze bonbons de saison, composés à l'atelier et livrés chez vous.",
