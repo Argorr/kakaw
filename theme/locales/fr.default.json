@@ -34,7 +34,8 @@
     "one_time": "Achat unique",
     "one_time_note": "Une boîte, sans abonnement.",
     "per_month": "/ mois",
-    "save_percent": "−{{ percent }} %"
+    "save_percent": "−{{ percent }} %",
+    "box_pieces": "pièces"
   },
   "allergens": {
     "lait": "Lait",

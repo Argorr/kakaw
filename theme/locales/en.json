@@ -34,7 +34,8 @@
     "one_time": "One-off purchase",
     "one_time_note": "A single box, no subscription.",
     "per_month": "/ month",
-    "save_percent": "Save {{ percent }}%"
+    "save_percent": "Save {{ percent }}%",
+    "box_pieces": "pieces"
   },
   "allergens": {
     "lait": "Milk",

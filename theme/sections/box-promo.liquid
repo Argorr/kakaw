@@ -1,14 +1,88 @@
+{%- comment -%}
+  Coffret à composer : la photo du coffret, et posé dessus un écrin à alvéoles qui se remplit de bonbons un par un
+  quand la section arrive à l'écran. Le nombre d'alvéoles suit la taille choisie (le nombre au début du titre du
+  bloc : « 9 pièces » → 3×3, « 16 pièces » → 4×4). L'écrin est décoratif (aria-hidden) ; sans JS ou avec
+  « réduire les animations », il s'affiche plein.
+{%- endcomment -%}
+{%- liquid
+  assign bonbons = section.settings.bonbons
+  assign default_count = 16
+  assign max_count = 0
+  for block in section.blocks
+    assign n = block.settings.title | split: ' ' | first | plus: 0
+    if n > max_count
+      assign max_count = n
+    endif
+    if forloop.first or block.settings.highlight
+      assign default_count = n
+    endif
+  endfor
+  if max_count == 0
+    assign max_count = 16
+    assign default_count = 16
+  endif
+  if max_count > 36
+    assign max_count = 36
+  endif
+-%}
+
 <section class="box-promo section">
   <div class="container box-promo__grid">
-    <div class="box-promo__media media">
-      {%- if section.settings.image -%}
-        {{
-          section.settings.image
-          | image_url: width: 1200
-          | image_tag: widths: '500, 800, 1200', sizes: '(min-width: 861px) 50vw, 100vw', loading: 'lazy'
-        }}
-      {%- else -%}
-        {{ 'collection-2' | placeholder_svg_tag: 'placeholder' }}
+    <div class="box-promo__visual">
+      <div class="box-promo__media media">
+        {%- if section.settings.image -%}
+          {{
+            section.settings.image
+            | image_url: width: 1200
+            | image_tag: widths: '500, 800, 1200', sizes: '(min-width: 861px) 50vw, 100vw', loading: 'lazy'
+          }}
+        {%- else -%}
+          {{ 'collection-2' | placeholder_svg_tag: 'placeholder' }}
+        {%- endif -%}
+      </div>
+
+      {%- if bonbons.products_count > 0 -%}
+        {%- assign pool = bonbons.products | where: 'featured_image' -%}
+        {%- liquid
+          comment
+            Colonnes : la racine carrée arrondie au-dessus (Liquid n'a pas de racine carrée).
+          endcomment
+          assign default_cols = 6
+          for c in (1..6)
+            assign sq = c | times: c
+            if sq >= default_count
+              assign default_cols = c
+              break
+            endif
+          endfor
+        -%}
+        <box-fill class="box-promo__tray" aria-hidden="true" style="--cols: {{ default_cols }}">
+          <div class="box-promo__cells">
+            {%- for i in (1..max_count) -%}
+              {%- comment -%} Au-delà du nombre de bonbons, on reprend la liste décalée de moitié : pas de rangée identique à la première. {%- endcomment -%}
+              {%- assign idx = forloop.index0 -%}
+              {%- if idx >= pool.size -%}
+                {%- assign half = pool.size | divided_by: 2 -%}
+                {%- assign idx = idx | plus: half -%}
+              {%- endif -%}
+              {%- assign idx = idx | modulo: pool.size -%}
+              {%- assign bonbon = pool[idx] -%}
+              <span class="box-promo__cell is-filled"{% if forloop.index > default_count %} hidden{% endif %}>
+                <span class="box-promo__piece">
+                  {{
+                    bonbon.featured_image
+                    | image_url: width: 400
+                    | image_tag: widths: '200, 300, 400', sizes: '(min-width: 861px) 150px, 40vw', loading: 'lazy', alt: ''
+                  }}
+                </span>
+              </span>
+            {%- endfor -%}
+          </div>
+          <p class="box-promo__count">
+            <span data-filled>{{ default_count }}</span> / <span data-total>{{ default_count }}</span>
+            {{ 'products.box_pieces' | t }}
+          </p>
+        </box-fill>
       {%- endif -%}
     </div>
 
@@ -43,10 +117,12 @@
               if block.settings.highlight
                 assign cta_url = size_url
               endif
+              assign size_count = block.settings.title | split: ' ' | first | plus: 0
             -%}
             <label class="box-promo__size" {{ block.shopify_attributes }}>
               <input
                 type="radio"
+                data-count="{{ size_count }}"
                 class="visually-hidden"
                 name="BoxSize-{{ section.id }}"
                 value="{{ size_url }}"
@@ -80,9 +156,102 @@
     align-items: center;
   }
 
+  .box-promo__visual {
+    position: relative;
+    padding-bottom: 36px;
+  }
+
   .box-promo__media {
     aspect-ratio: 1;
     background: var(--color-bg);
+  }
+
+  .box-promo__visual:has(.box-promo__tray) .box-promo__media {
+    margin-right: 36px;
+  }
+
+  /* L'écrin, posé en bas à droite de la photo et qui la dépasse un peu */
+  .box-promo__tray {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 62%;
+    padding: 20px 20px 12px;
+    border-radius: 16px;
+    background: var(--color-bg);
+    box-shadow: 0 30px 60px -24px rgba(43, 29, 22, 0.55);
+  }
+
+  .box-promo__cells {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 4), 1fr);
+    gap: 10px;
+  }
+
+  .box-promo__cell {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #e6e1d4;
+    box-shadow: inset 0 4px 8px rgba(80, 60, 40, 0.25);
+  }
+
+  .box-promo__cell[hidden] {
+    display: none;
+  }
+
+  .box-promo__cell.is-next {
+    outline: 2px dashed var(--color-accent);
+    outline-offset: -5px;
+  }
+
+  .box-promo__piece {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .box-promo__cell.is-filled .box-promo__piece {
+    opacity: 1;
+  }
+
+  /* Recadrage sur les bonbons, au centre de chaque photo */
+  .box-promo__piece img {
+    position: absolute;
+    left: -97.6%;
+    top: -76.8%;
+    width: 260%;
+    max-width: none;
+    height: 260%;
+    object-fit: cover;
+  }
+
+  .box-promo__count {
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-deep);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .box-promo__cell.is-filled.is-animated .box-promo__piece {
+      animation: box-promo-drop 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    }
+  }
+
+  @keyframes box-promo-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   .box-promo__sizes {
@@ -139,6 +308,24 @@
       grid-template-columns: 1fr;
       gap: 28px;
     }
+
+    .box-promo__visual {
+      padding-bottom: 28px;
+    }
+
+    .box-promo__visual:has(.box-promo__tray) .box-promo__media {
+      margin-right: 0;
+    }
+
+    .box-promo__tray {
+      right: 12px;
+      width: 66%;
+      padding: 14px 14px 8px;
+    }
+
+    .box-promo__cells {
+      gap: 7px;
+    }
   }
 {% endstylesheet %}
 
@@ -148,7 +335,80 @@
     if (!input) return;
     const cta = input.closest('.box-promo__text').querySelector('[data-box-cta]');
     if (cta) cta.href = input.value;
+    const tray = input.closest('.box-promo')?.querySelector('box-fill');
+    const count = parseInt(input.dataset.count, 10);
+    if (tray && count > 0) tray.setCount(count);
   });
+
+  // L'écrin se vide puis se remplit un bonbon à la fois quand il arrive à l'écran (une seule fois), et à chaque
+  // changement de taille. Avec « réduire les animations », il reste plein.
+  class BoxFill extends HTMLElement {
+    connectedCallback() {
+      this.cells = [...this.querySelectorAll('.box-promo__cell')];
+      this.filledEl = this.querySelector('[data-filled]');
+      this.totalEl = this.querySelector('[data-total]');
+      this.count = this.cells.filter((cell) => !cell.hidden).length;
+      this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.seen = false;
+      if (this.reduce) return;
+      this.empty();
+      this.observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          this.observer.disconnect();
+          this.seen = true;
+          this.fill();
+        },
+        { threshold: 0.5 }
+      );
+      this.observer.observe(this);
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      clearInterval(this.timer);
+    }
+
+    setCount(count) {
+      this.count = Math.min(count, this.cells.length);
+      this.style.setProperty('--cols', Math.ceil(Math.sqrt(this.count)));
+      this.cells.forEach((cell, i) => (cell.hidden = i >= this.count));
+      this.totalEl.textContent = this.count;
+      if (this.reduce) {
+        this.filledEl.textContent = this.count;
+        return;
+      }
+      this.empty();
+      if (this.seen) this.fill();
+    }
+
+    empty() {
+      clearInterval(this.timer);
+      this.filled = 0;
+      this.cells.forEach((cell) => cell.classList.remove('is-filled', 'is-animated', 'is-next'));
+      this.update();
+    }
+
+    fill() {
+      clearInterval(this.timer);
+      this.timer = setInterval(() => {
+        const cell = this.cells[this.filled];
+        if (!cell || this.filled >= this.count) return clearInterval(this.timer);
+        cell.classList.remove('is-next');
+        cell.classList.add('is-filled', 'is-animated');
+        this.filled += 1;
+        this.update();
+      }, 160);
+    }
+
+    update() {
+      this.filledEl.textContent = this.filled;
+      const next = this.filled < this.count ? this.cells[this.filled] : null;
+      next?.classList.add('is-next');
+    }
+  }
+
+  if (!customElements.get('box-fill')) customElements.define('box-fill', BoxFill);
 {% endjavascript %}
 
 {% schema %}
@@ -159,6 +419,7 @@
   "max_blocks": 4,
   "settings": [
     { "type": "image_picker", "id": "image", "label": "t:labels.image" },
+    { "type": "collection", "id": "bonbons", "label": "t:labels.box_bonbons", "info": "t:info.box_tray" },
     { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow", "default": "Coffret à composer" },
     {
       "type": "inline_richtext",

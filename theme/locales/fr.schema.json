@@ -86,6 +86,7 @@
     "hero_image_mobile": "Format portrait 4:5. Si vide, l'image principale est recadrée.",
     "end_date": "Format AAAA-MM-JJ. Affiche un compte à rebours jusqu’à la fin de ce jour-là. Vide : pas de compte à rebours.",
     "editions_intro": "Vide : la description de la collection.",
-    "box_product": "Chaque taille mène à la variante du même nom. Sans produit : le lien du bouton."
+    "box_product": "Chaque taille mène à la variante du même nom. Sans produit : le lien du bouton.",
+    "box_tray": "Les bonbons qui remplissent l’écrin posé sur la photo. Vide : pas d’écrin."
   }
 }
