@@ -140,9 +140,9 @@
   },
   "order": [
     "hero",
-    "editions",
     "flavors",
     "best_sellers",
+    "editions",
     "box",
     "story",
     "subscription"
