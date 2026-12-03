@@ -132,5 +132,19 @@
     "add_one": "Ajouter un bonbon {{ title }}",
     "remove_one": "Retirer un bonbon {{ title }}",
     "no_bonbons": "Choisissez la collection des bonbons dans l’éditeur de thème."
+  },
+  "blog": {
+    "all": "Tout",
+    "filter": "Filtrer les articles",
+    "empty": "Aucun article pour l'instant.",
+    "pagination": "Pages du journal",
+    "back": "← {{ blog }}",
+    "time": "Temps",
+    "servings": "Pour",
+    "difficulty": "Difficulté",
+    "ingredients": "Ingrédients",
+    "for": "Pour {{ servings }}",
+    "products_recipe": "Les chocolats de cette recette",
+    "products_article": "Les chocolats de cet article"
   }
 }

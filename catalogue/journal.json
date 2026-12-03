@@ -1,0 +1,85 @@
+{
+  "blog": {
+    "handle": "journal",
+    "title": "Le journal",
+    "ancien_handle": "news"
+  },
+  "auteur": "L'atelier Kakaw",
+  "articles": [
+    {
+      "handle": "chocolat-chaud-a-l-ancienne",
+      "titre": "Chocolat chaud à l'ancienne",
+      "etiquettes": ["Recettes"],
+      "date": "2026-12-02T09:00:00Z",
+      "photo": "photos/boissons/188-chocolat-chaud-sur-planche-en-bois-unsplash.jpg",
+      "alt": "Une tasse de chocolat chaud mousseux posée sur une planche en bois, près d'un plaid",
+      "resume": "Du vrai chocolat fondu dans du lait, pas de poudre : épais, brillant, il nappe la cuillère. Quinze minutes et une casserole suffisent.",
+      "temps": "15 min",
+      "portions": "2 tasses",
+      "difficulte": "Facile",
+      "ingredients": [
+        "50 cl de lait entier",
+        "10 cl de crème liquide entière",
+        "100 g de chocolat noir 70 % Pérou",
+        "1 cuillère à café de sucre (facultatif)",
+        "1 pincée de fleur de sel"
+      ],
+      "produits": ["chocolat-chaud-ancienne", "tablette-noir-70-perou"],
+      "corps": "<p>Le chocolat chaud de nos grands-mères ne connaissait pas la poudre : on faisait fondre du chocolat dans du lait, on fouettait, on attendait qu'il épaississe. C'est toujours la meilleure façon de le faire, et elle tient en cinq gestes.</p><h2>Préparation</h2><ol><li>Hachez finement le chocolat et mettez-le dans un bol.</li><li>Dans une casserole, portez le lait, la crème, le sucre et la fleur de sel à frémissement, sans laisser bouillir.</li><li>Hors du feu, versez un tiers du lait chaud sur le chocolat et mélangez du centre vers les bords jusqu'à obtenir une crème lisse et brillante. Ajoutez le reste du lait en deux fois.</li><li>Reversez le tout dans la casserole et laissez 3 à 4 minutes sur feu doux en fouettant sans arrêt : le chocolat épaissit légèrement et nappe la cuillère.</li><li>Pour la mousse, donnez quelques secondes de mixeur plongeant, puis servez dans des tasses chaudes.</li></ol><blockquote><p><strong>Le secret des salons de thé :</strong> préparez-le la veille et laissez-le reposer une nuit au réfrigérateur. Réchauffé doucement le lendemain, il est encore plus onctueux.</p></blockquote><p>Pas le temps de hacher une tablette ? Notre chocolat chaud à l'ancienne est déjà en copeaux : il fond en une minute.</p>"
+    },
+    {
+      "handle": "truffes-au-cacao-pur",
+      "titre": "Truffes au cacao pur",
+      "etiquettes": ["Recettes"],
+      "date": "2026-11-27T09:00:00Z",
+      "photo": "photos/bonbons/015-truffes-roulees-dans-le-cacao-unsplash.jpg",
+      "alt": "Une pyramide de truffes roulées dans le cacao sur une assiette sombre",
+      "resume": "Une ganache, du cacao en poudre et un peu de patience : la truffe est la plus simple des confiseries, et la plus généreuse à offrir.",
+      "temps": "30 min + 3 h de repos",
+      "portions": "35 truffes environ",
+      "difficulte": "Facile",
+      "ingredients": [
+        "200 g de chocolat noir 70 % Pérou",
+        "15 cl de crème liquide entière",
+        "20 g de beurre doux, à température ambiante",
+        "40 g de cacao amer en poudre, pour l'enrobage"
+      ],
+      "produits": ["truffes-cacao-pur", "tablette-noir-70-perou"],
+      "corps": "<p>Une truffe, c'est une ganache roulée dans le cacao. Tout se joue sur la ganache : bien émulsionnée, elle est lisse et fondante ; trop chauffée ou mélangée trop vite, elle graine. Prenez votre temps sur l'étape 2.</p><h2>Préparation</h2><ol><li>Hachez le chocolat et mettez-le dans un saladier.</li><li>Portez la crème à frémissement. Versez-la en trois fois sur le chocolat en mélangeant à la maryse, par petits cercles du centre vers l'extérieur : la ganache doit devenir lisse et brillante.</li><li>Quand elle est tiède, autour de 35 °C, incorporez le beurre en petits morceaux.</li><li>Filmez au contact et laissez prendre 3 heures dans un endroit frais (16 à 18 °C), ou 1 heure au réfrigérateur.</li><li>Prélevez des portions de 10 g à la cuillère, roulez-les rapidement entre vos paumes, puis dans le cacao.</li></ol><h2>Conservation</h2><p>Une semaine dans une boîte hermétique, au réfrigérateur. Sortez-les 20 minutes avant de servir : froides, elles perdent leur fondant.</p><blockquote><p><strong>Pour varier :</strong> remplacez 2 cl de crème par un café serré, ou laissez infuser une gousse de vanille fendue dans la crème chaude pendant 10 minutes avant de la filtrer.</p></blockquote>"
+    },
+    {
+      "handle": "tablette-maison-aux-fruits-secs",
+      "titre": "Tablette maison aux fruits secs",
+      "etiquettes": ["Recettes"],
+      "date": "2026-11-20T09:00:00Z",
+      "photo": "photos/tablettes/078-chocolat-noir-et-blanc-unsplash.jpg",
+      "alt": "Une pile de morceaux de tablettes au chocolat noir, au lait et blanc garnies de fruits secs",
+      "resume": "Faire sa propre tablette, c'est apprendre le tempérage : le geste qui donne au chocolat son brillant et son craquant. Voici la méthode la plus simple.",
+      "temps": "45 min + 1 h de repos",
+      "portions": "3 tablettes",
+      "difficulte": "Intermédiaire",
+      "ingredients": [
+        "Chocolat :",
+        "300 g de chocolat noir 70 % Pérou (ou lait 45 %)",
+        "Garniture :",
+        "40 g de noisettes",
+        "40 g d'amandes entières",
+        "20 g de pistaches non salées",
+        "20 g de grué de cacao torréfié"
+      ],
+      "produits": ["tablette-noir-70-perou", "grue-de-cacao", "tablette-lait-45-grue"],
+      "corps": "<p>Fondu puis refroidi n'importe comment, le chocolat durcit terne, avec des traces blanches, et se casse mollement. Tempéré, il redevient brillant et craquant. La méthode par ensemencement demande seulement un thermomètre de cuisine et un peu d'attention.</p><h2>Préparation</h2><ol><li>Torréfiez les noisettes et les amandes 10 minutes au four à 160 °C. Laissez refroidir, puis concassez-les grossièrement.</li><li>Hachez le chocolat. Faites fondre les deux tiers (200 g) au bain-marie jusqu'à 50-55 °C.</li><li>Hors du bain-marie, ajoutez le tiers restant et remuez jusqu'à ce que la température descende à 31-32 °C pour un noir (29-30 °C pour un lait). C'est le tempérage.</li><li>Vérifiez : une pointe de couteau trempée dans le chocolat doit durcir en quelques minutes, brillante et sans traces.</li><li>Versez dans trois moules à tablette, ou en rectangle d'un centimètre d'épaisseur sur une plaque couverte de papier cuisson. Tapotez pour chasser les bulles, puis parsemez aussitôt les fruits secs et le grué en appuyant légèrement.</li><li>Laissez cristalliser 1 heure à température ambiante fraîche, sans passer par le réfrigérateur, puis démoulez.</li></ol><blockquote><p><strong>Le test du couteau</strong> remplace le thermomètre si vous n'en avez pas : tant que la pointe reste molle ou ternit, continuez de remuer quelques minutes et recommencez.</p></blockquote><p>Une fois le geste acquis, tout est permis : écorces d'orange confites, sésame grillé, une pincée de fleur de sel.</p>"
+    },
+    {
+      "handle": "deguster-une-tablette-en-cinq-temps",
+      "titre": "Déguster une tablette en cinq temps",
+      "etiquettes": ["Dégustation"],
+      "date": "2026-11-12T09:00:00Z",
+      "photo": "photos/tablettes/082-tablette-sur-table-noire-unsplash.jpg",
+      "alt": "Des carrés de chocolat noir et au lait brisés sur une table sombre",
+      "resume": "On mange souvent une tablette sans la goûter. Cinq gestes simples pour sentir enfin ce qui distingue un 70 % du Pérou d'un 85 % d'Équateur.",
+      "produits": ["tablette-lait-45-grue", "tablette-noir-70-perou", "tablette-noir-85-equateur", "tablette-blanc-vanille"],
+      "corps": "<p>Une dégustation n'a rien de solennel. Il suffit de ralentir : regarder, écouter, sentir, laisser fondre. Les mêmes carrés que vous croquez d'habitude racontent alors bien plus.</p><h2>Avant de commencer</h2><p>Sortez les tablettes du réfrigérateur au moins une heure avant : le chocolat se goûte entre 18 et 20 °C. Prévoyez un verre d'eau plate à température ambiante, et goûtez du plus doux au plus corsé.</p><h2>Les cinq temps</h2><ol><li><strong>Regarder.</strong> Un beau chocolat est brillant et uniforme. Des traces blanches ou grisâtres ne le rendent pas dangereux : il a seulement subi un écart de température.</li><li><strong>Casser.</strong> Écoutez le claquement : net et sec, il signe un chocolat bien tempéré. Un noir casse plus franchement qu'un lait, plus riche en beurre de cacao et en lait.</li><li><strong>Sentir.</strong> Frottez le carré entre vos doigts pour le réchauffer, puis respirez. Fruits rouges, fruits secs, bois, épices : notez la première impression, sans chercher le mot juste.</li><li><strong>Laisser fondre.</strong> Posez le carré sur la langue sans le croquer. Pendant vingt à trente secondes, la texture, puis l'acidité, la douceur et l'amertume apparaissent l'une après l'autre.</li><li><strong>Attendre la finale.</strong> Une fois le carré fondu, comptez combien de temps le goût reste en bouche. Plus il dure, plus le cacao est expressif.</li></ol><h2>Dans quel ordre ?</h2><p>Commencez par le lait 45 %, poursuivez avec le noir 70 % du Pérou, terminez par le noir 85 % d'Équateur. Le blanc à la vanille se goûte à part, ou en dessert. Entre deux tablettes, une gorgée d'eau suffit.</p>"
+    }
+  ]
+}

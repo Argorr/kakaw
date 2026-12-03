@@ -132,5 +132,19 @@
     "add_one": "Add one {{ title }}",
     "remove_one": "Remove one {{ title }}",
     "no_bonbons": "Pick the chocolates collection in the theme editor."
+  },
+  "blog": {
+    "all": "All",
+    "filter": "Filter articles",
+    "empty": "No articles yet.",
+    "pagination": "Journal pages",
+    "back": "← {{ blog }}",
+    "time": "Time",
+    "servings": "Makes",
+    "difficulty": "Difficulty",
+    "ingredients": "Ingredients",
+    "for": "Makes {{ servings }}",
+    "products_recipe": "The chocolate in this recipe",
+    "products_article": "The chocolate in this article"
   }
 }

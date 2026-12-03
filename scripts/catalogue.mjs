@@ -112,7 +112,7 @@ const Q_FILE = `query FileStatus($id: ID!) {
   node(id: $id) { ... on MediaImage { fileStatus image { url } } }
 }`;
 const Q_MENUS = `query Menus {
-  menus(first: 20) { nodes { id handle title } }
+  menus(first: 20) { nodes { id handle title items { title type resourceId url } } }
 }`;
 const M_MENU = `mutation UpdateMenu($id: ID!, $title: String!, $items: [MenuItemUpdateInput!]!) {
   menuUpdate(id: $id, title: $title, items: $items) { menu { id } userErrors { field message } }
@@ -299,12 +299,17 @@ function updateMenus(collectionIds) {
   const main = menus.find((m) => m.handle === "main-menu");
   const footer = menus.find((m) => m.handle === "footer");
   const item = (title, handle) => ({ title, type: "COLLECTION", resourceId: collectionIds[handle] });
+  // Liens ajoutés par scripts/journal.mjs (blog « Journal », lien « Recettes ») : gardés à la fin du menu
+  const extras = (menu) =>
+    menu.items
+      .filter((i) => i.type === "BLOG" || i.type === "HTTP")
+      .map(({ title, type, resourceId, url }) => ({ title, type, ...(resourceId ? { resourceId } : {}), ...(type === "HTTP" ? { url } : {}) }));
   if (main) {
     check(
       gql(M_MENU, {
         id: main.id,
         title: main.title,
-        items: [{ title: "Boutique", type: "CATALOG" }, item("Éditions limitées", "editions-ephemeres"), item("Bonbons", "bonbons"), item("Coffrets", "coffrets"), item("Truffes", "truffes"), item("Tablettes", "tablettes"), item("Épicerie", "epicerie"), item("Abonnement", "abonnement")],
+        items: [{ title: "Boutique", type: "CATALOG" }, item("Éditions limitées", "editions-ephemeres"), item("Bonbons", "bonbons"), item("Coffrets", "coffrets"), item("Truffes", "truffes"), item("Tablettes", "tablettes"), item("Épicerie", "epicerie"), item("Abonnement", "abonnement"), ...extras(main)],
       }, { mutation: true }).menuUpdate,
       "menu principal",
     );
@@ -315,7 +320,7 @@ function updateMenus(collectionIds) {
       gql(M_MENU, {
         id: footer.id,
         title: footer.title,
-        items: [{ title: "Toute la boutique", type: "CATALOG" }, item("Coffrets", "coffrets"), item("Abonnement", "abonnement"), { title: "Recherche", type: "SEARCH" }],
+        items: [{ title: "Toute la boutique", type: "CATALOG" }, item("Coffrets", "coffrets"), item("Abonnement", "abonnement"), { title: "Recherche", type: "SEARCH" }, ...extras(footer)],
       }, { mutation: true }).menuUpdate,
       "menu du pied de page",
     );

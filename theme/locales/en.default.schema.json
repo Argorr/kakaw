@@ -23,7 +23,9 @@
     "main_editions": "Limited editions (page)",
     "main_box_builder": "Box builder",
     "apps": "Apps",
-    "flavors": "Flavours"
+    "flavors": "Flavours",
+    "main_blog": "Journal",
+    "main_article": "Journal article"
   },
   "labels": {
     "fact_1": "Highlight 1",
@@ -75,7 +77,8 @@
     "box_discount_note": "Discount note",
     "apps_margins": "Theme margins",
     "dark_background": "Dark moss green background",
-    "blur_background": "Background: the photo blurred across the full width"
+    "blur_background": "Background: the photo blurred across the full width",
+    "articles_per_page": "Articles per page"
   },
   "info": {
     "link_url": "Empty: the whole shop. Avoid linking to the collection shown, it would be redundant.",

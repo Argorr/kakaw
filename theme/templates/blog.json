@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "eyebrow": "Recettes et dégustation",
+        "intro": "Nos recettes pour cuisiner le chocolat chez vous, et ce qu'on a appris en le goûtant tous les jours.",
+        "articles_per_page": 12
+      }
+    }
+  },
+  "order": ["main"]
+}

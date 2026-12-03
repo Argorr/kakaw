@@ -1,0 +1,332 @@
+{%- comment -%}
+  Un article du journal. Pour une recette, les metafields d'article remplissent :
+  - custom.temps, custom.portions, custom.difficulte : la ligne « en bref » sous le titre ;
+  - custom.ingredients (une ligne par ingrédient ; une ligne qui finit par « : » devient un intertitre) : la carte
+    des ingrédients, à gauche du texte et qui reste visible au défilement sur ordinateur ;
+  - custom.produits : « Les chocolats de cette recette », en cartes produit sous le texte.
+{%- endcomment -%}
+{%- liquid
+  assign mf = article.metafields.custom
+  assign ingredients = mf.ingredients.value | newline_to_br | split: '<br />'
+  assign has_ingredients = false
+  if mf.ingredients != blank
+    assign has_ingredients = true
+  endif
+-%}
+
+<article class="main-article section">
+  <div class="container">
+    <header class="main-article__head">
+      <a class="main-article__back text-link" href="{{ blog.url }}">{{ 'blog.back' | t: blog: blog.title }}</a>
+      {%- if article.tags.size > 0 -%}
+        <p class="eyebrow">
+          <a href="{{ blog.url }}/tagged/{{ article.tags.first | handleize }}">{{ article.tags.first | escape }}</a>
+        </p>
+      {%- endif -%}
+      <h1 class="main-article__title">{{ article.title | escape }}</h1>
+
+      {%- if mf.temps != blank or mf.portions != blank or mf.difficulte != blank -%}
+        <dl class="main-article__facts">
+          {%- if mf.temps != blank -%}
+            <div>
+              <dt>{{ 'blog.time' | t }}</dt>
+              <dd>{{ mf.temps | escape }}</dd>
+            </div>
+          {%- endif -%}
+          {%- if mf.portions != blank -%}
+            <div>
+              <dt>{{ 'blog.servings' | t }}</dt>
+              <dd>{{ mf.portions | escape }}</dd>
+            </div>
+          {%- endif -%}
+          {%- if mf.difficulte != blank -%}
+            <div>
+              <dt>{{ 'blog.difficulty' | t }}</dt>
+              <dd>{{ mf.difficulte | escape }}</dd>
+            </div>
+          {%- endif -%}
+        </dl>
+      {%- else -%}
+        <p class="main-article__date">{{ article.published_at | time_tag: format: 'date' }}</p>
+      {%- endif -%}
+    </header>
+
+    {%- if article.image -%}
+      <div class="main-article__media media">
+        {{
+          article.image
+          | image_url: width: 2000
+          | image_tag: widths: '600, 900, 1200, 1600, 2000', sizes: '(min-width: 1260px) 1200px, 100vw', preload: true
+        }}
+      </div>
+    {%- endif -%}
+
+    <div class="main-article__body{% if has_ingredients %} main-article__body--recipe{% endif %}">
+      {%- if has_ingredients -%}
+        <aside class="main-article__ingredients" aria-labelledby="Ingredients-{{ section.id }}">
+          <h2 id="Ingredients-{{ section.id }}">{{ 'blog.ingredients' | t }}</h2>
+          {%- if mf.portions != blank -%}
+            <p class="main-article__ingredients-for">{{ 'blog.for' | t: servings: mf.portions }}</p>
+          {%- endif -%}
+          <ul role="list">
+            {%- for line in ingredients -%}
+              {%- assign item = line | strip -%}
+              {%- if item == blank -%}{%- continue -%}{%- endif -%}
+              {%- assign last_char = item | slice: -1 -%}
+              {%- if last_char == ':' -%}
+                <li class="main-article__ingredients-group">{{ item | remove_last: ':' | strip | escape }}</li>
+              {%- else -%}
+                <li>{{ item | escape }}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </aside>
+      {%- endif -%}
+
+      <div class="main-article__content rte">{{ article.content }}</div>
+    </div>
+
+    {%- assign products = mf.produits.value -%}
+    {%- if products.size > 0 -%}
+      <section class="main-article__products" aria-labelledby="Products-{{ section.id }}">
+        <h2 id="Products-{{ section.id }}" class="main-article__products-title">
+          {%- if has_ingredients -%}{{ 'blog.products_recipe' | t }}{%- else -%}{{ 'blog.products_article' | t }}{%- endif -%}
+        </h2>
+        <ul class="main-article__products-grid" role="list">
+          {%- for product in products limit: 4 -%}
+            <li>{% render 'product-card', product: product, sizes: '(min-width: 861px) 25vw, 50vw' %}</li>
+          {%- endfor -%}
+        </ul>
+      </section>
+    {%- endif -%}
+  </div>
+</article>
+
+{% stylesheet %}
+  .main-article__head {
+    max-width: 860px;
+    margin-bottom: clamp(24px, 3vw, 40px);
+  }
+
+  .main-article__back {
+    display: inline-block;
+    margin-bottom: 28px;
+    font-size: 15px;
+  }
+
+  .main-article__head .eyebrow a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .main-article__title {
+    font-size: clamp(38px, 5vw, 72px);
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+  }
+
+  .main-article__date {
+    margin-top: 18px;
+    color: var(--color-text-soft);
+  }
+
+  .main-article__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+    margin: 26px 0 0;
+  }
+
+  .main-article__facts div {
+    display: grid;
+    gap: 2px;
+  }
+
+  .main-article__facts dt {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-soft);
+  }
+
+  .main-article__facts dd {
+    margin: 0;
+    font: 400 22px/1.2 var(--font-display);
+  }
+
+  .main-article__media {
+    aspect-ratio: 16 / 9;
+    max-height: 640px;
+    width: 100%;
+  }
+
+  .main-article__body {
+    max-width: 720px;
+    margin: clamp(32px, 4vw, 56px) auto 0;
+  }
+
+  .main-article__body--recipe {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+    max-width: none;
+  }
+
+  .main-article__ingredients {
+    position: sticky;
+    top: 24px;
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--color-soft);
+  }
+
+  .main-article__ingredients h2 {
+    font-size: 28px;
+  }
+
+  .main-article__ingredients-for {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--color-text-soft);
+  }
+
+  .main-article__ingredients ul {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .main-article__ingredients li:not(.main-article__ingredients-group) {
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .main-article__ingredients li:not(.main-article__ingredients-group)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .main-article__ingredients-group {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-deep);
+  }
+
+  /* Texte de l'article */
+  .main-article__content {
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .main-article__content > p:first-child {
+    font-size: 21px;
+    line-height: 1.55;
+  }
+
+  .main-article__content h2 {
+    margin-top: 1.6em;
+    font-size: clamp(26px, 2.6vw, 34px);
+    line-height: 1.15;
+  }
+
+  .main-article__content h3 {
+    margin-top: 1.4em;
+    font-size: 22px;
+  }
+
+  /* Étapes numérotées */
+  .main-article__content ol {
+    counter-reset: step;
+    display: grid;
+    gap: 22px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .main-article__content ol > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 56px;
+  }
+
+  .main-article__content ol > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -2px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--color-deep);
+    color: #fff;
+    font: 400 19px/1 var(--font-display);
+  }
+
+  .main-article__content blockquote {
+    margin: 1.4em 0;
+    padding: 18px 24px;
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-soft);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  .main-article__products {
+    margin-top: clamp(56px, 7vw, 96px);
+    padding-top: clamp(32px, 4vw, 48px);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .main-article__products-title {
+    margin-bottom: 28px;
+    font-size: clamp(28px, 3vw, 40px);
+  }
+
+  .main-article__products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 860px) {
+    .main-article__body--recipe {
+      grid-template-columns: 1fr;
+    }
+
+    .main-article__ingredients {
+      position: static;
+    }
+
+    .main-article__products-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-article__media {
+      aspect-ratio: 4 / 3;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.main_article",
+  "class": "main-article-section"
+}
+{% endschema %}
