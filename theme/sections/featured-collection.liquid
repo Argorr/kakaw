@@ -1,7 +1,7 @@
 {%- assign collection = section.settings.collection -%}
 {%- assign limit = section.settings.products_to_show -%}
 
-<section class="featured-collection section">
+<section class="featured-collection section has-grain">
   <div class="container">
     <div class="featured-collection__head">
       {%- if section.settings.heading != blank -%}
@@ -34,6 +34,11 @@
 </section>
 
 {% stylesheet %}
+  /* Couleur de fond explicite : le grain (has-grain) se fond dans cette couleur */
+  .featured-collection {
+    background-color: var(--color-bg);
+  }
+
   .featured-collection__head {
     display: flex;
     flex-wrap: wrap;
