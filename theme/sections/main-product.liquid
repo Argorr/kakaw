@@ -26,6 +26,13 @@
   endif
 
   comment
+    Édition terminée (dernier jour de vente passé, metafield fin_edition) : plus de bouton d'achat.
+  endcomment
+  capture edition_ended
+    render 'edition-ended', product: product
+  endcapture
+
+  comment
     Éditions numérotées (metafield tirage) : un seul exemplaire par commande.
   endcomment
   assign one_per_order = false
@@ -153,6 +160,13 @@
         </div>
       {%- endif -%}
 
+      {%- if edition_ended == 'ended' -%}
+        <div class="edition-ended" role="status">
+          <p class="edition-ended__title">{{ 'editions.ended_title' | t }}</p>
+          <p>{{ 'editions.ended_text' | t: date: product.metafields.custom.fin_edition.value | date: format: 'date' }}</p>
+          <a class="text-link" href="{{ routes.all_products_collection_url }}">{{ 'editions.ended_link' | t }}</a>
+        </div>
+      {%- else -%}
       {%- form 'product', product, class: 'main-product__form', data-product-form: '' -%}
         {%- if has_options -%}
           {%- for option in product.options_with_values -%}
@@ -305,6 +319,7 @@
         <p class="main-product__error" role="alert" data-add-error data-message="{{ 'products.add_error' | t }}" hidden></p>
         {{ form.errors | default_errors }}
       {%- endform -%}
+      {%- endif -%}
 
       {%- for block in section.blocks -%}
         {%- case block.type -%}
@@ -488,6 +503,20 @@
 
   .edition-serial__mark[data-falcon-call] {
     cursor: default;
+  }
+
+  .edition-ended {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    margin-top: 24px;
+    padding: 22px 24px;
+    border: 1.5px solid currentColor;
+    border-radius: var(--radius);
+  }
+
+  .edition-ended__title {
+    font: 400 26px/1.1 var(--font-display);
   }
 
   .edition-serial {

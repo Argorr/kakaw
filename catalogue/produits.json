@@ -286,7 +286,7 @@
           "poids_g": 100,
           "prix": 19,
           "stock": 300,
-          "ambiance": "alveole",
+          "ambiance": "alveole", "fin_edition": "2026-12-11",
           "photo": "photos/editions-ia/edition-noir-alveoles.jpg"
         },
         {
@@ -296,7 +296,7 @@
           "pieces": 6,
           "prix": 34,
           "stock": 150,
-          "ambiance": "plume",
+          "ambiance": "plume", "fin_edition": "2026-12-11",
           "photo": "photos/editions-ia/edition-plume-sombre.jpg"
         }
       ]

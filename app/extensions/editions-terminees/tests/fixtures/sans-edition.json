@@ -1,0 +1,34 @@
+{
+  "payload": {
+    "export": "cart-validations-generate-run",
+    "target": "cart.validations.generate.run",
+    "input": {
+      "localization": {
+        "language": {
+          "isoCode": "FR"
+        }
+      },
+      "shop": {
+        "localTime": {
+          "date": "2027-01-03"
+        }
+      },
+      "cart": {
+        "lines": [
+          {
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "title": "Framboise",
+                "finEdition": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "operations": []
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "name": "Closed editions",
+  "description": "Blocks checkout for a limited edition once its last day of sale (product metafield custom.fin_edition) has passed"
+}

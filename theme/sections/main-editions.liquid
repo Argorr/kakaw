@@ -28,7 +28,11 @@
   </header>
 
   <ol class="main-editions__list container" role="list">
+    {%- assign shown = 0 -%}
     {%- for product in collection.products -%}
+      {%- capture ended -%}{%- render 'edition-ended', product: product -%}{%- endcapture -%}
+      {%- if ended == 'ended' -%}{%- continue -%}{%- endif -%}
+      {%- assign shown = shown | plus: 1 -%}
       {%- liquid
         assign variant = product.selected_or_first_available_variant
         assign ambiance = product.metafields.custom.ambiance.value
@@ -92,11 +96,12 @@
           </div>
         </div>
       </li>
-    {%- else -%}
+    {%- endfor -%}
+    {%- if shown == 0 -%}
       <li class="main-editions__empty">
         <p>{{ section.settings.empty_text | escape }}</p>
       </li>
-    {%- endfor -%}
+    {%- endif -%}
   </ol>
 </section>
 

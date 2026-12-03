@@ -86,7 +86,10 @@
     "hours": "hours",
     "minutes": "minutes",
     "edition_index": "Edition {{ number }}",
-    "discover": "Discover"
+    "discover": "Discover",
+    "ended_title": "Edition closed",
+    "ended_text": "This edition closed on {{ date }}. As promised, it will never be made again.",
+    "ended_link": "Browse the shop"
   },
   "collections": {
     "product_count": {

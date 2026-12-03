@@ -86,7 +86,10 @@
     "hours": "heures",
     "minutes": "minutes",
     "edition_index": "Édition {{ number }}",
-    "discover": "Découvrir"
+    "discover": "Découvrir",
+    "ended_title": "Édition terminée",
+    "ended_text": "Cette édition s'est achevée le {{ date }}. Comme promis, elle ne sera pas rééditée.",
+    "ended_link": "Découvrir la boutique"
   },
   "collections": {
     "product_count": {

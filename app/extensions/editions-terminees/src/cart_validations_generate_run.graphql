@@ -1,0 +1,27 @@
+query CartValidationsGenerateRunInput {
+  localization {
+    language {
+      isoCode
+    }
+  }
+  shop {
+    localTime {
+      date
+    }
+  }
+  cart {
+    lines {
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          product {
+            title
+            finEdition: metafield(namespace: "custom", key: "fin_edition") {
+              value
+            }
+          }
+        }
+      }
+    }
+  }
+}

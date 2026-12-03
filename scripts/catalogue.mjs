@@ -171,6 +171,8 @@ function metafields(p, collectionHandle) {
   if (collectionHandle === "editions-ephemeres") m.push({ namespace: "custom", key: "badge", type: "single_line_text_field", value: "Édition limitée" });
   if (p.ambiance) m.push({ namespace: "custom", key: "ambiance", type: "single_line_text_field", value: p.ambiance });
   if (p.stock) m.push({ namespace: "custom", key: "tirage", type: "number_integer", value: String(p.stock) });
+  // Dernier jour de vente d'une édition éphémère : le thème masque l'achat après, la Function de l'app bloque le paiement
+  if (p.fin_edition) m.push({ namespace: "custom", key: "fin_edition", type: "date", value: p.fin_edition });
   const c = contenu.produits[p.handle];
   if (c) {
     if (c.origine) m.push({ namespace: "custom", key: "origine", type: "single_line_text_field", value: c.origine });
@@ -209,6 +211,7 @@ function defineMetafields() {
     ["allergenes_detail", "Allergènes : ingrédients", "json"],
     ["ambiance", "Ambiance de la fiche (éditions)", "single_line_text_field"],
     ["tirage", "Tirage (exemplaires)", "number_integer"],
+    ["fin_edition", "Fin de l'édition (dernier jour de vente)", "date"],
     ["allergenes_note", "Allergènes : précision", "single_line_text_field"],
     ["conservation", "Conservation", "multi_line_text_field"],
   ];

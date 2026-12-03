@@ -1,0 +1,4 @@
+{
+  "name": "Éditions terminées",
+  "description": "Bloque le paiement d'une édition éphémère une fois son dernier jour de vente passé (metafield produit custom.fin_edition)"
+}

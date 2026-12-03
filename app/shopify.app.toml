@@ -17,7 +17,8 @@ api_version = "2027-01"
 # write_products + write_purchase_options : créer le plan d'abonnement de « La boîte du mois »
 # (sellingPlanGroupCreate, script scripts/creer-abonnement.graphql). Les scopes *_own_subscription_contracts
 # sont protégés : refusés au déploiement le 01/12/2026 sans demande d'accès approuvée par Shopify.
-scopes = "write_discounts,write_orders,write_products,write_purchase_options"
+# write_validations : activer la règle « Éditions terminées » (Function editions-terminees) par validationCreate.
+scopes = "write_discounts,write_orders,write_products,write_purchase_options,write_validations"
 
 [auth]
 redirect_urls = [ "https://shopify.dev/apps/default-app-home/api/auth" ]

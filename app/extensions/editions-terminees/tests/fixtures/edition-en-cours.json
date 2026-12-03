@@ -1,0 +1,45 @@
+{
+  "payload": {
+    "export": "cart-validations-generate-run",
+    "target": "cart.validations.generate.run",
+    "input": {
+      "localization": {
+        "language": {
+          "isoCode": "FR"
+        }
+      },
+      "shop": {
+        "localTime": {
+          "date": "2026-12-11"
+        }
+      },
+      "cart": {
+        "lines": [
+          {
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "title": "Plume de cacao",
+                "finEdition": {
+                  "value": "2026-12-11"
+                }
+              }
+            }
+          },
+          {
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "title": "Framboise",
+                "finEdition": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "operations": []
+    }
+  }
+}

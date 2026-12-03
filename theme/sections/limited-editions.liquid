@@ -1,5 +1,18 @@
 {%- assign collection = section.settings.collection -%}
+{%- comment -%} Éditions encore en vente (dernier jour pas passé, voir snippets/edition-ended.liquid) {%- endcomment -%}
+{%- liquid
+  assign live_count = 0
+  for product in collection.products limit: 2
+    capture ended
+      render 'edition-ended', product: product
+    endcapture
+    if ended != 'ended'
+      assign live_count = live_count | plus: 1
+    endif
+  endfor
+-%}
 
+{%- if collection.products_count == 0 or live_count > 0 -%}
 <section class="limited-editions">
   <div class="container limited-editions__inner">
     <header class="limited-editions__head">
@@ -19,6 +32,8 @@
     <ul class="limited-editions__grid" role="list">
       {%- if collection.products_count > 0 -%}
         {%- for product in collection.products limit: 2 -%}
+          {%- capture ended -%}{%- render 'edition-ended', product: product -%}{%- endcapture -%}
+          {%- if ended == 'ended' -%}{%- continue -%}{%- endif -%}
           {%- liquid
             assign variant = product.selected_or_first_available_variant
             assign ambiance = product.metafields.custom.ambiance.value
@@ -105,6 +120,7 @@
     </footer>
   </div>
 </section>
+{%- endif -%}
 
 {% stylesheet %}
   .limited-editions {

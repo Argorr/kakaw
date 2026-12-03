@@ -1,0 +1,16 @@
+{% doc %}
+  Écrit « ended » si le produit est une édition dont le dernier jour de vente (metafield custom.fin_edition,
+  type date) est passé, rien sinon. Date du jour à l'heure de la boutique. À lire avec capture :
+
+  @param {product} product - Le produit à tester
+
+  @example
+  {% capture ended %}{% render 'edition-ended', product: product %}{% endcapture %}
+  {% if ended == 'ended' %}…{% endif %}
+{% enddoc %}
+{%- assign fin = product.metafields.custom.fin_edition.value -%}
+{%- if fin != blank -%}
+  {%- assign today = 'now' | date: '%Y%m%d' | plus: 0 -%}
+  {%- assign last_day = fin | date: '%Y%m%d' | plus: 0 -%}
+  {%- if today > last_day -%}ended{%- endif -%}
+{%- endif -%}
