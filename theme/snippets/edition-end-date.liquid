@@ -1,0 +1,28 @@
+{% doc %}
+  Écrit la date de fin (AAAA-MM-JJ) la plus proche parmi les éditions encore en vente d'une collection, lue dans
+  le metafield produit custom.fin_edition, ou rien. Sert au compte à rebours : une seule date à régler, sur les
+  produits (admin ou node scripts/editions.mjs <date>). À lire avec capture :
+
+  @param {collection} collection - La collection des éditions
+
+  @example
+  {% capture end_date %}{% render 'edition-end-date', collection: collection %}{% endcapture %}
+{% enddoc %}
+{%- liquid
+  assign today = 'now' | date: '%Y%m%d' | plus: 0
+  assign best = 0
+  for product in collection.products limit: 20
+    assign fin = product.metafields.custom.fin_edition.value
+    if fin == blank
+      continue
+    endif
+    assign day = fin | date: '%Y%m%d' | plus: 0
+    if day >= today
+      if best == 0 or day < best
+        assign best = day
+        assign best_text = fin | date: '%Y-%m-%d'
+      endif
+    endif
+  endfor
+-%}
+{%- if best > 0 -%}{{ best_text }}{%- endif -%}

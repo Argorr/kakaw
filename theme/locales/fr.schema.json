@@ -89,7 +89,7 @@
     "heading_em": "Les mots en italique s'affichent en vert profond.",
     "hero_image": "Photo plein écran, format paysage 16:9, au moins 2 400 px de large.",
     "hero_image_mobile": "Format portrait 4:5. Si vide, l'image principale est recadrée.",
-    "end_date": "Format AAAA-MM-JJ. Affiche un compte à rebours jusqu’à la fin de ce jour-là. Vide : pas de compte à rebours.",
+    "end_date": "Laisser vide (conseillé) : le compte à rebours suit le champ « Fin de l'édition » des produits. Sinon, une date AAAA-MM-JJ qui le remplace pour cette section.",
     "editions_intro": "Vide : la description de la collection.",
     "box_product": "Chaque taille mène à la variante du même nom. Sans produit : le lien du bouton.",
     "box_tray": "Les bonbons qui remplissent l’écrin posé sur la photo. Vide : pas d’écrin."

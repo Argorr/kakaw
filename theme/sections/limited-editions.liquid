@@ -6,6 +6,7 @@
     capture ended
       render 'edition-ended', product: product
     endcapture
+    assign ended = ended | strip
     if ended != 'ended'
       assign live_count = live_count | plus: 1
     endif
@@ -26,13 +27,15 @@
         <p class="limited-editions__text">{{ section.settings.text | escape }}</p>
       {%- endif -%}
 
-      {% render 'countdown', end_date: section.settings.end_date %}
+      {%- capture end_date -%}{%- render 'edition-end-date', collection: collection -%}{%- endcapture -%}{%- assign end_date = end_date | strip -%}
+      {%- assign end_date = section.settings.end_date | default: end_date -%}
+      {% render 'countdown', end_date: end_date %}
     </header>
 
     <ul class="limited-editions__grid" role="list">
       {%- if collection.products_count > 0 -%}
         {%- for product in collection.products limit: 2 -%}
-          {%- capture ended -%}{%- render 'edition-ended', product: product -%}{%- endcapture -%}
+          {%- capture ended -%}{%- render 'edition-ended', product: product -%}{%- endcapture -%}{%- assign ended = ended | strip -%}
           {%- if ended == 'ended' -%}{%- continue -%}{%- endif -%}
           {%- liquid
             assign variant = product.selected_or_first_available_variant

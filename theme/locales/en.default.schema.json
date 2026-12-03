@@ -89,7 +89,7 @@
     "heading_em": "Words in italics are shown in deep green.",
     "hero_image": "Full-screen photo, 16:9 landscape, at least 2,400 px wide.",
     "hero_image_mobile": "4:5 portrait. If empty, the main image is cropped.",
-    "end_date": "Format YYYY-MM-DD. Shows a countdown to the end of that day. Empty: no countdown.",
+    "end_date": "Leave empty (recommended): the countdown follows the products' \"Edition end\" field. Otherwise a YYYY-MM-DD date that overrides it for this section.",
     "editions_intro": "Empty: the collection description.",
     "box_product": "Each size links to the variant with the same name. Without a product: the button link.",
     "box_tray": "The chocolates that fill the tray placed on the photo. Empty: no tray."

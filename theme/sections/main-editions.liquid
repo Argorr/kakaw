@@ -15,7 +15,9 @@
     {%- endif -%}
 
     <div class="main-editions__band">
-      {% render 'countdown', end_date: section.settings.end_date, modifier: 'inline' %}
+      {%- capture end_date -%}{%- render 'edition-end-date', collection: collection -%}{%- endcapture -%}{%- assign end_date = end_date | strip -%}
+      {%- assign end_date = section.settings.end_date | default: end_date -%}
+      {% render 'countdown', end_date: end_date, modifier: 'inline' %}
       <ul class="main-editions__facts" role="list">
         {%- for i in (1..3) -%}
           {%- assign fact_key = 'fact_' | append: i -%}
@@ -30,7 +32,7 @@
   <ol class="main-editions__list container" role="list">
     {%- assign shown = 0 -%}
     {%- for product in collection.products -%}
-      {%- capture ended -%}{%- render 'edition-ended', product: product -%}{%- endcapture -%}
+      {%- capture ended -%}{%- render 'edition-ended', product: product -%}{%- endcapture -%}{%- assign ended = ended | strip -%}
       {%- if ended == 'ended' -%}{%- continue -%}{%- endif -%}
       {%- assign shown = shown | plus: 1 -%}
       {%- liquid
