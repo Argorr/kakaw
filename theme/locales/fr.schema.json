@@ -25,7 +25,8 @@
     "apps": "Applications",
     "flavors": "Les saveurs",
     "main_blog": "Journal",
-    "main_article": "Article du journal"
+    "main_article": "Article du journal",
+    "main_search": "Recherche"
   },
   "labels": {
     "fact_1": "Point fort 1",
@@ -78,7 +79,8 @@
     "apps_margins": "Marges du thème",
     "dark_background": "Fond vert mousse sombre",
     "blur_background": "Fond : la photo floutée sur toute la largeur",
-    "articles_per_page": "Articles par page"
+    "articles_per_page": "Articles par page",
+    "search_suggestions": "Menu des raccourcis (sans résultat)"
   },
   "info": {
     "link_url": "Vide : toute la boutique. Ne pointez pas vers la collection affichée, ce serait redondant.",

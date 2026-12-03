@@ -1,0 +1,107 @@
+{%- comment -%}
+  Suggestions pendant la frappe (recherche de l'en-tête). Chargée par le script de l'en-tête via
+  /search/suggest?section_id=predictive-search ; jamais placée dans un modèle.
+{%- endcomment -%}
+{%- if predictive_search.performed -%}
+  {%- assign res = predictive_search.resources -%}
+  {%- assign total = res.products.size | plus: res.articles.size | plus: res.collections.size -%}
+  <div class="predictive" data-predictive-results>
+    {%- if total == 0 -%}
+      <p class="predictive__empty">{{ 'search.no_results' | t: terms: predictive_search.terms }}</p>
+    {%- else -%}
+      {%- if res.products.size > 0 -%}
+        <p class="predictive__label">{{ 'search.products' | t }}</p>
+        <ul class="predictive__list" role="list">
+          {%- for product in res.products limit: 5 -%}
+            <li>
+              <a class="predictive__item" href="{{ product.url }}">
+                <span class="predictive__media media">
+                  {%- if product.featured_image -%}
+                    {{ product.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}
+                  {%- endif -%}
+                </span>
+                <span class="predictive__name">{{ product.title | escape }}</span>
+                <span class="predictive__price">{{ product.price | money }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if res.collections.size > 0 or res.articles.size > 0 -%}
+        <p class="predictive__label">{{ 'search.content' | t }}</p>
+        <ul class="predictive__list" role="list">
+          {%- for collection in res.collections limit: 3 -%}
+            <li><a class="predictive__item predictive__item--text" href="{{ collection.url }}">{{ collection.title | escape }}</a></li>
+          {%- endfor -%}
+          {%- for article in res.articles limit: 3 -%}
+            <li><a class="predictive__item predictive__item--text" href="{{ article.url }}">{{ article.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- endif -%}
+    <a class="predictive__all text-link" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options%5Bprefix%5D=last&type=product%2Carticle%2Cpage">
+      {{- 'search.see_all' | t: terms: predictive_search.terms -}}
+    </a>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .predictive {
+    margin-top: 18px;
+  }
+
+  .predictive__label {
+    margin: 14px 0 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-soft);
+  }
+
+  .predictive__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .predictive__item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 10px;
+    margin-inline: -10px;
+    border-radius: var(--radius-small);
+    text-decoration: none;
+    color: var(--color-text);
+  }
+
+  .predictive__item:hover,
+  .predictive__item:focus-visible {
+    background: var(--color-soft);
+  }
+
+  .predictive__media {
+    flex: 0 0 48px;
+    height: 48px;
+  }
+
+  .predictive__name {
+    flex: 1;
+    font-weight: 500;
+  }
+
+  .predictive__price {
+    color: var(--color-text-soft);
+    font-size: 14px;
+  }
+
+  .predictive__empty {
+    color: var(--color-text-soft);
+  }
+
+  .predictive__all {
+    display: inline-block;
+    margin-top: 16px;
+  }
+{% endstylesheet %}

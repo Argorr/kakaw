@@ -47,6 +47,36 @@
       </nav>
     {%- endif -%}
 
+    <header-search class="header-search">
+      <a class="header-search__toggle" href="{{ routes.search_url }}" aria-expanded="false" aria-controls="HeaderSearch">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="visually-hidden">{{ 'search.title' | t }}</span>
+      </a>
+      <div class="header-search__panel" id="HeaderSearch" hidden>
+        <div class="container">
+          <form class="search-form header-search__form" action="{{ routes.search_url }}" method="get" role="search">
+            <label class="visually-hidden" for="HeaderSearchInput">{{ 'search.label' | t }}</label>
+            <input
+              id="HeaderSearchInput"
+              class="search-form__input"
+              type="search"
+              name="q"
+              placeholder="{{ 'search.placeholder' | t }}"
+              autocomplete="off"
+              aria-controls="HeaderSearchResults"
+            >
+            <input type="hidden" name="options[prefix]" value="last">
+            <input type="hidden" name="type" value="product,article,page">
+            <button class="btn btn--primary" type="submit">{{ 'search.submit' | t }}</button>
+          </form>
+          <div id="HeaderSearchResults" class="header-search__results" aria-live="polite"></div>
+        </div>
+      </div>
+    </header-search>
+
     <a class="site-header__cart" href="{{ routes.cart_url }}">
       <span>{{ 'general.cart' | t }}</span>
       <span class="site-header__count" aria-hidden="true" data-cart-count>{{ cart.item_count }}</span>
@@ -112,11 +142,53 @@
     text-underline-offset: 6px;
   }
 
+  /* Recherche : la loupe ouvre une barre sous l'en-tête, avec les suggestions pendant la frappe */
+  .site-header {
+    position: relative;
+    z-index: 30;
+  }
+
+  .header-search {
+    margin-left: auto;
+  }
+
+  .header-search__toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--color-text);
+  }
+
+  .header-search__toggle:hover,
+  .header-search__toggle[aria-expanded='true'] {
+    color: var(--color-deep);
+  }
+
+  .header-search__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    padding-block: 20px 28px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+    box-shadow: 0 24px 40px -24px rgba(43, 29, 22, 0.35);
+  }
+
+  .header-search__form {
+    max-width: 760px;
+    margin-top: 0;
+  }
+
+  .header-search__results {
+    max-width: 760px;
+  }
+
   .site-header__cart {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin-left: auto;
     font-size: 15px;
     font-weight: 500;
     text-decoration: none;
@@ -221,6 +293,74 @@
     const label = document.querySelector('[data-cart-count-label]');
     if (label) label.textContent = (count === 1 ? label.dataset.one : label.dataset.other).replace('[count]', count);
   });
+
+  // Recherche de l'en-tête : la loupe (un lien vers /search sans JS) ouvre la barre ; à partir de deux lettres,
+  // les suggestions viennent de /search/suggest rendu par la section predictive-search. Échap ou un clic dehors
+  // referme et rend le focus à la loupe.
+  class HeaderSearch extends HTMLElement {
+    connectedCallback() {
+      this.toggle = this.querySelector('.header-search__toggle');
+      this.panel = this.querySelector('.header-search__panel');
+      this.input = this.querySelector('input[type="search"]');
+      this.results = this.querySelector('.header-search__results');
+      this.toggle.addEventListener('click', (event) => {
+        event.preventDefault();
+        this.panel.hidden ? this.open() : this.close();
+      });
+      this.input.addEventListener('input', () => {
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => this.suggest(), 220);
+      });
+      this.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !this.panel.hidden) this.close(true);
+      });
+      document.addEventListener('click', (event) => {
+        if (!this.panel.hidden && !this.contains(event.target)) this.close();
+      });
+    }
+
+    open() {
+      this.panel.hidden = false;
+      this.toggle.setAttribute('aria-expanded', 'true');
+      this.input.focus();
+    }
+
+    close(restoreFocus = false) {
+      this.panel.hidden = true;
+      this.toggle.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) this.toggle.focus();
+    }
+
+    async suggest() {
+      const terms = this.input.value.trim();
+      this.controller?.abort();
+      if (terms.length < 2) {
+        this.results.innerHTML = '';
+        return;
+      }
+      this.controller = new AbortController();
+      const params = new URLSearchParams({
+        q: terms,
+        section_id: 'predictive-search',
+        'resources[type]': 'product,collection,article',
+        'resources[limit]': '6',
+        'resources[options][fields]': 'title,product_type,variants.title,tag,body',
+      });
+      try {
+        const response = await fetch(`${window.Shopify?.routes?.root || '/'}search/suggest?${params}`, {
+          signal: this.controller.signal,
+        });
+        if (!response.ok) return;
+        const html = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const block = html.querySelector('[data-predictive-results]');
+        this.results.innerHTML = block ? block.outerHTML : '';
+      } catch (error) {
+        if (error.name !== 'AbortError') this.results.innerHTML = '';
+      }
+    }
+  }
+
+  if (!customElements.get('header-search')) customElements.define('header-search', HeaderSearch);
 {% endjavascript %}
 
 {% schema %}

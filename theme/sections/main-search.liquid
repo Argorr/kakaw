@@ -1,0 +1,231 @@
+{%- comment -%}
+  Page de recherche : formulaire, puis les produits en cartes et les articles ou pages en liste.
+  Sans recherche ou sans résultat : quelques raccourcis vers la boutique.
+{%- endcomment -%}
+<section class="main-search section">
+  <div class="container">
+    <header class="main-search__head">
+      <h1 class="main-search__title">{{ 'search.title' | t }}</h1>
+      <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
+        <label class="visually-hidden" for="Search-{{ section.id }}">{{ 'search.label' | t }}</label>
+        <input
+          id="Search-{{ section.id }}"
+          class="search-form__input"
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'search.placeholder' | t }}"
+          autocomplete="off"
+        >
+        <input type="hidden" name="options[prefix]" value="last">
+        <input type="hidden" name="type" value="product,article,page">
+        <button class="btn btn--primary" type="submit">{{ 'search.submit' | t }}</button>
+      </form>
+    </header>
+
+    {%- if search.performed -%}
+      {%- paginate search.results by 24 -%}
+        <p class="main-search__count" role="status">
+          {{ 'search.results_count' | t: count: search.results_count, terms: search.terms }}
+        </p>
+
+        {%- if search.results_count > 0 -%}
+          {%- assign products = search.results | where: 'object_type', 'product' -%}
+          {%- assign others = search.results | where: 'object_type', 'article' -%}
+          {%- assign pages = search.results | where: 'object_type', 'page' -%}
+          {%- assign others = others | concat: pages -%}
+
+          {%- if products.size > 0 -%}
+            <h2 class="main-search__group">{{ 'search.products' | t }}</h2>
+            <ul class="main-search__products" role="list">
+              {%- for product in products -%}
+                <li>{% render 'product-card', product: product %}</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          {%- if others.size > 0 -%}
+            <h2 class="main-search__group">{{ 'search.content' | t }}</h2>
+            <ul class="main-search__content" role="list">
+              {%- for item in others -%}
+                <li>
+                  <a class="search-row" href="{{ item.url }}">
+                    {%- if item.image -%}
+                      <span class="search-row__media media">
+                        {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', sizes: '120px', widths: '120, 240' }}
+                      </span>
+                    {%- endif -%}
+                    <span class="search-row__text">
+                      <span class="eyebrow">
+                        {%- if item.object_type == 'article' -%}{{ item.blog.title | escape }}{%- else -%}{{ 'search.page' | t }}{%- endif -%}
+                      </span>
+                      <span class="search-row__title">{{ item.title | escape }}</span>
+                      {%- assign summary = item.excerpt | default: item.content | strip_html | truncatewords: 24 -%}
+                      {%- if summary != blank -%}
+                        <span class="search-row__excerpt">{{ summary }}</span>
+                      {%- endif -%}
+                    </span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="pagination" aria-label="{{ 'search.pagination' | t }}">
+            {%- if paginate.previous -%}
+              <a class="btn btn--ghost" href="{{ paginate.previous.url }}">{{ 'collections.previous' | t }}</a>
+            {%- endif -%}
+            <span>{{ 'collections.page' | t: current: paginate.current_page, total: paginate.pages }}</span>
+            {%- if paginate.next -%}
+              <a class="btn btn--ghost" href="{{ paginate.next.url }}">{{ 'collections.next' | t }}</a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+
+    {%- if search.performed == false or search.results_count == 0 -%}
+      {%- assign menu = section.settings.suggestions -%}
+      {%- if menu.links.size > 0 -%}
+        <div class="main-search__suggestions">
+          <p>{{ 'search.suggestions' | t }}</p>
+          <ul role="list">
+            {%- for link in menu.links -%}
+              <li><a class="main-search__chip" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .main-search__head {
+    max-width: 760px;
+  }
+
+  .main-search__title {
+    font-size: clamp(40px, 5.4vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+
+  .main-search__count {
+    margin-top: 28px;
+    color: var(--color-text-soft);
+  }
+
+  .main-search__group {
+    margin: clamp(32px, 4vw, 48px) 0 20px;
+    font-size: clamp(26px, 2.6vw, 34px);
+  }
+
+  .main-search__products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 36px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .main-search__content {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .search-row {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--color-border);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .search-row__media {
+    flex: 0 0 120px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .search-row__text {
+    display: grid;
+    gap: 4px;
+  }
+
+  .search-row__text .eyebrow {
+    margin: 0;
+  }
+
+  .search-row__title {
+    font: 400 22px/1.2 var(--font-display);
+  }
+
+  .search-row:hover .search-row__title {
+    color: var(--color-deep);
+  }
+
+  .search-row__excerpt {
+    color: var(--color-text-soft);
+  }
+
+  .main-search__suggestions {
+    margin-top: 36px;
+  }
+
+  .main-search__suggestions ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .main-search__chip {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1.5px solid var(--color-border);
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .main-search__chip:hover {
+    border-color: var(--color-accent);
+  }
+
+  @media (max-width: 1000px) {
+    .main-search__products {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .main-search__products {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px 14px;
+    }
+
+    .search-row__media {
+      flex-basis: 88px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.main_search",
+  "class": "main-search-section",
+  "settings": [
+    { "type": "link_list", "id": "suggestions", "label": "t:labels.search_suggestions", "default": "main-menu" }
+  ]
+}
+{% endschema %}

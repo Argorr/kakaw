@@ -146,5 +146,22 @@
     "for": "Pour {{ servings }}",
     "products_recipe": "Les chocolats de cette recette",
     "products_article": "Les chocolats de cet article"
+  },
+  "search": {
+    "title": "Recherche",
+    "label": "Rechercher dans la boutique",
+    "placeholder": "Un bonbon, une tablette, une recette…",
+    "submit": "Rechercher",
+    "results_count": {
+      "one": "{{ count }} résultat pour « {{ terms }} »",
+      "other": "{{ count }} résultats pour « {{ terms }} »"
+    },
+    "products": "Produits",
+    "content": "Collections et journal",
+    "page": "Page",
+    "pagination": "Pages de résultats",
+    "suggestions": "Ou parcourez la boutique :",
+    "no_results": "Rien pour « {{ terms }} ».",
+    "see_all": "Voir tous les résultats pour « {{ terms }} »"
   }
 }

@@ -25,7 +25,8 @@
     "apps": "Apps",
     "flavors": "Flavours",
     "main_blog": "Journal",
-    "main_article": "Journal article"
+    "main_article": "Journal article",
+    "main_search": "Search"
   },
   "labels": {
     "fact_1": "Highlight 1",
@@ -78,7 +79,8 @@
     "apps_margins": "Theme margins",
     "dark_background": "Dark moss green background",
     "blur_background": "Background: the photo blurred across the full width",
-    "articles_per_page": "Articles per page"
+    "articles_per_page": "Articles per page",
+    "search_suggestions": "Shortcut menu (no results)"
   },
   "info": {
     "link_url": "Empty: the whole shop. Avoid linking to the collection shown, it would be redundant.",

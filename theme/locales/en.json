@@ -146,5 +146,22 @@
     "for": "Makes {{ servings }}",
     "products_recipe": "The chocolate in this recipe",
     "products_article": "The chocolate in this article"
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search the shop",
+    "placeholder": "A chocolate, a bar, a recipe…",
+    "submit": "Search",
+    "results_count": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    },
+    "products": "Products",
+    "content": "Collections and journal",
+    "page": "Page",
+    "pagination": "Result pages",
+    "suggestions": "Or browse the shop:",
+    "no_results": "Nothing for “{{ terms }}”.",
+    "see_all": "See all results for “{{ terms }}”"
   }
 }
