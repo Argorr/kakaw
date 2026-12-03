@@ -64,45 +64,7 @@
                 assign is_feature = true
               endif
             -%}
-            <li class="article-card{% if is_feature %} article-card--feature{% endif %}">
-              <a class="article-card__link" href="{{ article.url }}">
-                <zoom-media class="article-card__media media">
-                  {%- if article.image -%}
-                    {%- if is_feature -%}
-                      {%- assign image_sizes = '(min-width: 861px) 58vw, 100vw' -%}
-                    {%- else -%}
-                      {%- assign image_sizes = '(min-width: 861px) 33vw, 100vw' -%}
-                    {%- endif -%}
-                    {{
-                      article.image
-                      | image_url: width: 1400
-                      | image_tag: widths: '400, 700, 1000, 1400', sizes: image_sizes, loading: 'lazy'
-                    }}
-                  {%- else -%}
-                    {{ 'image' | placeholder_svg_tag: 'placeholder' }}
-                  {%- endif -%}
-                </zoom-media>
-                <div class="article-card__text">
-                  {%- if article.tags.size > 0 -%}
-                    <p class="eyebrow">{{ article.tags.first | escape }}</p>
-                  {%- endif -%}
-                  <h2 class="article-card__title">{{ article.title | escape }}</h2>
-                  {%- if article.excerpt != blank -%}
-                    <p class="article-card__excerpt">{{ article.excerpt | strip_html | truncatewords: 30 }}</p>
-                  {%- endif -%}
-                  <p class="article-card__meta">
-                    {%- if article.metafields.custom.temps != blank -%}
-                      <span>{{ article.metafields.custom.temps | escape }}</span>
-                      {%- if article.metafields.custom.difficulte != blank -%}
-                        <span>{{ article.metafields.custom.difficulte | escape }}</span>
-                      {%- endif -%}
-                    {%- else -%}
-                      <span>{{ article.published_at | time_tag: format: 'date' }}</span>
-                    {%- endif -%}
-                  </p>
-                </div>
-              </a>
-            </li>
+            {%- render 'article-card', article: article, feature: is_feature, heading_tag: 'h2' -%}
           {%- endfor -%}
         </ul>
       {%- endif -%}
@@ -178,75 +140,6 @@
     list-style: none;
   }
 
-  .article-card__link {
-    display: grid;
-    align-content: start;
-    gap: 16px;
-    height: 100%;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .article-card__media {
-    aspect-ratio: 4 / 3;
-  }
-
-  .article-card__text {
-    display: grid;
-    align-content: start;
-    gap: 8px;
-  }
-
-  .article-card__text .eyebrow {
-    margin: 0;
-  }
-
-  .article-card__title {
-    font-size: clamp(22px, 2vw, 28px);
-    line-height: 1.15;
-  }
-
-  .article-card__link:hover .article-card__title {
-    color: var(--color-deep);
-  }
-
-  .article-card__excerpt {
-    color: var(--color-text-soft);
-  }
-
-  .article-card__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 16px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-deep);
-  }
-
-  /* Le plus récent, en grand sur toute la largeur */
-  .article-card--feature {
-    grid-column: 1 / -1;
-  }
-
-  .article-card--feature .article-card__link {
-    grid-template-columns: 7fr 5fr;
-    align-items: center;
-    gap: clamp(24px, 4vw, 56px);
-  }
-
-  .article-card--feature .article-card__media {
-    aspect-ratio: 3 / 2;
-  }
-
-  .article-card--feature .article-card__title {
-    font-size: clamp(30px, 3.6vw, 52px);
-    line-height: 1.06;
-  }
-
-  .article-card--feature .article-card__excerpt {
-    font-size: 18px;
-  }
-
   .main-blog__empty {
     color: var(--color-text-soft);
   }
@@ -267,10 +160,6 @@
 
   @media (max-width: 640px) {
     .main-blog__grid {
-      grid-template-columns: 1fr;
-    }
-
-    .article-card--feature .article-card__link {
       grid-template-columns: 1fr;
     }
   }

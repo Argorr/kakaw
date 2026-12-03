@@ -135,6 +135,17 @@
         "fact_3": "Jamais rééditées",
         "button_label": "Voir les éditions"
       }
+    },
+    "journal": {
+      "type": "journal-articles",
+      "settings": {
+        "blog": "journal",
+        "source": "latest",
+        "articles_to_show": 3,
+        "eyebrow": "Le journal",
+        "heading": "Recettes et dégustation",
+        "link_label": "Tout le journal"
+      }
     }
   },
   "order": [
@@ -144,6 +155,7 @@
     "editions",
     "box",
     "story",
+    "journal",
     "subscription"
   ]
 }

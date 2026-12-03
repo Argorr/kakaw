@@ -1,6 +1,9 @@
 {
   "sections": {
-    "main": { "type": "main-product", "settings": {} },
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
     "more": {
       "type": "featured-collection",
       "settings": {
@@ -9,7 +12,23 @@
         "products_to_show": 4,
         "link_label": "Toute la boutique"
       }
+    },
+    "journal": {
+      "type": "journal-articles",
+      "settings": {
+        "blog": "journal",
+        "source": "product",
+        "articles_to_show": 3,
+        "eyebrow": "Du journal",
+        "heading": "À cuisiner, à déguster",
+        "link_label": "Toutes les recettes",
+        "link_url": "/blogs/journal/tagged/recettes"
+      }
     }
   },
-  "order": ["main", "more"]
+  "order": [
+    "main",
+    "journal",
+    "more"
+  ]
 }

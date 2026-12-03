@@ -26,7 +26,8 @@
     "flavors": "Les saveurs",
     "main_blog": "Journal",
     "main_article": "Article du journal",
-    "main_search": "Recherche"
+    "main_search": "Recherche",
+    "journal_articles": "Du journal"
   },
   "labels": {
     "fact_1": "Point fort 1",
@@ -80,7 +81,12 @@
     "dark_background": "Fond vert mousse sombre",
     "blur_background": "Fond : la photo floutée sur toute la largeur",
     "articles_per_page": "Articles par page",
-    "search_suggestions": "Menu des raccourcis (sans résultat)"
+    "search_suggestions": "Menu des raccourcis (sans résultat)",
+    "blog": "Blog",
+    "articles_source": "Articles affichés",
+    "articles_source_latest": "Les plus récents",
+    "articles_source_product": "Ceux qui citent le produit de la page",
+    "articles_to_show": "Nombre d'articles"
   },
   "info": {
     "link_url": "Vide : toute la boutique. Ne pointez pas vers la collection affichée, ce serait redondant.",
@@ -92,6 +98,8 @@
     "end_date": "Laisser vide (conseillé) : le compte à rebours suit le champ « Fin de l'édition » des produits. Sinon, une date AAAA-MM-JJ qui le remplace pour cette section.",
     "editions_intro": "Vide : la description de la collection.",
     "box_product": "Chaque taille mène à la variante du même nom. Sans produit : le lien du bouton.",
-    "box_tray": "Les bonbons qui remplissent l’écrin posé sur la photo. Vide : pas d’écrin."
+    "box_tray": "Les bonbons qui remplissent l’écrin posé sur la photo. Vide : pas d’écrin.",
+    "articles_source": "« Ceux qui citent le produit » : sur une fiche produit, les articles dont le champ « Produits » contient ce produit. Section masquée s'il n'y en a aucun.",
+    "journal_link": "Vide : la page du blog."
   }
 }

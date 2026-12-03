@@ -26,7 +26,8 @@
     "flavors": "Flavours",
     "main_blog": "Journal",
     "main_article": "Journal article",
-    "main_search": "Search"
+    "main_search": "Search",
+    "journal_articles": "From the journal"
   },
   "labels": {
     "fact_1": "Highlight 1",
@@ -80,7 +81,12 @@
     "dark_background": "Dark moss green background",
     "blur_background": "Background: the photo blurred across the full width",
     "articles_per_page": "Articles per page",
-    "search_suggestions": "Shortcut menu (no results)"
+    "search_suggestions": "Shortcut menu (no results)",
+    "blog": "Blog",
+    "articles_source": "Articles shown",
+    "articles_source_latest": "Most recent",
+    "articles_source_product": "Those that mention this page's product",
+    "articles_to_show": "Number of articles"
   },
   "info": {
     "link_url": "Empty: the whole shop. Avoid linking to the collection shown, it would be redundant.",
@@ -92,6 +98,8 @@
     "end_date": "Leave empty (recommended): the countdown follows the products' \"Edition end\" field. Otherwise a YYYY-MM-DD date that overrides it for this section.",
     "editions_intro": "Empty: the collection description.",
     "box_product": "Each size links to the variant with the same name. Without a product: the button link.",
-    "box_tray": "The chocolates that fill the tray placed on the photo. Empty: no tray."
+    "box_tray": "The chocolates that fill the tray placed on the photo. Empty: no tray.",
+    "articles_source": "\"Those that mention the product\": on a product page, the articles whose \"Products\" field includes it. The section is hidden when there are none.",
+    "journal_link": "Empty: the blog page."
   }
 }
