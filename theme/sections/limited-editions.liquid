@@ -7,7 +7,7 @@
         <p class="limited-editions__eyebrow">{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
       {%- if section.settings.heading != blank -%}
-        <h2>{{ section.settings.heading }}</h2>
+        <h2 class="{% render 'heading-class', text: section.settings.heading %}">{{ section.settings.heading }}</h2>
       {%- endif -%}
       {%- if section.settings.text != blank -%}
         <p class="limited-editions__text">{{ section.settings.text | escape }}</p>
@@ -173,8 +173,6 @@
 
   .limited-editions h2 {
     max-width: 22ch;
-    font-size: clamp(28px, 3.4vw, 42px);
-    line-height: 1.05;
   }
 
   .limited-editions h2 em {

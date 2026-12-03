@@ -31,7 +31,7 @@
           <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
         {%- endif -%}
         {%- if section.settings.heading != blank -%}
-          <h2 class="subscription-editorial__heading">{{ section.settings.heading | escape }}</h2>
+          <h2 class="{% render 'heading-class', text: section.settings.heading %} subscription-editorial__heading">{{ section.settings.heading | escape }}</h2>
         {%- endif -%}
         {%- if section.settings.text != blank -%}
           <p class="subscription-editorial__body lead">{{ section.settings.text | escape }}</p>
@@ -58,7 +58,7 @@
     <div class="container subscription-banner__inner">
       <div>
         {%- if section.settings.heading != blank -%}
-          <h2>{{ section.settings.heading | escape }}</h2>
+          <h2 class="{% render 'heading-class', text: section.settings.heading %}">{{ section.settings.heading | escape }}</h2>
         {%- endif -%}
         {%- if section.settings.text != blank -%}
           <p>{{ section.settings.text | escape }}</p>
@@ -115,11 +115,6 @@
     height: 100%;
     object-fit: cover;
     object-position: 30% 60%;
-  }
-
-  .subscription-editorial__heading {
-    font-size: clamp(32px, 3.6vw, 52px);
-    line-height: 1.08;
   }
 
   .subscription-editorial__body {

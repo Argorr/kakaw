@@ -56,6 +56,19 @@ h2 {
   line-height: 1.1;
 }
 
+/* Titres des sections de l'accueil : grands, éditoriaux ; les titres courts encore plus grands
+   (classe posée par snippets/heading-class.liquid) */
+.section-heading {
+  font-size: clamp(32px, 3.6vw, 52px);
+  line-height: 1.08;
+}
+
+.section-heading--short {
+  font-size: clamp(36px, 4.6vw, 66px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
 h1 em,
 h2 em {
   font-style: normal;
@@ -283,4 +296,27 @@ body[data-ambiance='editions'] {
   --color-button: #c99663;
   --color-button-text: #0b0b0c;
   --color-deep: #ddb183;
+}
+
+/* Apparition au défilement (accueil et autres pages) : le script en bas du layout marque « reveal-pending » les
+   sections encore sous l'écran ; elles montent doucement en apparaissant quand elles arrivent, une seule fois.
+   Le fond de la section (photo floutée, aria-hidden) ne bouge pas ; les cartes d'une liste arrivent en décalé.
+   Sans JS ou avec « réduire les animations » : rien n'est masqué. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-pending > :not([aria-hidden='true']),
+  .reveal-pending [data-reveal-item] {
+    opacity: 0;
+    translate: 0 18px;
+  }
+
+  .is-revealing > :not([aria-hidden='true']),
+  .is-revealing [data-reveal-item] {
+    transition:
+      opacity 0.7s ease-out,
+      translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .is-revealing [data-reveal-item] {
+    transition-delay: calc(var(--reveal-i, 0) * 90ms + 150ms);
+  }
 }

@@ -107,5 +107,36 @@
       {{ content_for_layout }}
     </main>
     {% sections 'footer-group' %}
+    <script>
+      // Apparition au défilement : voir « reveal-pending » dans base.css. Tourne avant le premier affichage, ne
+      // masque que les sections encore sous l'écran (jamais l'ouverture), une seule fois chacune.
+      (() => {
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const sections = [...document.querySelectorAll('#main > .shopify-section > section')].filter(
+          (s) => s.getBoundingClientRect().top > innerHeight * 0.9
+        );
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const s = entry.target;
+              observer.unobserve(s);
+              s.classList.add('is-revealing');
+              requestAnimationFrame(() => requestAnimationFrame(() => s.classList.remove('reveal-pending')));
+              setTimeout(() => s.classList.remove('is-revealing'), 2000);
+            }
+          },
+          { rootMargin: '0px 0px -12% 0px' }
+        );
+        for (const s of sections) {
+          s.querySelectorAll('ul[role="list"] > li').forEach((li, i) => {
+            li.setAttribute('data-reveal-item', '');
+            li.style.setProperty('--reveal-i', Math.min(i, 6));
+          });
+          s.classList.add('reveal-pending');
+          observer.observe(s);
+        }
+      })();
+    </script>
   </body>
 </html>

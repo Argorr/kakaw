@@ -5,7 +5,7 @@
   <div class="container">
     <div class="featured-collection__head">
       {%- if section.settings.heading != blank -%}
-        <h2>{{ section.settings.heading | escape }}</h2>
+        <h2 class="{% render 'heading-class', text: section.settings.heading %}">{{ section.settings.heading | escape }}</h2>
       {%- endif -%}
       {%- if section.settings.link_label != blank -%}
         <a class="text-link" href="{{ section.settings.link_url | default: routes.all_products_collection_url }}">

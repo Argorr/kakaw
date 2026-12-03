@@ -1,0 +1,7 @@
+{%- comment -%}
+  Classes d'un titre de section : « section-heading », plus « section-heading--short » pour un titre court
+  (20 caractères au plus, ex. « Nos best-sellers »), affiché plus grand.
+  Usage : <h2 class="{% render 'heading-class', text: section.settings.heading %}">
+{%- endcomment -%}
+{%- assign heading_length = text | strip_html | strip | size -%}
+section-heading{% if heading_length > 0 and heading_length <= 20 %} section-heading--short{% endif %}

@@ -47,7 +47,7 @@
         <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
       {%- if section.settings.heading != blank -%}
-        <h2 class="flavors__heading">{{ section.settings.heading }}</h2>
+        <h2 class="{% render 'heading-class', text: section.settings.heading %} flavors__heading">{{ section.settings.heading }}</h2>
       {%- endif -%}
     </div>
     {%- if section.settings.link_label != blank -%}
@@ -207,8 +207,6 @@
 
   .flavors__heading {
     max-width: 18ch;
-    font-size: clamp(32px, 3.6vw, 52px);
-    line-height: 1.08;
   }
 
   /* Le bandeau occupe toute la largeur de l'écran ; on le saisit pour le faire glisser. */
