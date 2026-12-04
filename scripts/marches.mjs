@@ -42,6 +42,11 @@ const Q_LIVRAISON = `{ markets(first: 20) { nodes { id handle name delivery { sh
 const UPDATE = `mutation ($id: ID!, $input: MarketUpdateInput!) {
   marketUpdate(id: $id, input: $input) { market { id } userErrors { field message code } } }`;
 const parMarche = gql(Q_LIVRAISON).markets.nodes;
+// Chaque tarif doit partir d'un entrepôt : un tarif sans entrepôt de départ rend tous les produits « épuisés » dans
+// le marché (rien ne peut y être expédié). Vu le 04/12 sur le Royaume-Uni et la Suisse.
+const entrepots = gql(`{ locations(first: 10) { nodes { id shipsInventory } } }`).locations.nodes
+  .filter((l) => l.shipsInventory)
+  .map((l) => l.id);
 
 const fr = parMarche.find((n) => n.handle === "fr");
 const standardFr = fr.delivery.shipping.optionDefinitions.nodes.find((o) => o.name === "Standard");
@@ -82,7 +87,9 @@ for (const m of MARCHES) {
                 name: "Standard",
                 currency: m.devise,
                 freeDeliveryMinimumValue: { amount: m.seuil, currencyCode: m.devise },
-                rateGroups: [{ rate: { price: { amount: m.standard, currencyCode: m.devise } } }],
+                rateGroups: [
+                  { rate: { price: { amount: m.standard, currencyCode: m.devise } }, conditions: { originLocationsToAdd: entrepots } },
+                ],
               },
             },
           ],
@@ -92,6 +99,30 @@ for (const m of MARCHES) {
   });
   check(`Livraison ${m.nom}`, r.marketUpdate);
   console.log(`Livraison ${m.nom} : Standard ${m.standard} ${m.devise}, offerte dès ${m.seuil} ${m.devise}`);
+}
+
+// 2 bis. Réparation : tarifs sans entrepôt de départ.
+const Q_GROUPES = `{ markets(first: 20) { nodes { id handle delivery { shipping { optionDefinitions(first: 10) { nodes {
+  id ... on DeliveryFlatRateOptionDefinition { name rateGroups(first: 5) { nodes { id conditions { originLocations(first: 5) { nodes { id } } } } } } } } } } } } }`;
+for (const n of gql(Q_GROUPES).markets.nodes) {
+  for (const o of n.delivery.shipping?.optionDefinitions.nodes || []) {
+    const vides = (o.rateGroups?.nodes || []).filter((g) => !g.conditions?.originLocations.nodes.length);
+    if (!vides.length) continue;
+    const r = gql(UPDATE, {
+      id: n.id,
+      input: {
+        delivery: {
+          shipping: {
+            optionDefinitionsToUpdate: [
+              { flatRate: { id: o.id, rateGroupsToUpdate: vides.map((g) => ({ id: g.id, conditions: { originLocationsToAdd: entrepots } })) } },
+            ],
+          },
+        },
+      },
+    });
+    check(`Entrepôt du tarif ${o.name} (${n.handle})`, r.marketUpdate);
+    console.log(`Tarif ${o.name} (${n.handle}) : part maintenant de l'entrepôt de la boutique`);
+  }
 }
 
 // 3. Langues et adresses. Le français est la langue principale (changée dans l'admin le 04/12, l'API ne le peut pas).
