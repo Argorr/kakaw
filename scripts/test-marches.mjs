@@ -42,9 +42,10 @@ const shot = async (name) => {
 const cleanBanner = () => evalJs(`document.querySelectorAll('#shopify-pc__banner').forEach((e) => e.remove()); 1`);
 const state = () =>
   evalJs(`JSON.stringify({
-    adresse: location.pathname,
+    adresse: location.href.replace(location.origin, ''),
+    titre: document.title,
     lang: document.documentElement.lang,
-    bouton: document.querySelector('.header-locale__toggle').textContent.replace(/\\s+/g, ' ').trim(),
+    bouton: document.querySelector('.header-locale__toggle')?.textContent.replace(/\\s+/g, ' ').trim(),
     banniere: document.querySelector('.announcement-bar')?.textContent.trim(),
     menu: [...document.querySelectorAll('.site-nav a')].slice(0, 3).map((a) => a.textContent.trim()),
     coffret: [...document.querySelectorAll('.box-promo__size-detail')].map((e) => e.textContent.trim()),
