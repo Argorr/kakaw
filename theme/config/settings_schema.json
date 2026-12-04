@@ -31,7 +31,9 @@
   {
     "name": "t:settings_groups.cart",
     "settings": [
-      { "type": "number", "id": "free_shipping_threshold", "label": "t:labels.free_shipping_threshold", "info": "t:info.free_shipping_threshold", "default": 45 }
+      { "type": "number", "id": "free_shipping_threshold", "label": "t:labels.free_shipping_threshold", "info": "t:info.free_shipping_threshold", "default": 45 },
+      { "type": "number", "id": "free_shipping_threshold_gbp", "label": "t:labels.free_shipping_threshold_gbp", "default": 40 },
+      { "type": "number", "id": "free_shipping_threshold_chf", "label": "t:labels.free_shipping_threshold_chf", "default": 45 }
     ]
   }
 ]

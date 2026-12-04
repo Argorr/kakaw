@@ -93,3 +93,43 @@ for (const m of MARCHES) {
   check(`Livraison ${m.nom}`, r.marketUpdate);
   console.log(`Livraison ${m.nom} : Standard ${m.standard} ${m.devise}, offerte dès ${m.seuil} ${m.devise}`);
 }
+
+// 3. Langues et adresses. Le français est la langue principale (changée dans l'admin le 04/12, l'API ne le peut pas).
+// Adresse principale : français, anglais sous /en (France et Suisse). Royaume-Uni : /en-gb en anglais, /fr-gb en option.
+const { shopLocales } = gql(`{ shopLocales { locale primary published } }`);
+if (!shopLocales.some((l) => l.locale === "en")) {
+  check("Anglais", gql(`mutation { shopLocaleEnable(locale: "en") { shopLocale { locale } userErrors { field message } } }`).shopLocaleEnable);
+  console.log("Anglais : activé");
+}
+if (!shopLocales.find((l) => l.locale === "en")?.published) {
+  const r = gql(`mutation { shopLocaleUpdate(locale: "en", shopLocale: { published: true }) { shopLocale { published } userErrors { field message } } }`);
+  check("Anglais publié", r.shopLocaleUpdate);
+  console.log("Anglais : publié");
+}
+
+const presences = gql(`{ webPresences(first: 10) { nodes { id subfolderSuffix defaultLocale { locale } alternateLocales { locale } } } }`).webPresences.nodes;
+const racine = presences.find((p) => !p.subfolderSuffix);
+if (!racine.alternateLocales.some((l) => l.locale === "en")) {
+  const r = gql(`mutation ($id: ID!) { webPresenceUpdate(id: $id, input: { alternateLocales: ["en"] }) { webPresence { id } userErrors { field message } } }`, { id: racine.id });
+  check("Adresse principale", r.webPresenceUpdate);
+  console.log("Adresse principale : français, anglais sous /en");
+}
+
+const ADRESSES = [{ marche: "gb", suffixe: "gb", langue: "en", autres: ["fr"] }];
+const marchesIds = gql(`{ markets(first: 20) { nodes { id handle webPresences(first: 5) { nodes { id } } } } }`).markets.nodes;
+for (const a of ADRESSES) {
+  let p = presences.find((x) => x.subfolderSuffix === a.suffixe);
+  if (!p) {
+    const r = gql(
+      `mutation ($input: WebPresenceCreateInput!) { webPresenceCreate(input: $input) { webPresence { id } userErrors { field message } } }`,
+      { input: { defaultLocale: a.langue, alternateLocales: a.autres, subfolderSuffix: a.suffixe } }
+    );
+    p = check(`Adresse /${a.langue}-${a.suffixe}`, r.webPresenceCreate).webPresence;
+    console.log(`Adresse /${a.langue}-${a.suffixe} : créée`);
+  }
+  const m = marchesIds.find((x) => x.handle === a.marche);
+  if (!m.webPresences.nodes.some((x) => x.id === p.id)) {
+    check(`Adresse du marché ${a.marche}`, gql(UPDATE, { id: m.id, input: { webPresencesToAdd: [p.id] } }).marketUpdate);
+    console.log(`Adresse /${a.langue}-${a.suffixe} : rattachée au marché ${a.marche}`);
+  }
+}

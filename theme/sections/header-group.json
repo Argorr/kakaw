@@ -5,7 +5,7 @@
     "announcement": {
       "type": "announcement-bar",
       "settings": {
-        "text": "Livraison offerte dès 45 € · France, Royaume-Uni, Suisse"
+        "text": "Livraison offerte dès [seuil] · France, Royaume-Uni, Suisse"
       }
     },
     "header": {

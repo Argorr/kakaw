@@ -31,7 +31,7 @@
           "type": "size",
           "settings": {
             "title": "9 pièces",
-            "detail": "19,80 € · −5 % au panier",
+            "detail": "[prix] · −5 % au panier",
             "highlight": false
           }
         },
@@ -39,7 +39,7 @@
           "type": "size",
           "settings": {
             "title": "16 pièces",
-            "detail": "35,20 € · −10 % au panier",
+            "detail": "[prix] · −10 % au panier",
             "highlight": true
           }
         }
@@ -109,7 +109,7 @@
         "heading": "Une boîte surprise chaque mois",
         "text": "Douze bonbons de saison, composés à l'atelier et livrés chez vous.",
         "details": "Au moins deux créations que vous ne trouverez pas en boutique\nUne carte qui présente chaque pièce\nSans engagement : vous suspendez ou arrêtez quand vous voulez",
-        "button_label": "S'abonner · 24 € / mois",
+        "button_label": "S'abonner · [prix] / mois",
         "button_link": "shopify://products/boite-du-mois"
       }
     },

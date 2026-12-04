@@ -1,0 +1,18 @@
+{%- comment -%}
+  Seuil de livraison offerte dans la devise affichée, en centimes (0 si aucun seuil pour cette devise).
+  Utilisation : {% capture seuil %}{% render 'free-shipping-threshold' %}{% endcapture %}, puis seuil | plus: 0.
+  Les montants (Theme settings > Panier) doivent suivre ceux de chaque marché (node scripts/marches.mjs).
+{%- endcomment -%}
+{%- liquid
+  case cart.currency.iso_code
+    when 'EUR'
+      assign montant = settings.free_shipping_threshold
+    when 'GBP'
+      assign montant = settings.free_shipping_threshold_gbp
+    when 'CHF'
+      assign montant = settings.free_shipping_threshold_chf
+    else
+      assign montant = 0
+  endcase
+  echo montant | default: 0 | times: 100 | round
+-%}

@@ -4,7 +4,16 @@
 {%- endcomment -%}
 {%- assign image = section.settings.image -%}
 {%- assign image_mobile = section.settings.image_mobile -%}
-{%- assign button_url = section.settings.button_link | default: routes.all_products_collection_url -%}
+{%- liquid
+  assign button_url = section.settings.button_link | default: routes.all_products_collection_url
+  # [prix] dans le bouton : prix du produit lié (lien vers /products/...), dans la devise du visiteur.
+  assign sub_price = ''
+  if button_url contains '/products/'
+    assign sub_handle = button_url | split: '/products/' | last | split: '?' | first
+    assign sub_price = all_products[sub_handle].price | money_without_trailing_zeros
+  endif
+  assign button_label = section.settings.button_label | escape | replace: '[prix]', sub_price
+-%}
 
 {%- if image -%}
   <section class="subscription-editorial section has-grain">
@@ -48,7 +57,7 @@
           </ul>
         {%- endif -%}
         {%- if section.settings.button_label != blank -%}
-          <a class="btn btn--primary" href="{{ button_url }}">{{ section.settings.button_label | escape }}</a>
+          <a class="btn btn--primary" href="{{ button_url }}">{{ button_label }}</a>
         {%- endif -%}
       </div>
     </div>
@@ -66,7 +75,7 @@
       </div>
       {%- if section.settings.button_label != blank -%}
         <a class="btn btn--inverse" href="{{ button_url }}">
-          {{- section.settings.button_label | escape -}}
+          {{- button_label -}}
         </a>
       {%- endif -%}
     </div>
@@ -180,7 +189,7 @@
       "default": "12 bonbons de saison, livrés chez vous. Sans engagement."
     },
     { "type": "textarea", "id": "details", "label": "t:labels.detail" },
-    { "type": "text", "id": "button_label", "label": "t:labels.button_label", "default": "S'abonner · 24 € / mois" },
+    { "type": "text", "id": "button_label", "label": "t:labels.button_label", "info": "t:info.price_placeholder", "default": "S'abonner · [prix] / mois" },
     { "type": "url", "id": "button_link", "label": "t:labels.button_link" }
   ],
   "presets": [{ "name": "t:names.subscription" }]

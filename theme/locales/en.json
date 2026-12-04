@@ -172,5 +172,11 @@
     "suggestions": "Or browse the shop:",
     "no_results": "Nothing for “{{ terms }}”.",
     "see_all": "See all results for “{{ terms }}”"
+  },
+  "localization": {
+    "label": "Country and language",
+    "country": "Delivery country",
+    "language": "Language",
+    "update": "Update"
   }
 }

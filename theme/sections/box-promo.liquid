@@ -108,10 +108,12 @@
           {%- for block in section.blocks -%}
             {%- liquid
               assign size_url = cta_url
+              assign size_price = ''
               if box != blank
                 assign size_variant = box.variants | where: 'title', block.settings.title | first
                 if size_variant
                   assign size_url = box.url | append: '?variant=' | append: size_variant.id
+                  assign size_price = size_variant.price | money
                 endif
               endif
               if block.settings.highlight
@@ -129,7 +131,7 @@
                 {% if block.settings.highlight %}checked{% endif %}
               >
               <span class="box-promo__size-title">{{ block.settings.title | escape }}</span>
-              <span class="box-promo__size-detail">{{ block.settings.detail | escape }}</span>
+              <span class="box-promo__size-detail">{{ block.settings.detail | escape | replace: '[prix]', size_price }}</span>
             </label>
           {%- endfor -%}
         </fieldset>
@@ -437,7 +439,7 @@
       "name": "t:names.box_size",
       "settings": [
         { "type": "text", "id": "title", "label": "t:labels.title", "default": "9 pièces" },
-        { "type": "text", "id": "detail", "label": "t:labels.detail", "default": "19,80 € · −5 % au panier" },
+        { "type": "text", "id": "detail", "label": "t:labels.detail", "info": "t:info.price_placeholder", "default": "[prix] · −5 % au panier" },
         { "type": "checkbox", "id": "highlight", "label": "t:labels.highlight", "default": false }
       ]
     }
@@ -446,8 +448,8 @@
     {
       "name": "t:names.box_promo",
       "blocks": [
-        { "type": "size", "settings": { "title": "9 pièces", "detail": "19,80 € · −5 % au panier" } },
-        { "type": "size", "settings": { "title": "16 pièces", "detail": "35,20 € · −10 % au panier", "highlight": true } }
+        { "type": "size", "settings": { "title": "9 pièces", "detail": "[prix] · −5 % au panier" } },
+        { "type": "size", "settings": { "title": "16 pièces", "detail": "[prix] · −10 % au panier", "highlight": true } }
       ]
     }
   ]

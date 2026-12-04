@@ -77,6 +77,47 @@
       </div>
     </header-search>
 
+    {%- comment -%}
+      Pays (donc devise) et langue. Formulaire natif de Shopify : sans JavaScript, le bouton Valider l'envoie.
+    {%- endcomment -%}
+    {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+      <details class="header-locale">
+        <summary class="header-locale__toggle">
+          <span class="visually-hidden">{{ 'localization.label' | t }} :</span>
+          <span>{{ localization.language.iso_code | upcase }}</span>
+          <span class="header-locale__dot" aria-hidden="true">·</span>
+          <span>{{ localization.country.currency.symbol }}</span>
+          <span class="visually-hidden">({{ localization.country.name }}, {{ localization.country.currency.iso_code }})</span>
+        </summary>
+        <div class="header-locale__panel">
+          {%- form 'localization', class: 'header-locale__form' -%}
+            <div class="header-locale__field">
+              <label for="LocaleCountry-{{ section.id }}">{{ 'localization.country' | t }}</label>
+              <select id="LocaleCountry-{{ section.id }}" name="country_code">
+                {%- for country in localization.available_countries -%}
+                  <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>
+                    {{- country.name }} ({{ country.currency.iso_code }}
+                    {%- if country.currency.symbol != country.currency.iso_code %} {{ country.currency.symbol }}{% endif %})
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+            <div class="header-locale__field">
+              <label for="LocaleLanguage-{{ section.id }}">{{ 'localization.language' | t }}</label>
+              <select id="LocaleLanguage-{{ section.id }}" name="language_code">
+                {%- for language in localization.available_languages -%}
+                  <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} selected{% endif %}>
+                    {{- language.endonym_name | capitalize -}}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+            <button type="submit" class="btn btn--primary header-locale__submit">{{ 'localization.update' | t }}</button>
+          {%- endform -%}
+        </div>
+      </details>
+    {%- endif -%}
+
     <a class="site-header__cart" href="{{ routes.cart_url }}" data-cart-drawer-open aria-haspopup="dialog">
       <span>{{ 'general.cart' | t }}</span>
       <span class="site-header__count" aria-hidden="true" data-cart-count>{{ cart.item_count }}</span>
@@ -183,6 +224,79 @@
 
   .header-search__results {
     max-width: 760px;
+  }
+
+  .header-locale {
+    position: relative;
+  }
+
+  .header-locale__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 44px;
+    padding-inline: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .header-locale__toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .header-locale__toggle:hover,
+  .header-locale[open] .header-locale__toggle {
+    color: var(--color-deep);
+  }
+
+  .header-locale__dot {
+    color: var(--color-text-soft);
+  }
+
+  .header-locale__panel {
+    position: absolute;
+    right: -8px;
+    top: calc(100% + 10px);
+    z-index: 30;
+    width: 280px;
+    padding: 18px;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: 0 0 0 1px var(--color-border), 0 24px 40px -20px rgba(43, 29, 22, 0.35);
+  }
+
+  .header-locale__form {
+    display: grid;
+    gap: 14px;
+  }
+
+  .header-locale__field {
+    display: grid;
+    gap: 6px;
+  }
+
+  .header-locale__field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-soft);
+  }
+
+  .header-locale__field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: 500 15px var(--font-body);
+  }
+
+  .header-locale__submit {
+    min-height: 46px;
   }
 
   .site-header__cart {
@@ -292,6 +406,20 @@
     }
     const label = document.querySelector('[data-cart-count-label]');
     if (label) label.textContent = (count === 1 ? label.dataset.one : label.dataset.other).replace('[count]', count);
+  });
+
+  // Pays et langue : Échap ou un clic dehors referme le panneau.
+  document.addEventListener('click', (event) => {
+    document.querySelectorAll('.header-locale[open]').forEach((d) => {
+      if (!d.contains(event.target)) d.removeAttribute('open');
+    });
+  });
+  document.addEventListener('keydown', (event) => {
+    const open = document.querySelector('.header-locale[open]');
+    if (event.key === 'Escape' && open) {
+      open.removeAttribute('open');
+      open.querySelector('summary').focus();
+    }
   });
 
   // Recherche de l'en-tête : la loupe (un lien vers /search sans JS) ouvre la barre ; à partir de deux lettres,

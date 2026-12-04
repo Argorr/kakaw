@@ -1,10 +1,13 @@
 {%- if section.settings.text != blank -%}
+  {%- capture seuil %}{% render 'free-shipping-threshold' %}{% endcapture -%}
+  {%- assign seuil = seuil | plus: 0 | money_without_trailing_zeros -%}
+  {%- assign texte = section.settings.text | escape | replace: '[seuil]', seuil -%}
   <div class="announcement-bar">
     <div class="container">
       {%- if section.settings.link != blank -%}
-        <a href="{{ section.settings.link }}">{{ section.settings.text | escape }}</a>
+        <a href="{{ section.settings.link }}">{{ texte }}</a>
       {%- else -%}
-        <p>{{ section.settings.text | escape }}</p>
+        <p>{{ texte }}</p>
       {%- endif -%}
     </div>
   </div>
@@ -39,7 +42,8 @@
       "type": "text",
       "id": "text",
       "label": "t:labels.text",
-      "default": "Livraison offerte dès 45 € · France, Royaume-Uni, Suisse"
+      "info": "t:info.threshold_placeholder",
+      "default": "Livraison offerte dès [seuil] · France, Royaume-Uni, Suisse"
     },
     { "type": "url", "id": "link", "label": "t:labels.link" }
   ],

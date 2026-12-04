@@ -89,7 +89,9 @@
     "articles_source_latest": "Most recent",
     "articles_source_product": "Those that mention this page's product",
     "articles_to_show": "Number of articles",
-    "free_shipping_threshold": "Free delivery from"
+    "free_shipping_threshold": "Free delivery from (EUR)",
+    "free_shipping_threshold_gbp": "Free delivery from (GBP)",
+    "free_shipping_threshold_chf": "Free delivery from (CHF)"
   },
   "info": {
     "link_url": "Empty: the whole shop. Avoid linking to the collection shown, it would be redundant.",
@@ -104,6 +106,8 @@
     "box_tray": "The chocolates that fill the tray placed on the photo. Empty: no tray.",
     "articles_source": "\"Those that mention the product\": on a product page, the articles whose \"Products\" field includes it. The section is hidden when there are none.",
     "journal_link": "Empty: the blog page.",
-    "free_shipping_threshold": "Amount in euros. Must match the free rate in Settings > Shipping and delivery. 0 hides the bar."
+    "free_shipping_threshold": "One amount per currency, kept equal to each market's threshold (Settings > Markets). 0 hides the bar.",
+    "price_placeholder": "[prix] is replaced by the price in the visitor's currency.",
+    "threshold_placeholder": "[seuil] is replaced by the free delivery threshold in the visitor's currency."
   }
 }
