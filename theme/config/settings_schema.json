@@ -27,5 +27,11 @@
       { "type": "color", "id": "color_text_soft", "label": "t:labels.text_soft", "default": "#6d5a4f" },
       { "type": "color", "id": "color_border", "label": "t:labels.border", "default": "#dde2cf" }
     ]
+  },
+  {
+    "name": "t:settings_groups.cart",
+    "settings": [
+      { "type": "number", "id": "free_shipping_threshold", "label": "t:labels.free_shipping_threshold", "info": "t:info.free_shipping_threshold", "default": 45 }
+    ]
   }
 ]

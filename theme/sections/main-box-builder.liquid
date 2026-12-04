@@ -703,7 +703,7 @@
         const result = await response.json();
         if (!response.ok) throw new Error(result.description || result.message || '');
         const cart = await fetch(`${root}cart.js`, { headers: { Accept: 'application/json' } }).then((r) => r.json());
-        document.dispatchEvent(new CustomEvent('cart:updated', { detail: { itemCount: cart.item_count } }));
+        document.dispatchEvent(new CustomEvent('cart:updated', { detail: { itemCount: cart.item_count, open: true } }));
         this.submit.classList.add('is-added');
         this.submit.textContent = this.submit.dataset.labelAdded;
         this.root.querySelector('[data-cart-link]').hidden = false;

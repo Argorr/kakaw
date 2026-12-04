@@ -1,7 +1,8 @@
 {
   "settings_groups": {
     "logo": "Logo",
-    "colors": "Couleurs"
+    "colors": "Couleurs",
+    "cart": "Panier"
   },
   "names": {
     "announcement_bar": "Barre d'annonce",
@@ -27,7 +28,8 @@
     "main_blog": "Journal",
     "main_article": "Article du journal",
     "main_search": "Recherche",
-    "journal_articles": "Du journal"
+    "journal_articles": "Du journal",
+    "cart_drawer": "Tiroir du panier"
   },
   "labels": {
     "fact_1": "Point fort 1",
@@ -86,7 +88,8 @@
     "articles_source": "Articles affichés",
     "articles_source_latest": "Les plus récents",
     "articles_source_product": "Ceux qui citent le produit de la page",
-    "articles_to_show": "Nombre d'articles"
+    "articles_to_show": "Nombre d'articles",
+    "free_shipping_threshold": "Livraison offerte dès"
   },
   "info": {
     "link_url": "Vide : toute la boutique. Ne pointez pas vers la collection affichée, ce serait redondant.",
@@ -100,6 +103,7 @@
     "box_product": "Chaque taille mène à la variante du même nom. Sans produit : le lien du bouton.",
     "box_tray": "Les bonbons qui remplissent l’écrin posé sur la photo. Vide : pas d’écrin.",
     "articles_source": "« Ceux qui citent le produit » : sur une fiche produit, les articles dont le champ « Produits » contient ce produit. Section masquée s'il n'y en a aucun.",
-    "journal_link": "Vide : la page du blog."
+    "journal_link": "Vide : la page du blog.",
+    "free_shipping_threshold": "Montant en euros. Doit suivre le tarif gratuit de Settings > Shipping and delivery. 0 masque la barre."
   }
 }

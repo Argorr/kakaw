@@ -77,7 +77,7 @@
       </div>
     </header-search>
 
-    <a class="site-header__cart" href="{{ routes.cart_url }}">
+    <a class="site-header__cart" href="{{ routes.cart_url }}" data-cart-drawer-open aria-haspopup="dialog">
       <span>{{ 'general.cart' | t }}</span>
       <span class="site-header__count" aria-hidden="true" data-cart-count>{{ cart.item_count }}</span>
       <span

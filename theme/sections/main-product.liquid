@@ -1380,7 +1380,7 @@
       const cart = await fetch(`${root}cart.js`, { headers: { Accept: 'application/json' } }).then((r) => r.json());
       button.classList.remove('is-loading');
       button.classList.add('is-done');
-      document.dispatchEvent(new CustomEvent('cart:updated', { detail: { itemCount: cart.item_count } }));
+      document.dispatchEvent(new CustomEvent('cart:updated', { detail: { itemCount: cart.item_count, open: true } }));
       status.textContent = status.dataset.added;
       setTimeout(() => {
         button.classList.remove('is-done');

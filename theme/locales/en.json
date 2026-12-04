@@ -69,7 +69,13 @@
     "empty_title": "Your basket is empty",
     "empty_text": "Bonbons, truffles, bars: there is bound to be a chocolate waiting for you.",
     "empty_button": "Explore the shop",
-    "one_copy": "1 copy"
+    "one_copy": "1 copy",
+    "drawer_label": "Basket",
+    "close": "Close basket",
+    "view_cart": "View basket",
+    "shipping_remaining_html": "Only <strong>{{ amount }}</strong> away from free delivery",
+    "shipping_free": "Delivery is on us.",
+    "shipping_progress": "Progress towards free delivery"
   },
   "editions": {
     "your_copy": "Your copy",

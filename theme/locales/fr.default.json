@@ -69,7 +69,13 @@
     "empty_title": "Votre panier est vide",
     "empty_text": "Bonbons, truffes, tablettes : il y a forcément un chocolat qui vous attend.",
     "empty_button": "Découvrir la boutique",
-    "one_copy": "1 exemplaire"
+    "one_copy": "1 exemplaire",
+    "drawer_label": "Panier",
+    "close": "Fermer le panier",
+    "view_cart": "Voir le panier",
+    "shipping_remaining_html": "Plus que <strong>{{ amount }}</strong> pour la livraison offerte",
+    "shipping_free": "La livraison vous est offerte.",
+    "shipping_progress": "Progression vers la livraison offerte"
   },
   "editions": {
     "your_copy": "Votre exemplaire",

@@ -1,7 +1,8 @@
 {
   "settings_groups": {
     "logo": "Logo",
-    "colors": "Colours"
+    "colors": "Colours",
+    "cart": "Cart"
   },
   "names": {
     "announcement_bar": "Announcement bar",
@@ -27,7 +28,8 @@
     "main_blog": "Journal",
     "main_article": "Journal article",
     "main_search": "Search",
-    "journal_articles": "From the journal"
+    "journal_articles": "From the journal",
+    "cart_drawer": "Cart drawer"
   },
   "labels": {
     "fact_1": "Highlight 1",
@@ -86,7 +88,8 @@
     "articles_source": "Articles shown",
     "articles_source_latest": "Most recent",
     "articles_source_product": "Those that mention this page's product",
-    "articles_to_show": "Number of articles"
+    "articles_to_show": "Number of articles",
+    "free_shipping_threshold": "Free delivery from"
   },
   "info": {
     "link_url": "Empty: the whole shop. Avoid linking to the collection shown, it would be redundant.",
@@ -100,6 +103,7 @@
     "box_product": "Each size links to the variant with the same name. Without a product: the button link.",
     "box_tray": "The chocolates that fill the tray placed on the photo. Empty: no tray.",
     "articles_source": "\"Those that mention the product\": on a product page, the articles whose \"Products\" field includes it. The section is hidden when there are none.",
-    "journal_link": "Empty: the blog page."
+    "journal_link": "Empty: the blog page.",
+    "free_shipping_threshold": "Amount in euros. Must match the free rate in Settings > Shipping and delivery. 0 hides the bar."
   }
 }

@@ -87,6 +87,7 @@
 
           <aside class="cart-summary" aria-labelledby="CartSummaryTitle">
             <h2 id="CartSummaryTitle" class="cart-summary__title">{{ 'cart.summary' | t }}</h2>
+            {% render 'free-shipping-bar' %}
             <dl class="cart-summary__rows">
               <div>
                 <dt>{{ 'cart.subtotal' | t }}</dt>
@@ -437,92 +438,7 @@
   }
 {% endstylesheet %}
 
-{% javascript %}
-  const cartRoot = () => (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
-  const quantityTimers = new WeakMap();
-
-  async function changeCartLine(section, line, quantity) {
-    const status = section.querySelector('[data-cart-status]');
-    const error = section.querySelector('[data-cart-error]');
-    const key = line.dataset.lineKey;
-    const focusedStep = document.activeElement && document.activeElement.closest('[data-cart-step]');
-    const focusTarget = focusedStep ? `[data-cart-step="${focusedStep.dataset.cartStep}"]` : '[data-cart-quantity]';
-    error.hidden = true;
-    line.classList.add('is-updating');
-    try {
-      const response = await fetch(`${cartRoot()}cart/change.js`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ id: key, quantity, sections: [section.dataset.sectionId] }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.description || result.message || '');
-
-      const html = new DOMParser().parseFromString(result.sections[section.dataset.sectionId], 'text/html');
-      const fresh = html.querySelector('[data-cart-content]');
-      if (fresh) section.querySelector('[data-cart-content]').replaceWith(fresh);
-
-      document.dispatchEvent(new CustomEvent('cart:updated', { detail: { itemCount: result.item_count } }));
-      status.textContent = '';
-      setTimeout(() => (status.textContent = status.dataset.updated), 50);
-
-      const sameLine = quantity > 0 && section.querySelector(`[data-line-key="${CSS.escape(key)}"]`);
-      const target = sameLine ? sameLine.querySelector(focusTarget) : section.querySelector('[data-cart-heading]');
-      if (target && (focusedStep || quantity === 0)) target.focus();
-    } catch (problem) {
-      line.classList.remove('is-updating');
-      error.textContent = problem.message || error.dataset.message;
-      error.hidden = false;
-      const input = line.querySelector('[data-cart-quantity]');
-      if (input) input.value = line.dataset.quantity;
-    }
-  }
-
-  function scheduleChange(line, delay) {
-    const section = line.closest('[data-cart]');
-    const input = line.querySelector('[data-cart-quantity]');
-    clearTimeout(quantityTimers.get(line));
-    quantityTimers.set(
-      line,
-      setTimeout(() => {
-        const quantity = Math.min(99, Math.max(0, parseInt(input.value, 10) || 0));
-        // Quantité d'origine lue sur la ligne, pas dans input.defaultValue : sur un champ caché (éditions),
-        // modifier value modifie aussi defaultValue, et le retrait ne partirait jamais.
-        if (String(quantity) === line.dataset.quantity) return;
-        changeCartLine(section, line, quantity);
-      }, delay)
-    );
-  }
-
-  document.addEventListener('click', (event) => {
-    const step = event.target.closest('[data-cart-step]');
-    const remove = event.target.closest('[data-cart-remove]');
-    const line = (step || remove) && (step || remove).closest('[data-line-key]');
-    if (!line || !window.fetch) return;
-    const input = line.querySelector('[data-cart-quantity]');
-    if (remove) {
-      event.preventDefault();
-      input.value = 0;
-      scheduleChange(line, 0);
-      return;
-    }
-    input.value = Math.min(99, Math.max(0, (parseInt(input.value, 10) || 0) + Number(step.dataset.cartStep)));
-    scheduleChange(line, 450);
-  });
-
-  document.addEventListener('change', (event) => {
-    const input = event.target.closest('[data-cart-quantity]');
-    if (input && window.fetch) scheduleChange(input.closest('[data-line-key]'), 0);
-  });
-
-  document.addEventListener('keydown', (event) => {
-    const input = event.target.closest('[data-cart-quantity]');
-    if (input && event.key === 'Enter') {
-      event.preventDefault();
-      if (window.fetch) scheduleChange(input.closest('[data-line-key]'), 0);
-    }
-  });
-{% endjavascript %}
+{%- comment -%} Le JavaScript des lignes (quantités, retrait) est dans sections/cart-drawer.liquid. {%- endcomment -%}
 
 {% schema %}
 {

@@ -1,0 +1,34 @@
+{%- comment -%}
+  Barre de livraison offerte (tiroir du panier et page panier).
+  Seuil : réglage du thème « Livraison offerte dès » (en devise de la boutique), qui doit suivre le tarif gratuit de
+  Settings > Shipping and delivery. Affichée seulement dans la devise de la boutique : pour les autres marchés, le
+  seuil converti viendra avec les traductions et les devises.
+{%- endcomment -%}
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | times: 100
+  assign threshold_safe = threshold | at_least: 1
+  assign percent = cart.total_price | times: 100 | divided_by: threshold_safe | at_most: 100
+  assign remaining = threshold | minus: cart.total_price
+-%}
+{%- if threshold > 0 and cart.currency.iso_code == shop.currency -%}
+<div class="shipping-bar{% if remaining <= 0 %} is-reached{% endif %}" data-shipping-bar>
+  <p class="shipping-bar__text">
+    {%- if remaining > 0 -%}
+      {%- assign amount = remaining | money -%}
+      {{ 'cart.shipping_remaining_html' | t: amount: amount }}
+    {%- else -%}
+      {{ 'cart.shipping_free' | t }}
+    {%- endif -%}
+  </p>
+  <div
+    class="shipping-bar__track"
+    role="progressbar"
+    aria-label="{{ 'cart.shipping_progress' | t }}"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="{{ percent }}"
+  >
+    <span class="shipping-bar__fill" style="--progress: {{ percent }}%" data-progress="{{ percent }}"></span>
+  </div>
+</div>
+{%- endif -%}

@@ -370,3 +370,47 @@ body[data-ambiance='editions'] {
   margin-top: 48px;
   color: var(--color-text-soft);
 }
+
+/* Barre de livraison offerte (snippets/free-shipping-bar.liquid) : tiroir du panier et page panier. */
+.shipping-bar {
+  display: grid;
+  gap: 9px;
+  padding: 14px 16px 16px;
+  border-radius: var(--radius-small);
+  background: var(--color-soft);
+}
+
+.shipping-bar__text {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.shipping-bar__text strong {
+  font-weight: 650;
+}
+
+.shipping-bar__track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--color-surface) 70%, var(--color-soft));
+}
+
+.shipping-bar__fill {
+  display: block;
+  width: var(--progress, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-button);
+  transition: width 0.7s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+
+.shipping-bar.is-reached .shipping-bar__fill {
+  background: var(--color-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shipping-bar__fill {
+    transition: none;
+  }
+}
