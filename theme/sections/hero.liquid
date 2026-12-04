@@ -192,6 +192,19 @@
     color: #fff;
   }
 
+  /* Loupe et bouton pays/langue : blancs sur la photo (le vert foncé de survol y devient illisible). */
+  body:has(main > .shopify-section:first-child .hero--cover) .header-search__toggle,
+  body:has(main > .shopify-section:first-child .hero--cover) .header-locale__toggle,
+  body:has(main > .shopify-section:first-child .hero--cover) .header-locale__dot {
+    color: #fff;
+  }
+
+  body:has(main > .shopify-section:first-child .hero--cover) .header-search__toggle:hover,
+  body:has(main > .shopify-section:first-child .hero--cover) .header-locale__toggle:hover,
+  body:has(main > .shopify-section:first-child .hero--cover) .header-locale[open] .header-locale__toggle {
+    color: var(--color-soft);
+  }
+
   body:has(main > .shopify-section:first-child .hero--cover) .mobile-nav__panel {
     color: var(--color-text);
   }
