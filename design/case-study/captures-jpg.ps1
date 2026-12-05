@@ -7,7 +7,7 @@ $params.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.D
 $jobs = @{
   'home-hero' = $null; 'flavors' = $null; 'box-builder' = $null; 'box-promo' = $null; 'subscription-product' = $null;
   'home-en-gb' = $null; 'product' = $null; 'cart-drawer' = $null; 'recipe' = $null; 'home-phone' = $null; 'product-phone' = $null;
-  'editions-cards' = @('editions', 0, 310, 1440, 480); 'checkout' = @('checkout-full', 200, 0, 1040, 1380)
+  'editions-cards' = @('editions', 0, 310, 1440, 480); 'checkout' = @('checkout-gift', 0, 0, 1040, 1032)
 }
 foreach ($name in $jobs.Keys) {
   $crop = $jobs[$name]
