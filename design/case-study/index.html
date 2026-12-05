@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kakaw Store Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+  /* VOICE: warm and precise, like the store; a chocolatier's own notebook about building its shop.
+     IDEA: the page behaves like the store itself: pistachio and cacao fields, Young Serif titles, screenshots as plates.
+     PICTURE: the real store, full-width screenshots; the homepage hero opens the page.
+     COLOUR and TYPE: the store's palette (cream #f5f6ef, pistachio #e2eacb, leaf #507a29, cacao #2b1d16, moss #1f2b18); Young Serif + Figtree.
+     LAYOUT: one column up to 1180px, alternating text and screenshot, pistachio and moss bands like the homepage rhythm. */
+  :root {
+    color-scheme: light;
+    --cream: #f5f6ef;
+    --pistachio: #e2eacb;
+    --leaf: #507a29;
+    --leaf-deep: #3b5a1d;
+    --cacao: #2b1d16;
+    --cacao-soft: #5e4d43;
+    --moss: #1f2b18;
+    --line: #d6dcc4;
+    --serif: "Young Serif", Georgia, serif;
+    --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --measure: 64ch;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--cream); color: var(--cacao); font: 17px/1.6 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  a { color: var(--leaf-deep); text-underline-offset: 4px; }
+  a:hover { color: var(--leaf); }
+  a:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; }
+  img { max-width: 100%; }
+  .wrap { max-width: 1180px; margin-inline: auto; padding-inline: max(16px, 4vw); }
+  .band { padding-block: clamp(3rem, 7vw, 5.5rem); }
+  .band--soft { background: var(--pistachio); }
+  .band--moss { background: var(--moss); color: #eef1e4; }
+  .band--moss a { color: #c9dba6; }
+  .band--moss .muted, .band--moss .shot figcaption { color: #b9c1aa; }
+  .band--moss .shot img { border-color: #33422a; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.02; }
+  h2 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); line-height: 1.08; }
+  h3 { font-size: 1.2rem; line-height: 1.25; }
+  p { margin: 0; max-width: var(--measure); }
+  .kicker { font-size: 0.8rem; font-weight: 600; color: var(--leaf); margin: 0 0 0.9rem; }
+  .band--moss .kicker { color: #c9dba6; }
+  .lead { font-size: clamp(1.08rem, 1.6vw, 1.25rem); line-height: 1.55; }
+  .muted { color: var(--cacao-soft); }
+  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.86em; background: rgba(80, 122, 41, 0.1); padding: 0.05em 0.35em; border-radius: 3px; overflow-wrap: anywhere; }
+  .band--moss code { background: rgba(255, 255, 255, 0.08); }
+
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); font-size: 0.875rem; color: var(--cacao-soft); }
+  .brand { font-family: var(--serif); font-size: 1.6rem; color: var(--cacao); }
+
+  .hero { display: grid; gap: 2rem; padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 5vw, 3rem); }
+  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem 2rem; margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .meta dt { font-size: 0.8rem; font-weight: 600; color: var(--leaf); }
+  .meta dd { margin: 0.2rem 0 0; }
+
+  .shot { margin: 0; display: grid; gap: 0.6rem; }
+  .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--pistachio); }
+  .shot figcaption { font-size: 0.875rem; color: var(--cacao-soft); }
+
+  .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .figure { background: var(--cream); padding: 1.25rem; }
+  .figure b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 2.5rem); line-height: 1; color: var(--leaf-deep); font-variant-numeric: tabular-nums; }
+  .figure span { display: block; margin-top: 0.55rem; font-size: 0.875rem; color: var(--cacao-soft); }
+
+  .split { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+  @media (min-width: 900px) {
+    .split { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+    .split--flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+    .split--flip > :first-child { order: 2; }
+  }
+  .stack { display: grid; gap: 1.1rem; align-content: start; }
+  .duo { display: grid; gap: 1.25rem; align-items: start; margin-top: 2rem; }
+  @media (min-width: 900px) { .duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+  ul.dots { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  ul.dots li { position: relative; padding-left: 1.35rem; max-width: var(--measure); }
+  ul.dots li::before { content: ""; position: absolute; left: 0.15rem; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); }
+  .band--moss ul.dots li::before { background: #c9dba6; }
+
+  ol.flow { list-style: none; counter-reset: s; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--cream); }
+  ol.flow li { counter-increment: s; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.75rem; padding: 1rem 1.1rem; border-bottom: 1px solid var(--line); }
+  ol.flow li:last-child { border-bottom: 0; }
+  ol.flow li::before { content: counter(s); font-family: var(--serif); font-size: 1.4rem; line-height: 1.1; color: var(--leaf); }
+  ol.flow b { display: block; }
+
+  .note { border-left: 3px solid var(--leaf); padding: 0.15rem 0 0.15rem 1rem; color: var(--cacao-soft); font-size: 0.95rem; max-width: var(--measure); }
+  .band--moss .note { border-color: #c9dba6; color: #b9c1aa; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--cream); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-size: 0.8rem; font-weight: 600; color: var(--leaf-deep); background: var(--pistachio); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .swatch { display: grid; gap: 0.35rem; font-size: 0.8rem; color: var(--cacao-soft); }
+  .swatch i { display: block; width: 4.5rem; height: 3rem; border-radius: 6px; border: 1px solid var(--line); }
+
+  .cards { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 2rem; }
+  @media (min-width: 760px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cards div { background: var(--cream); padding: 1.15rem 1.25rem; }
+  .cards b { display: block; margin-bottom: 0.3rem; }
+  .cards p { font-size: 0.95rem; color: var(--cacao-soft); }
+
+  .phones { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; }
+  .phone { flex: 1 1 200px; max-width: 280px; }
+
+  footer { padding-block: 2rem 3rem; font-size: 0.875rem; color: #b9c1aa; display: grid; gap: 0.5rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1 { animation: rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    @keyframes rise { from { transform: translateY(14px); opacity: 0.3; } to { transform: none; opacity: 1; } }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <span class="brand">Kakaw</span>
+    <span>Shopify Liquid theme and app · case study</span>
+  </header>
+
+  <div class="hero">
+    <div class="stack">
+      <p class="kicker">Portfolio project · Shopify Online Store 2.0</p>
+      <h1>A chocolatier's shop, written from the first line</h1>
+      <p class="lead">Kakaw is an invented French chocolatier; the name is the Maya word for cacao. I created the brand and built its store on Shopify: a Liquid theme written from scratch, three markets in two languages, a box you fill piece by piece with a discount computed by a Shopify Function, numbered limited editions that close themselves, a monthly subscription and a gift message at checkout.</p>
+    </div>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Brand, design, theme and app development</dd></div>
+      <div><dt>Theme</dt><dd>Liquid · JSON templates · CSS · vanilla JavaScript</dd></div>
+      <div><dt>Shopify</dt><dd>Markets · Functions · Checkout UI extension · Admin GraphQL</dd></div>
+      <div><dt>Code</dt><dd><a href="https://github.com/Argorr/kakaw">github.com/Argorr/kakaw</a> · <a href="#try-it">try the store</a></dd></div>
+    </dl>
+    <figure class="shot">
+      <img src="shots/home-hero.jpg" width="1440" height="860" alt="Kakaw homepage: a close-up of rows of chocolates behind the headline Un éclat, une caresse et le temps qui s'arrête, with Composer mon coffret and Voir les bonbons buttons.">
+      <figcaption>The homepage opening. The header turns transparent only when this section comes first.</figcaption>
+    </figure>
+  </div>
+
+  <div class="figures" role="list">
+    <div class="figure" role="listitem"><b>0</b><span>starter theme: every section, snippet and template written for Kakaw</span></div>
+    <div class="figure" role="listitem"><b>3</b><span>markets: France in euros, United Kingdom in pounds, Switzerland in francs</span></div>
+    <div class="figure" role="listitem"><b>329</b><span>English translations, sent by one script that can be run again</span></div>
+    <div class="figure" role="listitem"><b>2</b><span>Shopify Functions: a box discount and a checkout rule</span></div>
+    <div class="figure" role="listitem"><b>28</b><span>products created through the Admin API, with their metafields</span></div>
+  </div>
+</div>
+
+<section class="band" id="try-it">
+  <div class="wrap split">
+    <div class="stack">
+      <p class="kicker">Try it</p>
+      <h2>Place a test order</h2>
+      <p>The checkout is real Shopify on a development store with the test payment gateway: nothing is charged and nothing ships.</p>
+    </div>
+    <ol class="flow">
+      <li><div><b>Open the store and enter the password <code>autwup</code></b><span class="muted"><a href="https://kakaw-n9vbjmv2.myshopify.com">kakaw-n9vbjmv2.myshopify.com</a>. Shopify asks for it because development stores stay private.</span></div></li>
+      <li><div><b>Compose a box</b><span class="muted">Select Composer mon coffret on the homepage, fill 9 or 16 places, then add the box to the basket. The 5&nbsp;% or 10&nbsp;% discount shows in the basket.</span></div></li>
+      <li><div><b>Change country if you like</b><span class="muted">The country and language button in the header switches to the United Kingdom in pounds or Switzerland in francs.</span></div></li>
+      <li><div><b>Add a gift message at checkout</b><span class="muted">Tick "C'est un cadeau" below the shipping address.</span></div></li>
+      <li><div><b>Pay with the test card</b><span class="muted">Card number <code>1</code>, any name, any future expiry date, any security code.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band band--soft">
+  <div class="wrap split">
+    <div class="stack">
+      <p class="kicker">The brief</p>
+      <h2>What the first two stores didn't show</h2>
+    </div>
+    <div class="stack">
+      <p>Kakaw is the third store of this portfolio. The first, Nexus, customised Shopify's Horizon theme; the second, Saqr, is a headless Hydrogen storefront in React. Kakaw fills the gaps they left: a theme written from nothing, a store that sells in several countries and languages, and the parts of Shopify that run on its own servers: Functions, checkout extensions, selling plans and app blocks.</p>
+      <p>The brand is a small Paris chocolatier: warm, generous, precise about taste and origin. Each feature had to make sense for that shop, not just tick a box: you fill a box of chocolates as you would at the counter, editions are made in small numbered runs, and a monthly box suits a gift that comes back.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="split split--flip">
+      <div class="stack">
+        <p class="kicker">Brand</p>
+        <h2>Pistachio and cacao</h2>
+        <p>The palette comes from the products themselves: the pale green of pistachio, the brown of cacao, a leaf green for actions. Young Serif carries the titles, Figtree the text. The text is warm and specific, about taste, texture and origin.</p>
+        <p>The twelve chocolates were photographed as one series: each one whole and cut, on the same pistachio plate, in the same light. Those images were generated from prompts I wrote, then checked one by one; the series makes the shop feel like one house rather than a stock gallery.</p>
+        <div class="swatches" aria-label="Brand colours">
+          <div class="swatch"><i style="background: var(--cream)"></i>Cream #F5F6EF</div>
+          <div class="swatch"><i style="background: var(--pistachio)"></i>Pistachio #E2EACB</div>
+          <div class="swatch"><i style="background: var(--leaf)"></i>Leaf #507A29</div>
+          <div class="swatch"><i style="background: var(--cacao)"></i>Cacao #2B1D16</div>
+        </div>
+      </div>
+      <figure class="shot">
+        <img src="shots/flavors.jpg" width="1440" height="653" alt="Les saveurs section: a band of chocolates on pistachio plates, each cut open, under the title Douze bonbons, douze caractères.">
+        <figcaption>The twelve chocolates scroll on their own, pause under the pointer and can be dragged.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band band--soft">
+  <div class="wrap">
+    <div class="stack">
+      <p class="kicker">Compose your own box</p>
+      <h2>Fill it piece by piece, the discount follows</h2>
+      <p>On the homepage, a small tray fills with chocolates one by one as the section comes into view. On the box page, each + places a chocolate in the tray beside it; the price, the counter and the button follow, and "Fill at random" completes the box.</p>
+    </div>
+    <div class="duo">
+      <figure class="shot">
+        <img src="shots/box-builder.jpg" width="1440" height="1000" alt="Box page: twelve chocolates with minus and plus buttons on the left, a tray of nine places with six filled on the right.">
+        <figcaption>Six of nine places filled. The chosen chocolates travel with the cart line.</figcaption>
+      </figure>
+      <div class="stack">
+        <ul class="dots">
+          <li><b>A Shopify Function sets the price.</b> 5&nbsp;% off the box of 9, 10&nbsp;% off the box of 16, applied as an automatic discount in the basket and at checkout.</li>
+          <li><b>Tiers in data, not in code.</b> The Function reads its tiers from the discount's metafield, so they change without a new release.</li>
+          <li><b>Also a theme app block.</b> The app adds a "box discount" block the merchant can place on any product template from the theme editor.</li>
+        </ul>
+        <figure class="shot">
+          <img src="shots/box-promo.jpg" width="1440" height="704" alt="Homepage box section: photo of a chocolate box, a cream tray of sixteen chocolates over it, and the sizes 9 pieces and 16 pieces with their discounts.">
+          <figcaption>The homepage section: the tray fills as it scrolls into view.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--moss">
+  <div class="wrap split">
+    <div class="stack">
+      <p class="kicker">Limited editions</p>
+      <h2>Numbered, and gone on the day</h2>
+      <p>Two editions are sold for eleven days, in numbered runs of 300 and 150. Each has its own page atmosphere, with its own palette and type, a countdown, and the copies left read from the inventory. One copy per order.</p>
+      <ul class="dots">
+        <li><b>One date to set.</b> The last day of sale is a product metafield the merchant edits on the product page in the admin. The countdowns follow it.</li>
+        <li><b>The day after, the store closes the edition.</b> The product page reads "Edition ended" without a buy button, and the edition leaves the homepage and its collection page.</li>
+        <li><b>And checkout refuses it.</b> A validation Function blocks the basket and checkout if an ended edition is still in a basket, with a message in French or English. It has its own tests.</li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <img src="shots/editions-cards.jpg" width="1440" height="480" alt="Two limited edition cards on black: Plume de cacao, number 001 of 150, and Noir protéiné 80&nbsp;%, number 001 of 300, each with the copies left and a price.">
+      <figcaption>The homepage cards: number, copies left and price, each in the edition's own colours.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split split--flip">
+    <div class="stack">
+      <p class="kicker">Subscription</p>
+      <h2>A box every month</h2>
+      <p>"La boîte du mois" is bought once or every month at −10&nbsp;%, through a selling plan the Kakaw app created. The product page shows both ways to buy; the price and the "/ month" mention follow the choice.</p>
+      <p class="note">What it doesn't do: monthly renewals are not charged. The app has no server, and the scopes that read subscription contracts are protected by Shopify. The demo stops at the first order, which is a real subscription order.</p>
+    </div>
+    <figure class="shot">
+      <img src="shots/subscription-product.jpg" width="1440" height="1000" alt="La boîte du mois product page: twelve chocolates in a box, and two choices, one-time purchase at 24 euros or every month at 21.60 euros.">
+      <figcaption>Every month is selected: €21.60 instead of €24.00.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band band--soft">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack">
+        <p class="kicker">Markets</p>
+        <h2>Three countries, two languages</h2>
+        <p>France is the main market, in euros and French. The United Kingdom pays in pounds and reads British English by default; Switzerland pays in francs. The country and language picker in the header uses Shopify's own localization form.</p>
+        <ul class="dots">
+          <li><b>Prices written in text follow the currency.</b> "Free delivery from €45" and the box sizes in a section's text use tokens, replaced with the amount in the visitor's currency.</li>
+          <li><b>Free delivery per market.</b> Each market has its own rates and threshold: €45, £40, CHF 45.</li>
+          <li><b>Translations as data.</b> One file holds the English of the products, articles and section texts; a script sends only what changed and lists what has no translation yet.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="shots/home-en-gb.jpg" width="1440" height="860" alt="The homepage in English for the United Kingdom: Free delivery from £40 in the top bar, the headline A shine, a caress and time stands still, and the country and language panel open.">
+        <figcaption>The UK version, picker open.</figcaption>
+      </figure>
+    </div>
+    <div class="table-wrap" style="margin-top: 2rem">
+      <table>
+        <thead><tr><th>Market</th><th>Currency</th><th>Languages</th><th>Standard delivery</th><th>Free from</th></tr></thead>
+        <tbody>
+          <tr><td>France</td><td>EUR</td><td>French, English</td><td class="num">€7.99</td><td class="num">€45</td></tr>
+          <tr><td>United Kingdom</td><td>GBP</td><td>English, French</td><td class="num">£9.90</td><td class="num">£40</td></tr>
+          <tr><td>Switzerland</td><td>CHF</td><td>French, English</td><td class="num">CHF 12.90</td><td class="num">CHF 45</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cards">
+      <div><b>Everything sold out in the UK</b><p>The new market showed every product as sold out. Its shipping rates had no origin location, so nothing could ship there. The market script now attaches the store's warehouse when it creates or repairs a rate.</p></div>
+      <div><b>Shipping lives in the markets</b><p>This store manages shipping per market, so delivery profiles are ignored. Rates and thresholds are set on each market through the API instead.</p></div>
+      <div><b>The wrong default language</b><p>The store was created in English while every text was French, and Shopify can't translate into the default language. French became the default first, then English was published as the second language.</p></div>
+      <div><b>Gift message at checkout</b><p>A checkout UI extension below the shipping address: "This is a gift" and 200 characters, saved on the cart and copied onto the order. It also exists as a theme app block on the cart page.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack">
+        <p class="kicker">Product page</p>
+        <h2>What you want to know before you bite</h2>
+        <p>Price, the key figures (cacao, weight, origin) and the allergens come from metafields the merchant can edit. Each allergen shows the ingredient that brings it ("Milk: cream in the ganache"); traces from the workshop sit apart, smaller.</p>
+        <p>Adding to the basket opens a drawer with a free delivery bar that fills from its old value to the new one. The full basket page still works without JavaScript.</p>
+      </div>
+      <figure class="shot">
+        <img src="shots/product.jpg" width="1440" height="1000" alt="Product page for Cacao maya, piment et cannelle at 2.20 euros: photo, description, origin Peru, and the milk allergen with its source.">
+        <figcaption>A chocolate at €2.20, one allergen with its source.</figcaption>
+      </figure>
+    </div>
+    <div class="duo">
+      <figure class="shot">
+        <img src="shots/cart-drawer.jpg" width="1440" height="900" alt="Basket drawer in pounds open over the English homepage: two products, Only £18.00 away from free delivery, and the Check out button.">
+        <figcaption>The basket drawer for a UK visitor, opened after each add.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="shots/recipe.jpg" width="1440" height="1000" alt="Journal recipe page for Chocolat chaud à l'ancienne: 15 minutes, 2 cups, easy, above a photo of a cup of hot chocolate.">
+        <figcaption>The journal's recipes link to the chocolates they use, and each product page lists its recipes.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band band--soft">
+  <div class="wrap split split--flip">
+    <div class="stack">
+      <p class="kicker">Phone</p>
+      <h2>Checked at phone width</h2>
+      <p>Every page was checked at 390 pixels as well as on desktop, and in Firefox, the browser I use day to day. One fix came from Firefox: any CSS zoom on a product photo shook, then jumped. The cards now draw the photo on a canvas, redrawn each frame while it zooms; the image stays underneath for search engines and readers without JavaScript.</p>
+    </div>
+    <div class="phones">
+      <figure class="shot phone">
+        <img src="shots/home-phone.jpg" width="390" height="844" alt="English homepage on a phone: the headline A shine, a caress and time stands still over the chocolates, with Compose my box.">
+        <figcaption>The opening, with a portrait photo for phones.</figcaption>
+      </figure>
+      <figure class="shot phone">
+        <img src="shots/product-phone.jpg" width="390" height="844" alt="Product page on a phone in English: photo above the title Maya cacao: chilli and cinnamon and the price £2.00.">
+        <figcaption>A product page, in pounds.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="stack">
+      <p class="kicker">Workflow</p>
+      <h2>The store is set up by scripts</h2>
+      <p>Nothing in the catalogue was typed into the admin. Node.js scripts on the Admin GraphQL API create and update it, and each one can run again without duplicating anything.</p>
+    </div>
+    <ol class="flow">
+      <li><div><b>Catalogue</b><span class="muted">28 products, collections, metafield definitions, menus and photos from JSON files.</span></div></li>
+      <li><div><b>Content</b><span class="muted">Journal articles with their recipe fields, and the edition end date in one command.</span></div></li>
+      <li><div><b>Markets and translations</b><span class="muted">Markets, currencies, shipping rates, languages, then the English texts.</span></div></li>
+      <li><div><b>Browser tests</b><span class="muted">Scripts drive a headless Firefox (WebDriver BiDi) through the real pages: drag the chocolate band, fill the box, open the basket, change language. They take screenshots at 390, 1280, 1440 and 1920 pixels.</span></div></li>
+      <li><div><b>Theme Check</b><span class="muted">Shopify's linter on the whole theme: 0 errors.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band band--soft">
+  <div class="wrap">
+    <div class="stack">
+      <p class="kicker">Left out</p>
+      <h2>Tried, then dropped</h2>
+      <p>Some ideas were built, judged on the real page, then removed.</p>
+    </div>
+    <div class="cards">
+      <div><b>A pictorial logo</b><p>Four directions, from a cacao pod to hand lettering, didn't feel right. The store uses a plain Young Serif wordmark until the logo is redone.</p></div>
+      <div><b>A full-screen cacao pod</b><p>The portrait photo, stretched across a 1920-pixel screen, lost its top and its sharpness. It became a blurred backdrop behind a framed photo.</p></div>
+      <div><b>Brown backgrounds</b><p>Too heavy next to the pistachio. The dark bands use a deep moss green and a neutral black for the editions.</p></div>
+      <div><b>CSS photo zoom</b><p>About ten variants, all shaky in Firefox. Replaced by the canvas zoom.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="band--moss">
+  <footer class="wrap">
+    <p>Kakaw is a fictional brand on a Shopify development store. Products, prices and orders are demo content; no chocolate is sold.</p>
+    <p>Product photos were generated with AI tools from my own prompts; other photos come from Unsplash, Pexels and Pixabay, credited in the repository.</p>
+  </footer>
+</div>
+
+</body>
+</html>

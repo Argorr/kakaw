@@ -4,7 +4,9 @@ A Shopify store for **Kakaw**, a fictional French chocolatier (the name is the M
 
 The theme is written **from scratch** in Liquid (Online Store 2.0), with no starter theme. A small serverless app adds the Shopify Functions, the checkout block and the theme app blocks.
 
-The demo store is password-protected (Shopify development store).
+**Case study: [claude.ai/artifact/EzejgoUwNoAwC1bg3j5HeJ](https://claude.ai/artifact/EzejgoUwNoAwC1bg3j5HeJ)** · **Demo: [kakaw-n9vbjmv2.myshopify.com](https://kakaw-n9vbjmv2.myshopify.com)**, password `autwup` (Shopify development store; test card number `1` at checkout).
+
+![Kakaw homepage](design/case-study/shots/home-hero.jpg)
 
 ## What it does
 
@@ -37,6 +39,7 @@ The demo store is password-protected (Shopify development store).
 - `scripts/`: store setup scripts, and browser tests driven through WebDriver BiDi in headless Firefox (`test-*.mjs`)
 - `photos/`: product and page photos (free stock photos, credits in `photos/CREDITS.md`, and AI-generated images)
 - `recherche/`: design explorations (palettes, fonts, buttons, hero options)
+- `design/case-study`: source of the case study page and its screenshots
 
 ## Run it
 
