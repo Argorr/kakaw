@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="background:#0b0b0c;color:#ece3d2" viewBox="0 0 40 160" focusable="false">
+            <path d="M20 4C35 26 37 92 21 152C7 100 6 38 20 4Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M20 2V158" stroke="currentColor" stroke-width="1"/>
+            <path d="M20 30L31 22M20 46L33 37M20 62L34 53M20 78L33 70M20 94L31 87M20 110L28 104M20 38L9 30M20 54L8 46M20 70L8 62M20 86L9 79M20 102L11 96M20 118L13 113" stroke="currentColor" stroke-width="0.7" opacity="0.7"/>
+          </svg>
