@@ -138,7 +138,7 @@
     <dl class="meta">
       <div><dt>Role</dt><dd>Brand, design, theme and app development</dd></div>
       <div><dt>Theme</dt><dd>Liquid · JSON templates · CSS · vanilla JavaScript</dd></div>
-      <div><dt>Shopify</dt><dd>Markets · Functions · Checkout UI extension · Admin GraphQL</dd></div>
+      <div><dt>Shopify</dt><dd>Theme blocks · Markets · Functions · Checkout extension and branding · Admin GraphQL</dd></div>
       <div><dt>Code</dt><dd><a href="https://github.com/Argorr/kakaw">github.com/Argorr/kakaw</a> · <a href="#try-it">try the store</a></dd></div>
     </dl>
     <figure class="shot">
@@ -152,7 +152,7 @@
     <div class="figure" role="listitem"><b>3</b><span>markets: France in euros, United Kingdom in pounds, Switzerland in francs</span></div>
     <div class="figure" role="listitem"><b>329</b><span>English translations, sent by one script that can be run again</span></div>
     <div class="figure" role="listitem"><b>2</b><span>Shopify Functions: a box discount and a checkout rule</span></div>
-    <div class="figure" role="listitem"><b>28</b><span>products created through the Admin API, with their metafields</span></div>
+    <div class="figure" role="listitem"><b>100</b><span>Lighthouse accessibility, best practices and SEO on the key pages</span></div>
   </div>
 </div>
 
@@ -302,7 +302,7 @@
       <div><b>Everything sold out in the UK</b><p>The new market showed every product as sold out. Its shipping rates had no origin location, so nothing could ship there. The market script now attaches the store's warehouse when it creates or repairs a rate.</p></div>
       <div><b>Shipping lives in the markets</b><p>This store manages shipping per market, so delivery profiles are ignored. Rates and thresholds are set on each market through the API instead.</p></div>
       <div><b>The wrong default language</b><p>The store was created in English while every text was French, and Shopify can't translate into the default language. French became the default first, then English was published as the second language.</p></div>
-      <div><b>Gift message at checkout</b><p>A checkout UI extension below the shipping address: "This is a gift" and 200 characters, saved on the cart and copied onto the order. It also exists as a theme app block on the cart page.</p></div>
+      <div><b>Prices the French way</b><p>The store first showed "€19,80". French writes "19,80 €", so the euro format moved the symbol after the amount. That setting only covers the store currency; pounds and francs keep Shopify's own format.</p></div>
     </div>
   </div>
 </section>
@@ -314,6 +314,7 @@
         <p class="kicker">Product page</p>
         <h2>What you want to know before you bite</h2>
         <p>Price, the key figures (cacao, weight, origin) and the allergens come from metafields the merchant can edit. Each allergen shows the ingredient that brings it ("Milk: cream in the ganache"); traces from the workshop sit apart, smaller.</p>
+        <p>Everything below the buy button is made of <b>theme blocks</b>: description, key figures, allergens, storage, and a free text block. The merchant can reorder, hide or add them in the theme editor, and app blocks sit among them. The product blocks are private to this section, so they never appear where they would have no product.</p>
         <p>Adding to the basket opens a drawer with a free delivery bar that fills from its old value to the new one. The full basket page still works without JavaScript.</p>
       </div>
       <figure class="shot">
@@ -330,6 +331,45 @@
         <img src="shots/recipe.jpg" width="1440" height="1000" alt="Journal recipe page for Chocolat chaud à l'ancienne: 15 minutes, 2 cups, easy, above a photo of a cup of hot chocolate.">
         <figcaption>The journal's recipes link to the chocolates they use, and each product page lists its recipes.</figcaption>
       </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band band--moss">
+  <div class="wrap split">
+    <div class="stack">
+      <p class="kicker">Checkout</p>
+      <h2>The same shop, all the way to payment</h2>
+      <p>Shopify hosts the checkout, so the theme can't style it. Its look is set through the checkout branding API instead, by a script: the theme's colours, Figtree for the text, Young Serif for the headings, the wordmark as a logo, and the pistachio green behind the order summary.</p>
+      <p>The same branding carries to the customer account pages. A checkout UI extension adds the gift message below the shipping address: "This is a gift" and 200 characters, saved on the cart and copied onto the order. It also exists as a theme app block on the cart page.</p>
+      <p class="note">The fonts are the theme's own WOFF2 files, uploaded to the store's files by the same script, so checkout and storefront use the exact same letters.</p>
+    </div>
+    <figure class="shot">
+      <img src="shots/checkout.jpg" width="1040" height="1380" alt="Shopify checkout in Kakaw colours: the Kakaw wordmark, contact and delivery forms on cream, the order summary with a Coffret Signature at 32,00 euros on pistachio green, and a green button.">
+      <figcaption>The test checkout, in French, with the store's test gateway.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split split--flip">
+    <div class="stack">
+      <p class="kicker">Performance</p>
+      <h2>Fast without a framework</h2>
+      <p>The theme ships one stylesheet, small custom elements and no library. Photos are served by Shopify's CDN at the width each layout needs, and the opening photo has a separate portrait crop for phones.</p>
+      <p>The first audit found two things: no meta description on pages without their own, and a skipped heading level on the collection page. Both were fixed the same day; the figures below are after the fix.</p>
+      <p class="note">Lighthouse 12 in Chrome, signed in to the live store behind its password. Three runs per page on 5 December 2026; mobile uses Lighthouse's simulated slow network.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Page</th><th>Performance, mobile</th><th>Performance, desktop</th><th>Accessibility</th><th>Best practices</th><th>SEO</th></tr></thead>
+        <tbody>
+          <tr><td>Homepage</td><td class="num">92–99</td><td class="num">100</td><td class="num">100</td><td class="num">100</td><td class="num">100</td></tr>
+          <tr><td>Product</td><td class="num">95–98</td><td class="num">100</td><td class="num">100</td><td class="num">100</td><td class="num">100</td></tr>
+          <tr><td>Compose a box</td><td class="num">87–99</td><td class="num">93–100</td><td class="num">100</td><td class="num">100</td><td class="num">100</td></tr>
+          <tr><td>Collection</td><td class="num">90–97</td><td class="num">100</td><td class="num">100</td><td class="num">100</td><td class="num">100</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -366,7 +406,7 @@
       <li><div><b>Content</b><span class="muted">Journal articles with their recipe fields, and the edition end date in one command.</span></div></li>
       <li><div><b>Markets and translations</b><span class="muted">Markets, currencies, shipping rates, languages, then the English texts.</span></div></li>
       <li><div><b>Browser tests</b><span class="muted">Scripts drive a headless Firefox (WebDriver BiDi) through the real pages: drag the chocolate band, fill the box, open the basket, change language. They take screenshots at 390, 1280, 1440 and 1920 pixels.</span></div></li>
-      <li><div><b>Theme Check</b><span class="muted">Shopify's linter on the whole theme: 0 errors.</span></div></li>
+      <li><div><b>Continuous integration</b><span class="muted">On every push, GitHub Actions runs Theme Check on the whole theme (0 errors) and the tests of both Functions.</span></div></li>
     </ol>
   </div>
 </section>
