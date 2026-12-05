@@ -74,18 +74,7 @@
         </div>
       </div>
     {%- when 'plume' -%}
-      <div class="ambiance ambiance--plume" aria-hidden="true">
-        <div class="ambiance__falcon" data-falcon>
-          <svg viewBox="270 160 870 390" focusable="false">
-            <defs>
-              <path id="Faucon-{{ section.id }}" fill="currentColor" fill-rule="evenodd" d="M 1074.500 176.560 C 1057.450 180.614, 1029.100 187.298, 1011.500 191.413 C 993.900 195.528, 957.225 204.120, 930 210.507 C 850.755 229.096, 818.613 236.606, 784.500 244.500 C 766.900 248.573, 743.950 253.915, 733.500 256.371 C 692.994 265.891, 593.622 289.063, 576.500 292.980 C 491.927 312.327, 452.852 328.985, 442.251 350.211 C 440.345 354.028, 438.948 355.165, 431.579 358.902 C 419.518 365.018, 410 375.586, 410 382.863 C 410 384.750, 410.121 384.753, 415.750 383.005 C 428.477 379.052, 445.601 377.645, 435.500 381.382 C 432.750 382.399, 423.517 386.536, 414.982 390.575 C 403.277 396.115, 394.802 399.264, 380.482 403.392 C 345.780 413.397, 328.403 423.209, 307.500 444.604 C 295.465 456.922, 292.516 462.402, 292.436 472.595 C 292.374 480.404, 292.181 481.080, 288.064 487.894 C 282.323 497.397, 281.094 501.182, 281.054 509.500 C 281 520.497, 286.031 529.903, 294.210 534.097 C 299.170 536.641, 299.187 536.627, 296.973 531.750 C 294.147 525.523, 294.398 524.335, 298.715 523.526 C 303.209 522.683, 306.808 520.934, 313.779 516.207 L 319.058 512.628 329.978 515.317 C 335.984 516.795, 350.484 519.570, 362.199 521.482 C 373.915 523.395, 392.275 526.811, 403 529.075 C 422.453 533.180, 422.573 533.192, 452.500 533.981 C 469 534.416, 489.250 535.548, 497.500 536.495 C 523.872 539.524, 553.740 537.529, 589 530.382 C 649.716 518.075, 731.381 491.469, 793.375 463.797 L 811.250 455.818 819.145 457.409 C 836.876 460.982, 855.890 458.302, 867.952 450.531 C 870.884 448.642, 874.681 446.795, 876.391 446.425 C 884.577 444.657, 894.396 437.287, 897.026 430.938 C 898.471 427.448, 896.965 427.846, 923.500 423.956 C 1035.978 407.470, 1104.444 387.961, 1123.381 367.001 C 1129.157 360.607, 1128.548 359.832, 1118.250 360.469 C 1031.090 365.858, 905.435 367.865, 826 365.136 L 807.500 364.500 818.500 357.879 C 824.550 354.237, 840.300 345.053, 853.500 337.469 C 875.479 324.841, 889.866 316.459, 941.500 286.199 C 973.983 267.162, 1029.754 232.434, 1047.500 220.193 C 1071.077 203.930, 1090 189.141, 1090 186.978 C 1090 186.555, 1085.950 187.240, 1081 188.500 C 1076.050 189.760, 1072 190.616, 1072 190.404 C 1072 190.192, 1076.612 187.708, 1082.250 184.885 C 1096.350 177.823, 1110.374 168.618, 1106.309 169.095 C 1105.864 169.147, 1091.550 172.506, 1074.500 176.560 M 473.798 395.947 C 470.610 402.531, 465.207 409.096, 459.559 413.248 C 453.812 417.472, 458.811 415.851, 465.839 411.211 C 471.950 407.178, 475.949 401.745, 476.988 396.068 C 478.115 389.904, 476.749 389.852, 473.798 395.947"/>
-            </defs>
-            <use class="ambiance__falcon-echo ambiance__falcon-echo--far" href="#Faucon-{{ section.id }}" x="150" y="-34"/>
-            <use class="ambiance__falcon-echo" href="#Faucon-{{ section.id }}" x="75" y="-17"/>
-            <use href="#Faucon-{{ section.id }}"/>
-          </svg>
-        </div>
-      </div>
+      <div class="ambiance ambiance--plume" aria-hidden="true"></div>
   {%- endcase -%}
   <div class="container main-product__grid">
     <div class="main-product__gallery">
@@ -151,7 +140,7 @@
         -%}
         <div class="edition-serial">
           {%- if ambiance == 'plume' -%}
-            <span class="edition-serial__mark" aria-hidden="true" data-falcon-call><i></i><i></i></span>
+            <span class="edition-serial__mark" aria-hidden="true"><i></i><i></i></span>
           {%- endif -%}
           <p class="edition-serial__label">{{ 'editions.your_copy' | t }}</p>
           <p class="edition-serial__number">{{ serial_prefix }} {{ serial }}<span> / {{ tirage }}</span></p>
@@ -399,33 +388,6 @@
   .ambiance--plume {
     color: var(--color-text);
     background: radial-gradient(120% 60% at 50% 115%, rgb(236 227 210 / 0.12), transparent 70%);
-  }
-
-  .ambiance__falcon {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: clamp(220px, 26vw, 380px);
-    opacity: 0;
-    will-change: transform, opacity;
-  }
-
-  .ambiance__falcon svg {
-    width: 100%;
-    overflow: visible;
-    filter: blur(0.4px);
-  }
-
-  .ambiance__falcon-echo {
-    opacity: 0.35;
-  }
-
-  .ambiance__falcon-echo--far {
-    opacity: 0.14;
-  }
-
-  .edition-serial__mark[data-falcon-call] {
-    cursor: default;
   }
 
   .edition-ended {
@@ -1044,30 +1006,6 @@
       layer.style.removeProperty('--spot-x');
       layer.style.removeProperty('--spot-y');
     });
-  });
-
-  document.querySelectorAll('[data-falcon]').forEach((falcon) => {
-    const section = falcon.closest('.main-product');
-    let flight = null;
-    const fly = () => {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if (flight && flight.playState === 'running') return;
-      const width = section.clientWidth;
-      const size = falcon.offsetWidth || 300;
-      const top = Math.min(window.innerHeight, section.clientHeight);
-      flight = falcon.animate(
-        [
-          { transform: `translate(${width + 60}px, ${top * 0.04}px) rotate(-8deg) scale(0.8)`, opacity: 0 },
-          { opacity: 0.32, offset: 0.12 },
-          { opacity: 0.32, offset: 0.8 },
-          { transform: `translate(${-size - 80}px, ${top * 0.55}px) rotate(-14deg) scale(1.1)`, opacity: 0 },
-        ],
-        { duration: 720, easing: 'cubic-bezier(0.5, 0, 0.8, 0.6)' }
-      );
-    };
-    setTimeout(fly, 900);
-    const call = section.querySelector('[data-falcon-call]');
-    if (call) call.addEventListener('click', fly);
   });
 
   let lastPointer = null;
