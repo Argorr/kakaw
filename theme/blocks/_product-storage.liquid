@@ -1,0 +1,60 @@
+{% doc %}
+  Product page: storage advice in a folding panel (metafield custom.conservation).
+{% enddoc %}
+
+{%- assign info = product.metafields.custom -%}
+{%- if info.conservation != blank -%}
+  <div class="main-product__accordions">
+    {%- if info.conservation != blank -%}
+      <details>
+        <summary>{{ 'products.storage' | t }}</summary>
+        <div class="rte">{{ info.conservation | metafield_text | newline_to_br }}</div>
+      </details>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .main-product__accordions {
+    margin-top: 28px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .main-product__accordions details {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .main-product__accordions summary {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .main-product__accordions summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .main-product__accordions summary::after {
+    content: '+';
+    font-weight: 400;
+  }
+
+  .main-product__accordions details[open] summary::after {
+    content: '−';
+  }
+
+  .main-product__accordions .rte {
+    padding-bottom: 18px;
+    color: var(--color-text-soft);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.product_storage",
+  "presets": [{ "name": "t:names.product_storage" }]
+}
+{% endschema %}

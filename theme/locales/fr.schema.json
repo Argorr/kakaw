@@ -29,7 +29,12 @@
     "main_article": "Article du journal",
     "main_search": "Recherche",
     "journal_articles": "Du journal",
-    "cart_drawer": "Tiroir du panier"
+    "cart_drawer": "Tiroir du panier",
+    "product_description": "Description",
+    "product_facts": "Chiffres clés",
+    "product_allergens": "Allergènes",
+    "product_storage": "Conservation",
+    "text": "Texte"
   },
   "labels": {
     "fact_1": "Point fort 1",

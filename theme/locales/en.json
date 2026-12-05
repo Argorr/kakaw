@@ -6,7 +6,8 @@
     "cart_count": {
       "one": "{{ count }} item in your basket",
       "other": "{{ count }} items in your basket"
-    }
+    },
+    "meta_description": "Paris chocolatier: bonbons, single-origin bars and boxes to compose yourself, shaped by hand in small batches. Delivery to France, the United Kingdom and Switzerland."
   },
   "products": {
     "sold_out": "Sold out",

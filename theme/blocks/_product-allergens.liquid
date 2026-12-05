@@ -1,0 +1,181 @@
+{% doc %}
+  Product page: allergens with the ingredient that brings each one (metafields custom.allergenes, custom.allergenes_detail,
+  custom.allergenes_note), then the possible traces from the workshop. Hidden when the allergens metafield is not set.
+{% enddoc %}
+
+{%- assign info = product.metafields.custom -%}
+{%- if info.allergenes != nil -%}
+  {%- assign allergens = info.allergenes.value -%}
+  {%- assign allergen_details = info.allergenes_detail.value -%}
+  {%- assign workshop = 'fruits-a-coque,arachide,lait,soja,sesame,gluten' | split: ',' -%}
+  <div class="allergens">
+    <h2 class="allergens__title">{{ 'products.allergens' | t }}</h2>
+    {%- if allergens.size > 0 -%}
+      <ul class="allergens__list" role="list">
+        {%- for code in allergens -%}
+          {%- assign allergen_key = code | replace: '-', '_' | prepend: 'allergens.' -%}
+          <li class="allergens__item">
+            <span class="allergens__badge">{% render 'allergen-icon', code: code %}</span>
+            <span class="allergens__text">
+              <span class="allergens__name">{{ allergen_key | t }}</span>
+              {%- if allergen_details[code] != blank -%}
+                <span class="allergens__source">{{ allergen_details[code] | escape }}</span>
+              {%- endif -%}
+            </span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="allergens__none">{{ 'products.allergens_none' | t }}</p>
+    {%- endif -%}
+    {%- if info.allergenes_note != blank -%}
+      <p class="allergens__note">{{ info.allergenes_note | escape }}</p>
+    {%- endif -%}
+
+    <div class="allergens__traces">
+      <h3 class="allergens__traces-title">{{ 'products.allergens_traces_title' | t }}</h3>
+      <ul class="allergens__trace-list" role="list">
+        {%- for code in workshop -%}
+          {%- unless allergens contains code -%}
+            {%- assign allergen_key = code | replace: '-', '_' | prepend: 'allergens.' -%}
+            <li class="allergens__trace">
+              <span class="allergens__trace-badge">{% render 'allergen-icon', code: code %}</span>
+              {{ allergen_key | t }}
+            </li>
+          {%- endunless -%}
+        {%- endfor -%}
+      </ul>
+      <p class="allergens__traces-text">{{ 'products.allergens_traces' | t }}</p>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .allergens {
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .allergens__title {
+    margin-bottom: 14px;
+    font: 600 12px/1.4 var(--font-body);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-deep);
+  }
+
+  .allergens__list {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .allergens__item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .allergens__badge {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--color-soft);
+    color: var(--color-deep);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-deep) 18%, transparent);
+  }
+
+  .allergen-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .allergens__text {
+    display: grid;
+    gap: 2px;
+    line-height: 1.35;
+  }
+
+  .allergens__name {
+    font-weight: 600;
+  }
+
+  .allergens__source {
+    font-size: 14px;
+    color: var(--color-text-soft);
+  }
+
+  .allergens__none {
+    font-weight: 500;
+  }
+
+  .allergens__note {
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--color-text-soft);
+  }
+
+  .allergens__traces {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--color-soft) 45%, transparent);
+  }
+
+  .allergens__traces-title {
+    margin: 0 0 10px;
+    font: 600 13px/1.4 var(--font-body);
+    color: var(--color-text);
+  }
+
+  .allergens__trace-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .allergens__trace {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .allergens__trace-badge {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: var(--color-text-soft);
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+
+  .allergens__trace-badge .allergen-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .allergens__traces-text {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--color-text-soft);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.product_allergens",
+  "presets": [{ "name": "t:names.product_allergens" }]
+}
+{% endschema %}

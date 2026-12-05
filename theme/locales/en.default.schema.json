@@ -29,7 +29,12 @@
     "main_article": "Journal article",
     "main_search": "Search",
     "journal_articles": "From the journal",
-    "cart_drawer": "Cart drawer"
+    "cart_drawer": "Cart drawer",
+    "product_description": "Description",
+    "product_facts": "Key figures",
+    "product_allergens": "Allergens",
+    "product_storage": "Storage",
+    "text": "Text"
   },
   "labels": {
     "fact_1": "Highlight 1",

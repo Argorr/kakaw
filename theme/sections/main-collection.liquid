@@ -145,7 +145,7 @@
       {%- if collection.products.size > 0 -%}
         <ul class="main-collection__grid" role="list">
           {%- for product in collection.products -%}
-            <li>{% render 'product-card', product: product %}</li>
+            <li>{% render 'product-card', product: product, heading_tag: 'h2' %}</li>
           {%- endfor -%}
         </ul>
       {%- else -%}

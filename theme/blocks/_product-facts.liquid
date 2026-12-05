@@ -1,0 +1,47 @@
+{% doc %}
+  Product page: key figures (metafields custom.cacao_pct, custom.poids_g, custom.origine). Hidden when all three are empty.
+{% enddoc %}
+
+{%- assign info = product.metafields.custom -%}
+{%- if info.cacao_pct != blank or info.poids_g != blank or info.origine != blank -%}
+  <dl class="main-product__facts">
+    {%- if info.cacao_pct != blank -%}
+      <div><dt>{{ 'products.cacao' | t }}</dt><dd>{{ info.cacao_pct }} %</dd></div>
+    {%- endif -%}
+    {%- if info.poids_g != blank -%}
+      <div><dt>{{ 'products.weight' | t }}</dt><dd>{{ info.poids_g }} g</dd></div>
+    {%- endif -%}
+    {%- if info.origine != blank -%}
+      <div><dt>{{ 'products.origin' | t }}</dt><dd>{{ info.origine | escape }}</dd></div>
+    {%- endif -%}
+  </dl>
+{%- endif -%}
+
+{% stylesheet %}
+  .main-product__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 16px;
+    margin: 32px 0 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .main-product__facts dt {
+    font-size: 13px;
+    color: var(--color-text-soft);
+  }
+
+  .main-product__facts dd {
+    margin: 4px 0 0;
+    font: 400 26px/1.1 var(--font-display);
+    color: var(--color-deep);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.product_facts",
+  "presets": [{ "name": "t:names.product_facts" }]
+}
+{% endschema %}

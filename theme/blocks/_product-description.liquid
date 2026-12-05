@@ -1,0 +1,21 @@
+{% doc %}
+  Product page: the product description (rich text from the admin). Only on the main product section.
+{% enddoc %}
+
+{%- if product.description != blank -%}
+  <div class="main-product__description rte">{{ product.description }}</div>
+{%- endif -%}
+
+{% stylesheet %}
+  .main-product__description {
+    margin-top: 32px;
+    font-size: 16px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.product_description",
+  "presets": [{ "name": "t:names.product_description" }]
+}
+{% endschema %}

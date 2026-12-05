@@ -323,87 +323,8 @@
       {%- endform -%}
       {%- endif -%}
 
-      {%- for block in section.blocks -%}
-        {%- case block.type -%}
-          {%- when '@app' -%}
-            {% render block %}
-        {%- endcase -%}
-      {%- endfor -%}
-
-      {%- if product.description != blank -%}
-        <div class="main-product__description rte">{{ product.description }}</div>
-      {%- endif -%}
-
-      {%- if info.cacao_pct != blank or info.poids_g != blank or info.origine != blank -%}
-        <dl class="main-product__facts">
-          {%- if info.cacao_pct != blank -%}
-            <div><dt>{{ 'products.cacao' | t }}</dt><dd>{{ info.cacao_pct }} %</dd></div>
-          {%- endif -%}
-          {%- if info.poids_g != blank -%}
-            <div><dt>{{ 'products.weight' | t }}</dt><dd>{{ info.poids_g }} g</dd></div>
-          {%- endif -%}
-          {%- if info.origine != blank -%}
-            <div><dt>{{ 'products.origin' | t }}</dt><dd>{{ info.origine | escape }}</dd></div>
-          {%- endif -%}
-        </dl>
-      {%- endif -%}
-
-      {%- if info.allergenes != nil -%}
-        {%- assign allergens = info.allergenes.value -%}
-        {%- assign allergen_details = info.allergenes_detail.value -%}
-        {%- assign workshop = 'fruits-a-coque,arachide,lait,soja,sesame,gluten' | split: ',' -%}
-        <div class="allergens">
-          <h2 class="allergens__title">{{ 'products.allergens' | t }}</h2>
-          {%- if allergens.size > 0 -%}
-            <ul class="allergens__list" role="list">
-              {%- for code in allergens -%}
-                {%- assign allergen_key = code | replace: '-', '_' | prepend: 'allergens.' -%}
-                <li class="allergens__item">
-                  <span class="allergens__badge">{% render 'allergen-icon', code: code %}</span>
-                  <span class="allergens__text">
-                    <span class="allergens__name">{{ allergen_key | t }}</span>
-                    {%- if allergen_details[code] != blank -%}
-                      <span class="allergens__source">{{ allergen_details[code] | escape }}</span>
-                    {%- endif -%}
-                  </span>
-                </li>
-              {%- endfor -%}
-            </ul>
-          {%- else -%}
-            <p class="allergens__none">{{ 'products.allergens_none' | t }}</p>
-          {%- endif -%}
-          {%- if info.allergenes_note != blank -%}
-            <p class="allergens__note">{{ info.allergenes_note | escape }}</p>
-          {%- endif -%}
-
-          <div class="allergens__traces">
-            <h3 class="allergens__traces-title">{{ 'products.allergens_traces_title' | t }}</h3>
-            <ul class="allergens__trace-list" role="list">
-              {%- for code in workshop -%}
-                {%- unless allergens contains code -%}
-                  {%- assign allergen_key = code | replace: '-', '_' | prepend: 'allergens.' -%}
-                  <li class="allergens__trace">
-                    <span class="allergens__trace-badge">{% render 'allergen-icon', code: code %}</span>
-                    {{ allergen_key | t }}
-                  </li>
-                {%- endunless -%}
-              {%- endfor -%}
-            </ul>
-            <p class="allergens__traces-text">{{ 'products.allergens_traces' | t }}</p>
-          </div>
-        </div>
-      {%- endif -%}
-
-      {%- if info.conservation != blank -%}
-        <div class="main-product__accordions">
-          {%- if info.conservation != blank -%}
-            <details>
-              <summary>{{ 'products.storage' | t }}</summary>
-              <div class="rte">{{ info.conservation | metafield_text | newline_to_br }}</div>
-            </details>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
+      {%- comment -%} Description, chiffres clés, allergènes, conservation, texte libre et blocs d'app : blocs de thème (dossier blocks/), dans l'ordre choisi dans l'éditeur. {%- endcomment -%}
+      {% content_for 'blocks' %}
     </div>
   </div>
 </section>
@@ -1028,188 +949,6 @@
     }
   }
 
-  .main-product__description {
-    margin-top: 32px;
-    font-size: 16px;
-  }
-
-  .main-product__facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-    gap: 16px;
-    margin: 32px 0 0;
-    padding-top: 22px;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .main-product__facts dt {
-    font-size: 13px;
-    color: var(--color-text-soft);
-  }
-
-  .main-product__facts dd {
-    margin: 4px 0 0;
-    font: 400 26px/1.1 var(--font-display);
-    color: var(--color-deep);
-  }
-
-  .allergens {
-    margin-top: 32px;
-    padding-top: 22px;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .allergens__title {
-    margin-bottom: 14px;
-    font: 600 12px/1.4 var(--font-body);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-deep);
-  }
-
-  .allergens__list {
-    display: grid;
-    gap: 14px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .allergens__item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .allergens__badge {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: var(--color-soft);
-    color: var(--color-deep);
-    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-deep) 18%, transparent);
-  }
-
-  .allergen-icon {
-    width: 34px;
-    height: 34px;
-  }
-
-  .allergens__text {
-    display: grid;
-    gap: 2px;
-    line-height: 1.35;
-  }
-
-  .allergens__name {
-    font-weight: 600;
-  }
-
-  .allergens__source {
-    font-size: 14px;
-    color: var(--color-text-soft);
-  }
-
-  .allergens__none {
-    font-weight: 500;
-  }
-
-  .allergens__note {
-    margin-top: 14px;
-    font-size: 14px;
-    color: var(--color-text-soft);
-  }
-
-  .allergens__traces {
-    margin-top: 20px;
-    padding: 14px 16px;
-    border-radius: 8px;
-    background: color-mix(in srgb, var(--color-soft) 45%, transparent);
-  }
-
-  .allergens__traces-title {
-    margin: 0 0 10px;
-    font: 600 13px/1.4 var(--font-body);
-    color: var(--color-text);
-  }
-
-  .allergens__trace-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 16px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .allergens__trace {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    font-weight: 500;
-  }
-
-  .allergens__trace-badge {
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    color: var(--color-text-soft);
-    box-shadow: inset 0 0 0 1px var(--color-border);
-  }
-
-  .allergens__trace-badge .allergen-icon {
-    width: 20px;
-    height: 20px;
-  }
-
-  .allergens__traces-text {
-    margin-top: 10px;
-    font-size: 13px;
-    color: var(--color-text-soft);
-  }
-
-  .main-product__accordions {
-    margin-top: 28px;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .main-product__accordions details {
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .main-product__accordions summary {
-    display: flex;
-    justify-content: space-between;
-    padding-block: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .main-product__accordions summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .main-product__accordions summary::after {
-    content: '+';
-    font-weight: 400;
-  }
-
-  .main-product__accordions details[open] summary::after {
-    content: '−';
-  }
-
-  .main-product__accordions .rte {
-    padding-bottom: 18px;
-    color: var(--color-text-soft);
-  }
-
   @media (max-width: 860px) {
     .main-product__grid {
       grid-template-columns: 1fr;
@@ -1412,6 +1151,13 @@
 {
   "name": "t:names.main_product",
   "class": "main-product-section",
-  "blocks": [{ "type": "@app" }]
+  "blocks": [
+    { "type": "_product-description" },
+    { "type": "_product-facts" },
+    { "type": "_product-allergens" },
+    { "type": "_product-storage" },
+    { "type": "text" },
+    { "type": "@app" }
+  ]
 }
 {% endschema %}

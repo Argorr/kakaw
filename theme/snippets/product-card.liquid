@@ -3,6 +3,7 @@
 
   @param {product} product - The product to render
   @param {string} [sizes] - The sizes attribute for the image
+  @param {string} [heading_tag] - Title element, h3 by default (h2 on the collection page, which has no section heading)
 
   @example
   {% render 'product-card', product: product, sizes: '(min-width: 861px) 25vw, 50vw' %}
@@ -27,7 +28,8 @@
       {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
     {%- endif -%}
   </zoom-media>
-  <h3 class="product-card__title">{{ product.title | escape }}</h3>
+  {%- assign heading_tag = heading_tag | default: 'h3' -%}
+  <{{ heading_tag }} class="product-card__title">{{ product.title | escape }}</{{ heading_tag }}>
   {%- if product.metafields.custom.subtitle != blank -%}
     <p class="product-card__subtitle">{{ product.metafields.custom.subtitle | escape }}</p>
   {%- endif -%}

@@ -6,7 +6,8 @@
     "cart_count": {
       "one": "{{ count }} article dans le panier",
       "other": "{{ count }} articles dans le panier"
-    }
+    },
+    "meta_description": "Chocolatier à Paris : bonbons, tablettes d'origine et coffrets à composer, façonnés à la main en petites séries. Livraison en France, au Royaume-Uni et en Suisse."
   },
   "products": {
     "sold_out": "Épuisé",

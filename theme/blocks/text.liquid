@@ -1,0 +1,42 @@
+{% doc %}
+  A short text with an optional heading, for any section that accepts it (on the product page: a chocolatier's note,
+  serving advice...). Renders nothing when both settings are empty.
+{% enddoc %}
+
+{%- if block.settings.heading != blank or block.settings.text != blank -%}
+  <div class="text-block">
+    {%- if block.settings.heading != blank -%}
+      <h2 class="text-block__heading">{{ block.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if block.settings.text != blank -%}
+      <div class="text-block__body rte">{{ block.settings.text }}</div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .text-block {
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .text-block__heading {
+    margin-bottom: 10px;
+    font: 600 12px/1.4 var(--font-body);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-deep);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.text",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    { "type": "richtext", "id": "text", "label": "t:labels.text" }
+  ],
+  "presets": [{ "name": "t:names.text" }]
+}
+{% endschema %}

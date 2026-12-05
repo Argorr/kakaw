@@ -2,7 +2,31 @@
   "sections": {
     "main": {
       "type": "main-product",
-      "settings": {}
+      "settings": {},
+      "blocks": {
+        "description": {
+          "type": "_product-description",
+          "settings": {}
+        },
+        "facts": {
+          "type": "_product-facts",
+          "settings": {}
+        },
+        "allergens": {
+          "type": "_product-allergens",
+          "settings": {}
+        },
+        "storage": {
+          "type": "_product-storage",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "description",
+        "facts",
+        "allergens",
+        "storage"
+      ]
     },
     "more": {
       "type": "featured-collection",
