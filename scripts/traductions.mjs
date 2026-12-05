@@ -11,7 +11,7 @@ import { gql } from "./boutique.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LOCALE = "en";
 const args = process.argv.slice(2);
-const THEME = args.includes("--theme") ? args[args.indexOf("--theme") + 1] : "192197394761";
+const THEME = args.includes("--theme") ? args[args.indexOf("--theme") + 1] : "192696648009"; // thème Kakaw en ligne (publié le 05/12/2026)
 const T = JSON.parse(readFileSync(join(ROOT, "catalogue", "traductions-en.json"), "utf8"));
 
 const TYPES = [
