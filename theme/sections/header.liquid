@@ -184,9 +184,20 @@
   }
 
   /* Recherche : la loupe ouvre une barre sous l'en-tête, avec les suggestions pendant la frappe */
+  /* La barre de menu reste en haut de l'écran pendant le défilement (le bandeau d'annonce, lui, part avec la page). */
+  .header-section {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
   .site-header {
     position: relative;
-    z-index: 30;
+    transition: box-shadow 0.25s, background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+
+  .site-header.is-stuck {
+    box-shadow: 0 10px 24px -18px rgba(43, 29, 22, 0.45);
   }
 
   .header-search {
@@ -359,6 +370,8 @@
     padding: 8px var(--gutter) 20px;
     border-bottom: 1px solid var(--color-border);
     background: var(--color-bg);
+    max-height: calc(100svh - var(--header-height));
+    overflow-y: auto;
   }
 
   .mobile-nav__panel a {
@@ -396,6 +409,22 @@
 {% endstylesheet %}
 
 {% javascript %}
+  // Barre de menu collée en haut de l'écran : ombre dès qu'elle colle. Sur une page qui s'ouvre par une grande
+  // photo (section hero), elle est transparente tout en haut et prend son fond (is-solid) dès qu'on défile : sinon
+  // le texte de la photo passerait derrière le menu.
+  (() => {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+    const update = () => {
+      const hero = document.querySelector('main > .shopify-section:first-child .hero--cover');
+      const solid = !hero || window.scrollY > 8;
+      header.classList.toggle('is-solid', solid);
+      header.classList.toggle('is-stuck', solid && window.scrollY > 0 && header.getBoundingClientRect().top <= 0);
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  })();
+
   document.addEventListener('cart:updated', (event) => {
     const count = event.detail.itemCount;
     const badge = document.querySelector('[data-cart-count]');

@@ -6,6 +6,18 @@
   --radius: 10px;
   --radius-small: 6px;
   --section-space: clamp(40px, 6vw, 64px);
+  /* Hauteur de la barre de menu, qui reste en haut de l'écran : les blocs collants se calent dessous. */
+  --header-height: 73px;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --header-height: 65px;
+  }
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 12px);
 }
 
 *,

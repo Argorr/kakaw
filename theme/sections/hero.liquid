@@ -166,46 +166,42 @@
 
   /*
     Quand l'ouverture est la première section de la page, l'en-tête passe par-dessus la photo :
-    fond transparent et texte clair. La section remonte sous l'en-tête (72 px + bordure, 64 px sur mobile).
+    fond transparent et texte clair, tant qu'on n'a pas défilé (classe is-solid, posée par le header :
+    la barre reste en haut de l'écran). La section remonte sous l'en-tête (72 px + bordure, 64 px sur mobile).
   */
   main > .shopify-section:first-child .hero--cover {
     margin-top: -73px;
   }
 
-  body:has(main > .shopify-section:first-child .hero--cover) .header-section {
-    position: relative;
-    z-index: 10;
-  }
-
-  body:has(main > .shopify-section:first-child .hero--cover) .site-header {
+  body:has(main > .shopify-section:first-child .hero--cover) .site-header:not(.is-solid) {
     border-bottom-color: rgba(255, 255, 255, 0.18);
     background: transparent;
     color: #fff;
   }
 
-  body:has(main > .shopify-section:first-child .hero--cover) .site-header__logo {
+  body:has(main > .shopify-section:first-child .hero--cover) .site-header:not(.is-solid) .site-header__logo {
     color: #fff;
   }
 
-  body:has(main > .shopify-section:first-child .hero--cover) .site-nav a:hover,
-  body:has(main > .shopify-section:first-child .hero--cover) .site-nav a[aria-current] {
+  body:has(main > .shopify-section:first-child .hero--cover) .site-header:not(.is-solid) .site-nav a:hover,
+  body:has(main > .shopify-section:first-child .hero--cover) .site-header:not(.is-solid) .site-nav a[aria-current] {
     color: #fff;
   }
 
   /* Loupe et bouton pays/langue : blancs sur la photo (le vert foncé de survol y devient illisible). */
-  body:has(main > .shopify-section:first-child .hero--cover) .header-search__toggle,
-  body:has(main > .shopify-section:first-child .hero--cover) .header-locale__toggle,
-  body:has(main > .shopify-section:first-child .hero--cover) .header-locale__dot {
+  body:has(main > .shopify-section:first-child .hero--cover) .site-header:not(.is-solid) .header-search__toggle,
+  body:has(main > .shopify-section:first-child .hero--cover) .site-header:not(.is-solid) .header-locale__toggle,
+  body:has(main > .shopify-section:first-child .hero--cover) .site-header:not(.is-solid) .header-locale__dot {
     color: #fff;
   }
 
-  body:has(main > .shopify-section:first-child .hero--cover) .header-search__toggle:hover,
-  body:has(main > .shopify-section:first-child .hero--cover) .header-locale__toggle:hover,
-  body:has(main > .shopify-section:first-child .hero--cover) .header-locale[open] .header-locale__toggle {
+  body:has(main > .shopify-section:first-child .hero--cover) .site-header:not(.is-solid) .header-search__toggle:hover,
+  body:has(main > .shopify-section:first-child .hero--cover) .site-header:not(.is-solid) .header-locale__toggle:hover,
+  body:has(main > .shopify-section:first-child .hero--cover) .site-header:not(.is-solid) .header-locale[open] .header-locale__toggle {
     color: var(--color-soft);
   }
 
-  body:has(main > .shopify-section:first-child .hero--cover) .mobile-nav__panel {
+  body:has(main > .shopify-section:first-child .hero--cover) .site-header:not(.is-solid) .mobile-nav__panel {
     color: var(--color-text);
   }
 
